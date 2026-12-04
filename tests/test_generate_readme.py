@@ -49,11 +49,23 @@ class BilingualReadmeTests(unittest.TestCase):
         self.assertIn("(#autonomous-driving)", en)
         for content in (zh, en):
             self.assertIn("**Demo**: An Interactive Model", content)
-            self.assertIn("ICLR (2025, Oral)", content)
+            self.assertIn("ICLR (2025-1, Oral)", content)
             self.assertIn("🎮 🔁", content)
             self.assertIn("https://arxiv.org/abs/2501.00001", content)
             self.assertIn("2026-10-08", content)
         self.assertEqual(data, sample_data())
+
+    def test_venue_uses_only_months_matching_the_first_publication_year(self):
+        paper = {"venue": "arXiv", "year": 2026}
+        self.assertEqual(generator.render_venue(paper), "arXiv (2026)")
+        for arxiv_id, expected in (
+            ("2610.00001v2", "arXiv (2026-10)"),
+            ("2613.00001", "arXiv (2026)"),
+            ("2510.00001", "arXiv (2026)"),
+        ):
+            with self.subTest(arxiv_id=arxiv_id):
+                paper["links"] = {"arxiv": arxiv_id}
+                self.assertEqual(generator.render_venue(paper), expected)
 
     def test_generation_preserves_both_files_if_a_translation_is_missing(self):
         data = sample_data()

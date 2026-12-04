@@ -17,7 +17,7 @@ Thanks for contributing! This repository keeps data separate from presentation:
   short: Acronym               # Optional; displayed in bold in the table
   org: Organization name       # Optional; Chinese or English
   org_en: Organization name    # Required if org contains Chinese; otherwise optional
-  year: 2025                   # Required; year of first publication, displayed as (year)
+  year: 2025                   # Required; year of first publication
   venue: Conference or journal # Required; use arXiv if unpublished; omit the year
   category: driving            # Required; see category IDs below
   links:
@@ -34,6 +34,8 @@ Thanks for contributing! This repository keeps data separate from presentation:
   note: "Chinese summary"      # Required; describe the contribution and interactivity in Chinese
   note_en: "English summary"   # Required; preserve the same facts, numbers, and qualifications
 ```
+
+   The README's Publication column takes the month from an arXiv ID that matches the first publication year, as in `arXiv (2025-1)`. If the month is unavailable, it shows the year alone.
 
 2. Set `meta.updated` in `data.yaml` to today's date. The README's last-updated date comes from this field, rather than the Git commit date.
 

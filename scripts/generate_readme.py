@@ -175,15 +175,20 @@ def render_venue(paper: dict) -> str:
     venue = paper.get("venue")
     if not venue:
         return "—"
-    # 年份统一取自 year 字段（首次发表年份），去掉 venue 中内嵌的会议年份
+    # 使用首次发表年月，去掉 venue 中内嵌的会议年份。
     text = re.sub(r"\s*\b(?:19|20)\d{2}\b", "", str(venue), count=1).strip()
     year = paper.get("year")
     if year:
+        date_label = str(year)
+        arxiv_id = str(paper.get("links", {}).get("arxiv", ""))
+        match = re.fullmatch(r"([0-9]{2})(0[1-9]|1[0-2])\.[0-9]{4,5}(?:v[0-9]+)?", arxiv_id)
+        if match and 2000 + int(match[1]) == year:
+            date_label = f"{year}-{int(match[2])}"
         m = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", text)
         if m and m.group(1).strip():
-            text = f"{m.group(1).strip()} ({year}, {m.group(2).strip()})"
+            text = f"{m.group(1).strip()} ({date_label}, {m.group(2).strip()})"
         else:
-            text = f"{text} ({year})"
+            text = f"{text} ({date_label})"
     return esc(text)
 
 

@@ -18,7 +18,7 @@
   short: 简称                  # 可选，用于表格中加粗显示
   org: 机构名                  # 可选
   org_en: Organization name    # org 含中文时必填；org 已为英文时可省略
-  year: 2025                   # 必填，首次发表年份（表格中统一以 (year) 显示）
+  year: 2025                   # 必填，首次发表年份
   venue: 会议/期刊名           # 必填，未正式发表填 arXiv；无需带年份
   category: driving            # 必填，见下方分类 id
   links:
@@ -35,6 +35,8 @@
   note: 一句话中文点评          # 必填，说明该工作的核心贡献与交互特性
   note_en: English summary     # 必填，与中文点评保持相同信息、数字与限定条件
 ```
+
+   README 的「发表」列从同年的 arXiv 编号提取月份，例如 `arXiv (2025-1)`。缺少可用月份时仅显示年份。
 
 2. 把 `data.yaml` 里 `meta.updated` 改成今天的日期（README 的「最后更新」读这一行，不要用 git 提交日）。
 
