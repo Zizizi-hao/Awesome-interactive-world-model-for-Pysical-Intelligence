@@ -1435,3 +1435,34 @@ papers:
     tags: ["世界模型复用", "分层KV检索", "流式注意力", "重访一致性"]
     note: "在已有相机条件视频世界模型上做几何粗筛、相关性细选及 CPU→GPU 流式 KV 读取；480 条 ORBIA 轨迹中，LingBot-14B 的持久性分从 57.72 升至 65.60。定量重访约 22 秒，120 秒实验仅测系统执行，未评反馈策略。"
     note_en: "Adds geometric grounding, relevance refinement, and streamed CPU-to-GPU KV reads to existing camera-conditioned video world models. Across 480 ORBIA trajectories, LingBot-14B persistence rises from 57.72 to 65.60. Quantitative revisits last about 22 seconds; the 120-second experiment measures system execution, without feedback-policy evaluation."
+
+  - title: "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models"
+    short: "ShowNow"
+    org: "新加坡国立大学 Show Lab"
+    org_en: "Show Lab, National University of Singapore"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2611.34693"
+      code: "https://github.com/showlab/ShowNow"
+    features: {action: true, realtime: true}
+    tags: ["speculative generation", "streaming", "game world model"]
+    note: "以单潜帧提交、共享历史树和多未来预计算降低交互延迟；5B模型在单H100上以864×480持续16FPS并准备8种动作未来。ViZDoom完整部署中位输入至显示延迟620→208ms，但模型块长及运行时也不同；匹配学生的重启空显示tick为1.56%→0.09%。一分钟生成存在漂移，仅验证8种互斥离散动作和脚本输入。"
+    note_en: "Uses single-latent commitment, shared-history trees and advance multi-future generation to reduce interaction latency. A 5B model sustains 16FPS at 864×480 on one H100 while preparing eight action futures. Complete ViZDoom deployment median input-to-display latency drops from 620 to 208ms, with block size and runtime also differing; matched-student restart empty-display ticks fall from 1.56% to 0.09%. One-minute rollouts exhibit drift; evaluation covers eight mutually exclusive discrete actions and scripted inputs."
+
+  - title: "Normalizing Flows are Capable World Models"
+    short: "NFWM"
+    org: "宾夕法尼亚大学 / 纽约大学"
+    org_en: "University of Pennsylvania / New York University"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2611.33872"
+      project: "https://nfwm-project.github.io/"
+      code: "https://github.com/GMLR-Penn/nfwm"
+    features: {action: true, realtime: true, closedloop: true}
+    tags: ["normalizing flow", "probabilistic dynamics", "latent planning"]
+    note: "可逆图像流与动作条件概率预测器通过精确似然联合训练；LIBERO-PRO 定制单一放杯任务（50 场景×50 固定候选）中，三次训练的整段开环选择成功率为 46.0%，LeWM为23.3%、SMWM为32.7%；另验证Flappy Bird反馈MPC和Boxing想象策略学习。RTX PRO 6000上96×96图像对应潜状态单步预测1.19ms，Push-T完整CEM却需10.038秒；仅仿真且各任务单独训练。"
+    note_en: "Jointly trains an invertible image flow and action-conditioned probabilistic predictor by exact likelihood. Across three training runs on a custom single-task LIBERO-PRO mug-placement setup (50 scenes × 50 fixed candidates), full-sequence open-loop selection succeeds at 46.0%, versus LeWM's 23.3% and SMWM's 32.7%; Flappy Bird feedback MPC and Boxing imagination-based policy learning are also evaluated. On an RTX PRO 6000, one latent-step prediction for 96×96 images takes 1.19ms, while a complete Push-T CEM decision takes 10.038 seconds. Evidence is simulation-only with separately trained task models."

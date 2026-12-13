@@ -2138,3 +2138,17 @@ papers:
     tags: ["冻结世界模型", "保形校准", "安全屏蔽", "视觉泊车"]
     note: "复用冻结 Le-WM，把潜空间预测读成物理运动，以保形不确定性管和备份策略约束候选计划；96 个牵引挂车仿真回合中成功率为 82.3%，去掉屏蔽为 60.4%，未观测到约束违规。理论仅覆盖假设下的计划块边界，不保证连续时间安全。"
     note_en: "Reuses frozen Le-WM, reads physical motion from latent predictions, and constrains candidate plans with conformal uncertainty tubes and backups. Across 96 simulated tractor-trailer episodes, success is 82.3% versus 60.4% without shielding, with no observed violations. The theorem covers plan-block boundaries under assumptions, not continuous-time safety."
+
+  - title: "GeoTex: Geometry-as-Texture Encoding and History-Grounded 4D Occupancy Forecasting"
+    short: "GeoTex"
+    org: "西安电子科技大学 / 北京大学"
+    org_en: "Xidian University / Peking University"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2611.33693"
+    features: {action: true}
+    tags: ["占用预测", "几何纹理编码", "观测记忆", "解码器适配"]
+    note: "以几何纹理编码、固定观测记忆和历史残差预测自车位姿条件下的占用；Occ3D-nuScenes 的 1/2/3 秒端点平均 mIoU 为 46.76%，GenieDrive 为 42.59%。其中自身解码器适配贡献 39.81%→46.76%；尚无规划闭环验证。"
+    note_en: "Predicts ego-pose-conditioned occupancy using geometry-as-texture encoding, fixed observation memory, and historical residuals. Mean endpoint mIoU at 1/2/3 seconds on Occ3D-nuScenes is 46.76%, versus GenieDrive's 42.59%. Decoder adaptation alone raises its own score from 39.81% to 46.76%; closed-loop planning remains untested."

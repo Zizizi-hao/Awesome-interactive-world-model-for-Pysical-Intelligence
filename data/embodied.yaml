@@ -4153,3 +4153,196 @@ papers:
     tags: ["动作条件身体动态", "可微策略训练", "人形全身控制", "执行监督"]
     note: "学习动作条件全身执行模型，令执行梯度穿过冻结 SONIC 优化 GR00T 动作头；四个仿真任务每任务 60 次，平均成功率从 59.2% 升至 71.7%。世界模型不显式建模物体或接触，实机仅有真机数据适配后的定性反馈执行。"
     note_en: "Learns action-conditioned whole-body execution dynamics so execution gradients pass through frozen SONIC into the GR00T action head. Across four simulated tasks with 60 episodes per task, mean success rises from 59.2% to 71.7%; the world model does not explicitly represent objects or contacts, and real-robot feedback execution is qualitative after adaptation with real data."
+
+  - title: "Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures"
+    short: "WorldReforge"
+    org: "浙江大学 / 上海创智学院"
+    org_en: "Zhejiang University / Shanghai Innovation Institute"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.33925"
+      project: "https://aim-uofa.github.io/WorldReforge/"
+      code: "https://github.com/aim-uofa/WorldReforge"
+    features: {action: true}
+    tags: ["Failure data", "Physical supervision", "Robot video prediction"]
+    note: "利用失败仿真数据，以交互区域重建与表面对应监督动作条件视频；Cosmos3 Nano 物体 ADE 较预训练降低 28.2%，较同数据同预算微调降低 4.4%；真实迁移限视频重建，尚无闭环控制验证。"
+    note_en: "Uses simulated failures with interaction-region reconstruction and surface-correspondence supervision for action-conditioned video; Cosmos3 Nano object ADE falls 28.2% versus pretraining and 4.4% versus matched-data, matched-budget fine-tuning; real-world transfer covers video reconstruction, without closed-loop control evaluation."
+
+  - title: "Aegis-VLA: Reliability-Gated Action Refinement via a Trajectory World Model for Dynamic Object Manipulation"
+    short: "Aegis-VLA"
+    org: "哈尔滨工业大学 / 南加州大学 / 引望 / 新加坡国立大学"
+    org_en: "Harbin Institute of Technology / University of Southern California / Yinwang / National University of Singapore"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.33993"
+    features: {action: true, closedloop: true}
+    tags: ["Residual dynamics", "Action refinement", "Dynamic manipulation"]
+    note: "学习物体运动残差与不确定性，以历史/基动作条件末端预测差异生成并门控动作修正；DOM 仿真 1,800 次成功率由复现基线 45.44% 升至 56.72%；动作条件仅用于末端预测，物体预测由历史驱动，未做实机验证。"
+    note_en: "Learns object-motion residuals and uncertainty, using differences between history-only and base-action-conditioned end-effector forecasts to gate action corrections; over 1,800 simulated DOM trials, success rises from the reproduced baseline's 45.44% to 56.72%; action conditioning applies to end-effector forecasts, while object forecasts use history, with no physical-robot evaluation."
+
+  - title: "WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics"
+    short: "WorldPhy"
+    org: "浙江大学 / 南京大学"
+    org_en: "Zhejiang University / Nanjing University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.34130"
+      code: "https://github.com/chuziyuan139/WorldPhy"
+    features: {}
+    tags: ["Benchmark", "Physical plausibility", "Reward model"]
+    note: "机器人视频物理诊断基准：300 项图像/指令任务、逾 12K 逐维人工评分，评测 13 个生成模型；未见生成器的 50 对视频中，偏好准确率为 76%，RoboJudge-9B 为 56%；评估可见物理合理性，未验证动作条件控制。"
+    note_en: "A robotics-video physics benchmark with 300 image/instruction tasks, over 12K human dimension ratings, and 13 evaluated generators; preference accuracy on 50 pairs from unseen generators is 76% versus RoboJudge-9B's 56%; it assesses visible physical plausibility rather than validating action-conditioned control."
+
+  - title: "Long-Horizon Planning with Latent World Models via Graph Anchors"
+    short: "Graph Anchors"
+    org: "达卡大学 / 牛津大学 / 阿德莱德大学"
+    org_en: "University of Dhaka / University of Oxford / Adelaide University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.34509"
+      project: "https://syed-nazmus-sakib.github.io/graph-anchors/"
+      code: "https://github.com/syed-nazmus-sakib/graph-anchors"
+    features: {action: true, closedloop: true}
+    tags: ["Latent planning", "Graph retrieval", "Frozen world model"]
+    note: "复用冻结 LeWM，以记录轨迹图中的近锚点替代远目标，引导动作条件短步预测与反馈重规划；PointMaze-Medium 的 200 步远目标成功率由 13% 升至 85%（各 3 种子×50 对）；依赖轨迹覆盖，长任务成功不代表长期预测一致性。"
+    note_en: "Reuses frozen LeWM, replacing distant goals with nearby anchors from recorded-trajectory graphs for short action-conditioned predictions and feedback replanning; success on PointMaze-Medium goals 200 steps away rises from 13% to 85% (3 seeds × 50 pairs each); it depends on trajectory coverage, and long-task success does not establish long-rollout prediction consistency."
+
+  - title: "Motion Beyond Pixels: Learning Future Visual Representations for Object-Centric Dynamics"
+    short: "MotionRep"
+    org: "RoboScience / 哈尔滨工业大学（深圳）/ 中山大学 / 新加坡国立大学"
+    org_en: "RoboScience / Harbin Institute of Technology, Shenzhen / Sun Yat-sen University / National University of Singapore"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.34644"
+      project: "https://motionrep.github.io/"
+    features: {}
+    tags: ["Visual Representation", "3D Object Flow", "Joint Generation"]
+    note: "以 DINO-VAE 和非对称去噪联合预测未来视觉表征与物体三维流；WorldFlowBench Real3 的 ADE 为 0.0657 米，对比 WorldFlow 的 0.0810 米。主实验按语言生成运动，给定未来流的条件模式仅定性展示；未验证机器人反馈控制，真实流标签受跟踪噪声影响。"
+    note_en: "DINO-VAE and asymmetric denoising jointly predict future visual representations and 3D object flow; ADE on WorldFlowBench Real3 is 0.0657 m versus WorldFlow's 0.0810 m. Main experiments generate motion from language, while conditioning on supplied future flow is shown qualitatively; robot feedback control is untested and real-world flow labels contain tracking noise."
+
+  - title: "Can Visual World Models See Force?"
+    org: "慕尼黑工业大学 / 慕尼黑机器学习中心"
+    org_en: "Technical University of Munich / Munich Center for Machine Learning"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.34422"
+    features: {}
+    tags: ["Force Awareness", "Representation Probing", "Physical Understanding"]
+    note: "在 Hoi! 与 RH20T 上探测冻结世界模型、视觉编码器及 VLA 的接触力表征，区分接触检测、力变化跟踪与量值恢复；多数模型能发现接触，却难准确恢复力值，机器人后训练也无稳定收益。属于世界模型物理诊断，未验证力反馈控制，结论受视觉观测与轻量探针范围限制。"
+    note_en: "Probes frozen world models, visual encoders, and VLAs on Hoi! and RH20T, separating contact detection, force tracking, and magnitude recovery; most models detect contact but poorly recover magnitude, with no consistent benefit from robot post-training. This is a physical diagnostic for world models, without force-feedback control evaluation, and conclusions are limited by visual observations and lightweight probes."
+
+  - title: "Rehearse in 3D, Render in 2D: Physically Consistent and Editable Robot World Models"
+    short: "RehearsalWorld"
+    org: "同济大学 / 华为 / 浙江大学"
+    org_en: "Tongji University / Huawei Technologies Ltd. / Zhejiang University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.34288"
+      project: "https://metaengine-world.github.io/RehearsalWorld/"
+    features: {action: true}
+    tags: ["3D Dynamics", "Physical Constraints", "Editable World Model"]
+    note: "复用冻结 PointWorld 预测动作条件三维流，再以物体分组、持续抓取记忆和接触结构约束修正轨迹并生成视频；DROID 可变形物体的夹爪相对偏移由 112.5 降至 18.2 毫米。评估集中于约 4 秒抓取，材质编辑以定性为主，未验证规划或闭环策略收益。"
+    note_en: "Reuses frozen PointWorld for action-conditioned 3D flow, refines trajectories through object grouping, persistent grasp memory, and contact-structure constraints, then generates video; gripper-relative offset on DROID deformable objects falls from 112.5 to 18.2 mm. Evaluation focuses on roughly 4-second grasps, material editing is primarily qualitative, and planning or closed-loop policy gains are untested."
+
+  - title: "LongScape: Advancing Long-Horizon Embodied World Models with Context-Aware MoE"
+    short: "LongScape"
+    org: "清华大学 / Manifold AI"
+    org_en: "Tsinghua University / Manifold AI"
+    year: 2025
+    venue: "NeurIPS"
+    category: "embodied"
+    links:
+      arxiv: "2509.21790"
+      code: "https://github.com/tsinghua-fib-lab/Longscape"
+    features: {longhorizon: true}
+    tags: ["Long-Horizon Generation", "Context-Aware MoE", "Synthetic Data"]
+    note: "用动作先验划分训练视频，再由文本与当前视觉选择分块专家，进行文本条件的具身视频生成；有 1,000 帧前缀定量一致性评估。LIBERO_10 以 500 段真实示范加 1,500 段生成视频，π0.5 成功率由 58.4% 升至 68.2%；动作由逆动力学补标，尚非推理时机器人动作控制。"
+    note_en: "Partitions training videos with action priors and routes chunk experts using text and current visual context for text-conditioned embodied video generation, with quantitative consistency evaluation over 1,000-frame prefixes. On LIBERO_10, adding 1,500 generated videos to 500 real demonstrations raises π0.5 success from 58.4% to 68.2%; actions are inferred by an inverse dynamics model, rather than supplied as robot controls at inference."
+
+  - title: "Failure Detection for Surgical Robot Imitation Policies via Flow-Matching World Modeling"
+    short: "FoMo-FD"
+    org: "佐治亚理工学院 / 埃默里大学"
+    org_en: "Georgia Institute of Technology / Emory University"
+    year: 2026
+    venue: "RA-L"
+    category: "embodied"
+    links:
+      arxiv: "2607.27511"
+      project: "https://janusmaple.github.io/FoMoFD/"
+      code: "https://github.com/JanusMaple/FoMoFD"
+    features: {action: true}
+    tags: ["Failure Detection", "Flow Matching", "Surgical Robotics"]
+    note: "从成功示范学习动作条件的短窗视觉终点分布，以逆流非一致性评分和成功策略回合校准检测手术机器人异常；四任务、20 类失败中，四种子腕视角平均检出率 93.4%、误报率 4.7%。固定视角收益不稳定，延迟来自录制回放；使用单操作者和合成组织，尚未覆盖失败恢复。"
+    note_en: "Learns action-conditioned short-window visual endpoint distributions from successful demonstrations, detecting surgical robot anomalies via inverse-transport nonconformity and calibration on successful policy episodes; across four tasks and 20 failure modes, four-seed wrist-view mean detection and false-alarm rates are 93.4% and 4.7%. Fixed-view gains are inconsistent and latency comes from recorded replay; data use one operator and synthetic tissue, without failure recovery."
+
+  - title: "Most of the Way There: Turning a Strong Video Prior into an Action-Conditioned World Model"
+    short: "Dianjing"
+    org: "加州大学圣迭戈分校 / 地平线 / 南京大学 / 香港科技大学 / 浙江大学"
+    org_en: "UC San Diego / Horizon Robotics / Nanjing University / HKUST / Zhejiang University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.34435"
+      project: "https://xmz111.github.io/Dianjing/"
+    features: {action: true, longhorizon: true}
+    tags: ["视频先验适配", "高噪声训练", "动作条件视频", "原生潜变量历史"]
+    note: "冻结 33B H3，以统一末端命令、LoRA 和高噪声训练学习动作后果，再用原生潜变量参考延长预测；同骨干消融中，高噪声训练使 WorldOracle 验证均分从 52.69 升至 61.15。长序列有定量评测，但误差仍累积；Policy 赛道是执行录像预测，非反馈控制。"
+    note_en: "Freezes 33B H3 and learns action consequences with unified end-effector commands, LoRA, and high-noise training, extending predictions through native latent references. On the same backbone, high-noise training raises WorldOracle's validation average from 52.69 to 61.15. Long rollouts are quantitatively evaluated but accumulate errors; the Policy track predicts recorded executions rather than feedback control."
+
+  - title: "SplatWAM: Splatting World Action Models for Real-Time 3D Imagination"
+    short: "SplatWAM"
+    org: "萨里大学 / Locus Robotics"
+    org_en: "University of Surrey / Locus Robotics"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.33467"
+      project: "https://frankcholula.com/splatwam/"
+    features: {action: true, realtime: true, closedloop: true}
+    tags: ["3D Gaussian", "world action model", "robot manipulation"]
+    note: "以2K显式高斯学习动作条件随机动态，直接渲染新视角；OGBench Scene的32步新视角PSNR为23.02dB，Cosmos3-Edge为21.03dB。单RTX 5090、batch 1端到端新视角吞吐78.8FPS，质量统一按128×128评测。仿真策略依新观测重规划并复用世界模型骨干，而非在线想象；罕见推方块的反事实预测仅 13/32 通过图像检查，未验证实机。"
+    note_en: "Learns action-conditioned stochastic dynamics over 2K explicit Gaussians for direct novel-view rendering. On OGBench Scene, 32-step novel-view PSNR is 23.02dB versus Cosmos3-Edge's 21.03dB. End-to-end novel-view throughput is 78.8FPS on one RTX 5090 at batch 1; quality is compared at a common 128×128 resolution. Simulated policies replan from new observations using the world-model backbone, rather than online imagination; only 13/32 counterfactual predictions of rare cube pushes pass image-based checks, with no hardware validation."
+
+  - title: "DuoWM: Integrating Dual 6-DoF Visual Flows into Action-Conditioned Drone World Model"
+    short: "DuoWM"
+    org: "对外经济贸易大学 / 清华大学 / 北京大学 / 中国科学院大学 / QiYuanLab / 北京航空航天大学 / 中科院软件所 / Institute of AI for Industries"
+    org_en: "University of International Business and Economics / Tsinghua University / Peking University / University of the Chinese Academy of Sciences / QiYuanLab / Beihang University / Institute of Software, Chinese Academy of Sciences / Institute of AI for Industries"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.33779"
+    features: {action: true}
+    tags: ["drone", "camera control", "6-DoF"]
+    note: "将首帧深度重投影、局部SE(3)标记与未来相机位姿流共同条件化无人机视频生成；Sekai-real-drone的FVD为191.7696，Captain Safari为231.6737。条件不读取未来真值；121帧约5秒、控制仅涉及相机运动，未验证闭环飞行，轨迹指标排除SfM失败视频。"
+    note_en: "Conditions drone video generation on first-frame depth reprojection, local SE(3) markers and future camera-pose flows. Sekai-real-drone FVD is 191.7696 versus Captain Safari's 231.6737. Conditioning uses no future ground truth; evaluation covers 121 frames, about 5 seconds, with camera-motion control only, no closed-loop flight validation, and trajectory metrics excluding videos where SfM fails."
+
+  - title: "Was the Model Given the Right Action? Auditing and Repairing Action Interfaces in Navigation World Models"
+    short: "ActRosetta"
+    org: "达卡大学 / 新乌兹别克斯坦大学"
+    org_en: "University of Dhaka / New Uzbekistan University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.34739"
+    features: {}
+    tags: ["navigation", "action interface", "world model audit"]
+    note: "审计冻结NWM的坐标系、归一化偏置及yaw环绕错配，无需重训即使150段RECON在1–16秒的平均DreamSim误差0.240→0.139；ActRosetta用受控路径比对训练与评测动作编码，属于模型诊断。100次World-in-World反馈任务修复前后均28/100成功，未证实控制增益；故障类型识别覆盖有限，代码待发布。"
+    note_en: "Audits reference-frame, normalization-offset and yaw-wrapping mismatches in frozen NWM: without retraining, mean DreamSim error over 1–16 seconds on 150 RECON clips falls from 0.240 to 0.139. ActRosetta compares training and evaluation action encoders with controlled paths as a model diagnostic. World-in-World feedback-task success remains 28/100 before and after repair, with no measured improvement in this test; fault-type identification has limited coverage and code is forthcoming."
