@@ -1,0 +1,91 @@
+# 首页导读。每项引用库中唯一的 arXiv 编号。focus 用作时间轴短标题，guide 用作阅读提示。
+# pick 分为 start（入门）和 recent（近期精选），未标 pick 的条目仍属于各方向精选。
+# Autonomous driving
+- id: "2309.17080"  # GAIA-1
+  pick: start
+  focus: 驾驶视频生成
+  focus_en: Driving video
+  guide: 观察视频、文字和自车动作如何共同控制下一段驾驶场景。
+  guide_en: See how video, text and ego actions jointly steer a driving scene.
+- id: "2311.16038"  # OccWorld
+  guide: 在三维占用网格中同时预测道路环境和自车轨迹。
+  guide_en: Predict how the scene and the ego vehicle move together in a 3D occupancy grid.
+- id: "2405.17398"  # Vista
+  focus: 多粒度控制
+  focus_en: Multi-level control
+  guide: 比较转向指令、目标点和完整轨迹对驾驶视频的控制效果。
+  guide_en: Compare steering commands, goal points and full trajectories as controls for video generation.
+- id: "2503.20523"  # GAIA-2
+  focus: 多相机仿真
+  focus_en: Multi-camera views
+  guide: 改变交通参与者或道路条件，检查不同相机视角能否保持一致。
+  guide_en: Change traffic or road conditions and check consistency across cameras.
+- id: "2512.10958"  # WorldLens
+  guide: 对照画面质量、动作跟随与下游任务表现，理解各项指标的差异。
+  guide_en: Compare visual quality, action following and downstream performance in the same benchmark.
+- id: "2612.08782"  # TASC
+  pick: recent
+  focus: 轨迹与场景记忆
+  focus_en: Plan and scene memory
+  guide: 固定起始画面，只改横向行驶计划，检验生成视频是否真的跟随轨迹。
+  guide_en: Hold the initial view fixed and change the lateral plan to test whether the video follows it.
+
+# Embodied AI
+- id: "2310.06114"  # UniSim
+  pick: start
+  focus: 交互式仿真
+  focus_en: Interactive simulation
+  guide: 从动作预测视觉后果，再用模拟经验训练机器人策略。
+  guide_en: Predict what an action will look like and use the simulated experience to train a policy.
+- id: "2412.03572"  # NWM
+  focus: 视觉导航
+  focus_en: Visual navigation
+  guide: 预演几条候选路线的第一视角画面，再选择通向目标的动作。
+  guide_en: Preview first-person views along candidate routes to choose actions that reach a goal.
+- id: "2510.10125"  # Ctrl-World
+  focus: 多视角操作
+  focus_en: Multi-view control
+  guide: 看机器人如何利用位姿检索历史画面，在多视角模拟器中评估策略。
+  guide_en: Follow pose-based memory retrieval and see how a multi-view simulator evaluates policies.
+- id: "2607.22530"  # ViTacWorld
+  guide: 相机看不清接触时，触觉预测能给操作策略补充哪些信息？
+  guide_en: What does predicted touch add when cameras cannot see a contact clearly?
+- id: "2607.26789"  # CheckVLA
+  guide: 对照预测和实际观测，判断机器人何时需要修正尚未执行的动作。
+  guide_en: Compare predicted and observed states to decide when to revise pending commands.
+- id: "2612.10559"  # LinearEWM
+  pick: recent
+  focus: 闭环策略训练
+  focus_en: Closed-loop learning
+  guide: 用双臂动作预测三个相机的画面，把模拟观测反馈给正在训练的策略。
+  guide_en: Predict three camera views from dual-arm actions and feed the observations back into policy training.
+
+# General and game environments
+- id: "2301.04104"  # DreamerV3
+  pick: start
+  focus: 想象中的策略学习
+  focus_en: Imagined rollouts
+  guide: 在潜在空间中预演动作结果，理解策略如何从想象的经验中学习。
+  guide_en: Trace how a policy learns from trajectories imagined in a latent world model.
+- id: "2310.16828"  # TD-MPC2
+  guide: 对比直接训练策略与在潜在动力学模型中优化短期动作序列。
+  guide_en: Compare policy learning with optimizing short action sequences in a latent dynamics model.
+- id: "2405.12399"  # DIAMOND
+  guide: 借 Atari 游戏观察微小的视觉细节如何影响策略学习。
+  guide_en: Study how small visual details in Atari games affect policy learning.
+- id: "2408.14837"  # GameNGen
+  focus: 神经游戏引擎
+  focus_en: Neural game engine
+  guide: 从玩家动作和此前画面生成 DOOM 的下一帧，观察误差如何累积。
+  guide_en: Generate the next frame of DOOM from actions and prior frames, then examine error accumulation.
+- id: "2506.18701"  # Matrix-Game
+  focus: 键鼠交互
+  focus_en: Keyboard and mouse
+  guide: 看键盘移动和鼠标转向如何共同控制 Minecraft 画面。
+  guide_en: See how keyboard movement and mouse rotation control the generated Minecraft view.
+- id: "2612.08135"  # Waypoint-2
+  pick: recent
+  focus: 实时视频流
+  focus_en: Real-time streaming
+  guide: 拆开历史编码与逐帧去噪，分别看生成速度和鼠标控制精度。
+  guide_en: Separate history encoding from frame denoising and compare throughput with mouse responsiveness.

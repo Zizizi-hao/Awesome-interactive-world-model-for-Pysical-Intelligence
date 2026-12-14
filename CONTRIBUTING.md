@@ -6,7 +6,8 @@
 
 - [`data.yaml`](data.yaml) —— 数据入口，包含元信息、分类定义，并通过 `includes` 引用各分类文件
 - [`data/`](data/) —— 论文条目按分类拆分存放（`driving.yaml` / `embodied.yaml` / `general.yaml`）
-- [`README.md`](README.md) / [`README.en.md`](README.en.md) —— 中英文主页，由脚本同时生成，**请勿手动编辑**
+- [`topics.yaml`](topics.yaml) 按主要研究问题组织论文，[`reading.yaml`](reading.yaml) 保存精选导读和时间轴短标题。两者用带引号的 arXiv 编号引用论文。
+- [中文首页](README.md)、[英文首页](README.en.md)、[`papers/`](papers/) 下的完整目录、[`docs/`](docs/) 下的两张时间轴和检索数据 `library.js` 均由脚本生成。**请勿手动编辑这些生成文件。**
 
 ## 添加/修改条目
 
@@ -40,14 +41,21 @@
 
 2. 把 `data.yaml` 里 `meta.updated` 改成今天的日期（README 的「最后更新」读这一行，不要用 git 提交日）。
 
-3. 本地同时重新生成中英文 README：
+3. 在 `topics.yaml` 中把编号加入对应方向下的一个主主题。跨主题论文按主要研究问题归类。未归类的论文仍可检索，并在完整目录的「其他论文」中显示。移除论文时一并清理主题和导读中的引用。
+
+4. 如需调整首页精选，在 `reading.yaml` 中填写双语 `guide` 和 `guide_en`，按阅读顺序排列。每个方向的 `pick: start` 和 `pick: recent` 分别指定入门和近期推荐。后者由维护者选择，更新时请检查是否需要替换。设置 `focus` 和 `focus_en` 可将论文放上时间轴，每个方向每个首发年选一篇。保持短标题简洁，生成后目视检查两版图。
+
+5. 重新生成并检查双语页面和网站索引。
 
 ```bash
 pip install pyyaml   # 首次需要
-python scripts/generate_readme.py
+python3 scripts/generate_readme.py
+python3 -m unittest discover -s tests
 ```
 
-4. 将修改的 `data/*.yaml`、`data.yaml`、`README.md` 与 `README.en.md` 一并提交 PR。CI 会检查两版是否与数据同步；缺少英文点评或机构翻译时，生成脚本会指出对应条目。
+6. 将数据和有改动的生成文件一起提交 PR。CI 会核对生成结果、双语链接及论文条目。
+
+用浏览器打开 [`docs/index.html`](docs/index.html) 即可离线检索。页面本身由 `docs/index.html`、`docs/style.css` 和 `docs/app.js` 维护。部署时可在 [GitHub Pages 设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 中选择从 `main` 的 `/docs` 目录发布。
 
 首页介绍的英文翻译位于 `data.yaml` 的 `meta.subtitle_en` 和 `meta.description_en`；分类英文名使用 `name_en`。更新介绍或点评时，请同步修改对应译文。
 

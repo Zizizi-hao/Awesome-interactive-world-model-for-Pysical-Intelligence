@@ -6,7 +6,8 @@ Thanks for contributing! This repository keeps data separate from presentation:
 
 - [`data.yaml`](data.yaml) contains metadata and category definitions, and references category files through `includes`.
 - [`data/`](data/) stores paper entries by category (`driving.yaml`, `embodied.yaml`, and `general.yaml`).
-- [`README.md`](README.md) and [`README.en.md`](README.en.md) are the Chinese and English homepages. Both are generated automatically; **do not edit them manually**.
+- [`topics.yaml`](topics.yaml) groups papers by research question. [`reading.yaml`](reading.yaml) holds the reading guides and timeline labels. Both reference papers by quoted arXiv ID.
+- The [Chinese](README.md) and [English](README.en.md) homepages, full catalogues in [`papers/`](papers/), both timelines and the search data in [`docs/`](docs/) are generated. **Do not edit these outputs manually.**
 
 ## Adding or editing entries
 
@@ -39,14 +40,21 @@ Thanks for contributing! This repository keeps data separate from presentation:
 
 2. Set `meta.updated` in `data.yaml` to today's date. The README's last-updated date comes from this field, rather than the Git commit date.
 
-3. Regenerate both READMEs locally:
+3. Add the ID to one topic in `topics.yaml` under the correct category. Choose the main research question for interdisciplinary papers. Unassigned papers remain searchable and appear under “Other papers” in the catalogue. When removing a paper, also remove its topic and reading guide references.
+
+4. To change the homepage selection, add bilingual `guide` and `guide_en` text to `reading.yaml` in reading order. Use `pick: start` and `pick: recent` for the introductory and recent picks in each area. Review recent picks when curating new papers. Set `focus` and `focus_en` for one paper per area and first publication year on the timeline. Keep labels short and check both rendered versions.
+
+5. Regenerate and check the bilingual pages and search index.
 
 ```bash
 pip install pyyaml
-python scripts/generate_readme.py
+python3 scripts/generate_readme.py
+python3 -m unittest discover -s tests
 ```
 
-4. Include the changed `data/*.yaml`, `data.yaml`, `README.md`, and `README.en.md` in your pull request. CI checks both READMEs against the data. If an English summary or organization translation is missing, the generator identifies the affected entry.
+6. Include the data and changed generated files in your pull request. CI checks generated content, bilingual links and paper entries.
+
+Open [`docs/index.html`](docs/index.html) in a browser for offline search. The interface lives in `docs/index.html`, `docs/style.css` and `docs/app.js`. For hosting, [configure GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) to publish from `/docs` on `main`.
 
 English homepage text is stored in `meta.subtitle_en` and `meta.description_en` in `data.yaml`; category names use `name_en`. Update the corresponding translation whenever the source text changes.
 

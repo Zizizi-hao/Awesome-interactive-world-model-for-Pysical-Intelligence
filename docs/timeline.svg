@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 450" role="img" aria-labelledby="title desc">
+<title id="title">交互世界模型年度代表作</title>
+<desc id="desc">2023 GAIA-1, 2024 Vista, 2025 GAIA-2, 2026 TASC, 2023 UniSim, 2024 NWM, 2025 Ctrl-World, 2026 LinearEWM, 2023 DreamerV3, 2024 GameNGen, 2025 Matrix-Game, 2026 Waypoint-2</desc>
+<style>text{font-family:Inter,"Segoe UI",Arial,"Noto Sans CJK SC",sans-serif}</style>
+<rect width="100%" height="100%" rx="20" fill="#fbfcfe"/>
+<g fill="#1b3146" font-size="25" font-weight="700" text-anchor="middle">
+<text x="350" y="47">2023</text>
+<text x="596" y="47">2024</text>
+<text x="842" y="47">2025</text>
+<text x="1088" y="47">2026</text>
+</g>
+<path d="M40 38H180m-10-7 10 7-10 7" fill="none" stroke="#93a4b7" stroke-width="2"/>
+<g transform="translate(0 124)" fill="#ae4916">
+<rect x="14" y="-54" width="1226" height="108" rx="14" fill="#fff3e9"/>
+<path transform="translate(32 -16) scale(1.4)" d="M3 15v-4l2-2 2-5h10l2 5 2 2v4M3 15h18M5 9h14M6 12h2m8 0h2M5 15v3m14-3v3" fill="none" stroke="#ae4916" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76" y="7" font-weight="700" font-size="19">自动驾驶</text>
+<path d="M240 0H1216m-10-6 10 6-10 6" stroke="#ae4916" fill="none" stroke-width="2" opacity=".5"/>
+<g transform="translate(350 0)" text-anchor="middle">
+<circle r="7" stroke="#fff3e9" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">GAIA-1</text>
+<text y="32" fill="#34465b" font-size="18">驾驶视频生成</text>
+</g>
+<g transform="translate(596 0)" text-anchor="middle">
+<circle r="7" stroke="#fff3e9" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">Vista</text>
+<text y="32" fill="#34465b" font-size="18">多粒度控制</text>
+</g>
+<g transform="translate(842 0)" text-anchor="middle">
+<circle r="7" stroke="#fff3e9" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">GAIA-2</text>
+<text y="32" fill="#34465b" font-size="18">多相机仿真</text>
+</g>
+<g transform="translate(1088 0)" text-anchor="middle">
+<circle r="7" stroke="#fff3e9" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">TASC</text>
+<text y="32" fill="#34465b" font-size="18">轨迹与场景记忆</text>
+</g>
+</g>
+<g transform="translate(0 244)" fill="#185bb2">
+<rect x="14" y="-54" width="1226" height="108" rx="14" fill="#edf4ff"/>
+<path transform="translate(32 -16) scale(1.4)" d="M4 20h14M7 20l1-5 7-5-5-5M6 5h4m-4 0L3 8m3-3L3 2M16 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM14 20l-1-5" fill="none" stroke="#185bb2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76" y="7" font-weight="700" font-size="19">具身智能</text>
+<path d="M240 0H1216m-10-6 10 6-10 6" stroke="#185bb2" fill="none" stroke-width="2" opacity=".5"/>
+<g transform="translate(350 0)" text-anchor="middle">
+<circle r="7" stroke="#edf4ff" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">UniSim</text>
+<text y="32" fill="#34465b" font-size="18">交互式仿真</text>
+</g>
+<g transform="translate(596 0)" text-anchor="middle">
+<circle r="7" stroke="#edf4ff" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">NWM</text>
+<text y="32" fill="#34465b" font-size="18">视觉导航</text>
+</g>
+<g transform="translate(842 0)" text-anchor="middle">
+<circle r="7" stroke="#edf4ff" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">Ctrl-World</text>
+<text y="32" fill="#34465b" font-size="18">多视角操作</text>
+</g>
+<g transform="translate(1088 0)" text-anchor="middle">
+<circle r="7" stroke="#edf4ff" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">LinearEWM</text>
+<text y="32" fill="#34465b" font-size="18">闭环策略训练</text>
+</g>
+</g>
+<g transform="translate(0 364)" fill="#6847ad">
+<rect x="14" y="-54" width="1226" height="108" rx="14" fill="#f4effd"/>
+<path transform="translate(32 -16) scale(1.4)" d="M7 6h10q3 0 4 6l1 5q-1 4-6-1H8q-5 5-6 1l1-5q1-6 4-6ZM6 11h4M8 9v4m7-1h.2m2-2h.2" fill="none" stroke="#6847ad" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76" y="7" font-weight="700" font-size="19">通用 / 游戏</text>
+<path d="M240 0H1216m-10-6 10 6-10 6" stroke="#6847ad" fill="none" stroke-width="2" opacity=".5"/>
+<g transform="translate(350 0)" text-anchor="middle">
+<circle r="7" stroke="#f4effd" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">DreamerV3</text>
+<text y="32" fill="#34465b" font-size="18">想象中的策略学习</text>
+</g>
+<g transform="translate(596 0)" text-anchor="middle">
+<circle r="7" stroke="#f4effd" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">GameNGen</text>
+<text y="32" fill="#34465b" font-size="18">神经游戏引擎</text>
+</g>
+<g transform="translate(842 0)" text-anchor="middle">
+<circle r="7" stroke="#f4effd" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">Matrix-Game</text>
+<text y="32" fill="#34465b" font-size="18">键鼠交互</text>
+</g>
+<g transform="translate(1088 0)" text-anchor="middle">
+<circle r="7" stroke="#f4effd" stroke-width="4"/>
+<text y="-15" font-size="25" font-weight="700">Waypoint-2</text>
+<text y="32" fill="#34465b" font-size="18">实时视频流</text>
+</g>
+</g>
+</svg>

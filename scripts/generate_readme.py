@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Generate Chinese and English READMEs from shared data.yaml.
+"""Build the bilingual guide, full catalogues, timelines and searchable library.
 
 Usage:
     python3 scripts/generate_readme.py
 """
 
 import datetime
+import json
 import re
 import sys
 from pathlib import Path
+
+if __package__:
+    from .generate_timeline import render_timeline
+else:
+    from generate_timeline import render_timeline
 
 try:
     import yaml
@@ -45,15 +51,26 @@ TEXT = {
         "wam_caption": "世界动作模型（WAM）的演进",
         "wam_credit": "Lu 等（2026），{paper}，图 1",
         "legend": "交互能力图例",
-        "legend_header": "| 图标 | 含义 |",
-        "contents": "目录",
-        "count": "（{count}）",
+        "contents": "按研究问题浏览",
+        "browse": "浏览全部 {count} 篇",
+        "home": "返回首页",
+        "index": "| 方向导读 | 完整目录 | 入门经典 | 近期精选 |",
+        "timeline": "年度代表作",
+        "timeline_alt": "自动驾驶、具身智能与通用世界模型的研究时间轴",
+        "timeline_note": "每年每个方向各选一篇，按 arXiv 首次提交年份排列。下方导读附论文链接。",
+        "figures": "交互原理与每月收录趋势",
+        "search": "在线检索论文",
+        "offline": "离线检索",
+        "search_text": "下载仓库后，用浏览器打开 [`docs/index.html`](docs/index.html)。支持中英文搜索，可按研究主题、年份、发表场所、能力和代码链接筛选。无需启动服务器。",
+        "back": "返回研究问题",
+        "questions": "| 主题 | 研究问题 | 篇数 |",
+        "other": "其他论文",
         "table_header": "| 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |",
         "contributing": "如何贡献",
         "contribution_text": (
             "欢迎通过 Issue / PR 补充或修正条目。论文条目按分类存放在 [`data/`](data/) 目录下"
             "（入口为 [`data.yaml`](data.yaml)），请在数据文件中维护中英文点评，"
-            "并运行 `python3 scripts/generate_readme.py` 同时重新生成中英文 README，"
+            "并运行 `python3 scripts/generate_readme.py` 同时重新生成双语主页、目录、时间轴和检索数据，"
             "字段规范见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。"
         ),
         "license": "本仓库内容采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可。",
@@ -71,16 +88,27 @@ TEXT = {
         "wam_caption": "Evolution of World-Action Models (WAMs)",
         "wam_credit": "Figure 1 from {paper} by Lu et al. (2026)",
         "legend": "Interactive capabilities",
-        "legend_header": "| Icon | Meaning |",
-        "contents": "Contents",
-        "count": " ({count})",
+        "contents": "Browse by research question",
+        "browse": "Browse all {count} papers",
+        "home": "Back to the guide",
+        "index": "| Reading guide | Full catalogue | Start here | Recent pick |",
+        "timeline": "Selected papers by year",
+        "timeline_alt": "Timeline of selected driving, embodied AI and general world models",
+        "timeline_note": "One paper per area per year, dated by first arXiv submission. The reading guides below link to each paper.",
+        "figures": "How interaction works and monthly paper counts",
+        "search": "Search the library",
+        "offline": "Offline search",
+        "search_text": "Download the repository and open [`docs/index.html`](docs/index.html#lang=en) in your browser. Select **EN** for English. Search in either language and filter by topic, year, venue, capabilities and code availability. No server required.",
+        "back": "Back to research questions",
+        "questions": "| Topic | Research question | Papers |",
+        "other": "Other papers",
         "table_header": "| Paper | Publication | Organization | Capabilities | Links | Summary |",
         "contributing": "Contributing",
         "contribution_text": (
             "Add or correct entries through Issues or pull requests. Papers are stored by category in "
             "[`data/`](data/), with [`data.yaml`](data.yaml) as the entry point. Maintain both Chinese and "
             "English summaries in the data files, then run `python3 scripts/generate_readme.py` to "
-            "regenerate both READMEs. See [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md) for the field specification."
+            "regenerate both guides, catalogues, timelines and search data. See [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md) for the field specification."
         ),
         "license": "This repository's content is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
         "links": {"arxiv": "Paper", "project": "Project", "code": "Code", "demo": "Demo"},
@@ -147,6 +175,8 @@ def load_data() -> dict:
             p.setdefault("_source", rel)
         papers.extend(inc_papers)
     data["papers"] = papers
+    for key in ("reading", "topics"):
+        data[key] = load_yaml(ROOT / data[key]) if data.get(key) else []
     return data
 
 
@@ -222,61 +252,112 @@ def github_anchor(heading: str) -> str:
     return anchor.strip().replace(" ", "-")
 
 
+def paper_id(paper):
+    return paper.get("links", {}).get("arxiv") or paper["title"]
+
+
+def validate_guide(data):
+    papers = {paper_id(p): p for p in data["papers"]}
+    if len(papers) != len(data["papers"]):
+        raise ValueError("Duplicate paper ID")
+    assigned = set()
+    topics = set()
+    for t in data.get("topics", []):
+        if not re.fullmatch("[a-z][a-z0-9-]*", t["id"]) or t["id"] in topics:
+            raise ValueError(f"Invalid or duplicate topic: {t['id']}")
+        topics.add(t["id"])
+        for key in ("name", "question", "name_en", "question_en"):
+            if not t.get(key) or (key.endswith("_en") and CJK.search(t[key])):
+                raise ValueError(f"Invalid {key} for topic {t['id']}")
+        for pid in t["papers"]:
+            if pid in assigned or pid not in papers or papers[pid]["category"] != t["category"]:
+                raise ValueError(f"Duplicate, missing or miscategorised paper in {t['id']}: {pid}")
+            assigned.add(pid)
+    selected, slots, picks = set(), set(), set()
+    for item in data.get("reading", []):
+        pid = item["id"]
+        if (pid in selected or pid not in papers or not papers[pid].get("short")
+                or not papers[pid].get("links", {}).get("arxiv")):
+            raise ValueError(f"Duplicate, missing or unnamed reading selection: {pid}")
+        selected.add(pid)
+        p = papers[pid]
+        for key in ("guide", "focus"):
+            if key == "focus" and "focus" not in item and "focus_en" not in item:
+                continue
+            if not item.get(key) or not item.get(key + "_en") or CJK.search(item[key + "_en"]):
+                raise ValueError(f"Invalid bilingual {key} for {pid}")
+        if item.get("focus"):
+            slot = (p["category"], p["year"])
+            if slot in slots:
+                raise ValueError(f"Duplicate timeline position: {slot}")
+            slots.add(slot)
+        if item.get("pick"):
+            pick = (p["category"], item["pick"])
+            if pick in picks or item["pick"] not in ("start", "recent"):
+                raise ValueError(f"Invalid or duplicate pick: {pick}")
+            picks.add(pick)
+
+
+def filename(category, language):
+    return category + (".en.md" if language == "en" else ".md")
+
+
+def heading(category, language):
+    return f"{category['name']} {category['name_en']}" if language == "zh" else category["name_en"]
+
+
+def paper_link(paper):
+    return f"[{esc(paper['short'])}](https://arxiv.org/abs/{paper_id(paper)})"
+
+
 def render_readme(data: dict, language: str = "zh") -> str:
     validate_data(data)
+    validate_guide(data)
     text = TEXT[language]
     meta = data["meta"]
-    categories = data["categories"]
-    papers = data["papers"]
-
+    papers = {paper_id(p): p for p in data["papers"]}
+    reading = data.get("reading", [])
+    topics = data.get("topics", [])
+    guides, browse = {}, {}
+    library = meta.get("library_url")
+    search_link = library + ("#lang=en" if language == "en" else "") if library else "#" + github_anchor(text["offline"])
     lines = [
-        "<!-- ============================================================ -->",
-        f"<!-- {text['generated']} -->",
-        "<!-- ============================================================ -->",
-        "",
-        f"# {localized(meta, 'title', language)}",
-        "",
-        text["switch"],
-        "",
-        f"> {localized(meta, 'subtitle', language)}",
-        "",
-        localized(meta, "description", language).strip(),
-        "",
-        text["stats"].format(count=len(papers), updated=last_updated(meta)),
-        "",
+        f"<!-- {text['generated']} -->", "",
+        f"# {localized(meta, 'title', language)}", "",
+        text["switch"], "",
+        f"> {localized(meta, 'subtitle', language)}", "",
+        text["stats"].format(count=len(papers), updated=last_updated(meta))
+        + f" · **[{text['search']} ↗]({search_link})**", "",
+        text["index"], "| :--- | :--- | :--- | :--- |",
+    ]
+    for c in data["categories"]:
+        cid = c["id"]
+        guides[cid] = [(papers[g["id"]], g) for g in reading if papers[g["id"]]["category"] == cid]
+        picks = {g["pick"]: paper_link(p) for p, g in guides[cid] if g.get("pick")}
+        count = sum(p["category"] == cid for p in papers.values())
+        browse[cid] = f"[{text['browse'].format(count=count)}](papers/{filename(cid, language)})"
+        anchor = github_anchor(heading(c, language))
+        lines.append(f"| [{localized(c, 'name', language)}](#{anchor}) | {browse[cid]} | "
+                     f"{picks.get('start', '—')} | {picks.get('recent', '—')} |")
+    if any(g.get("focus") for g in reading):
+        timeline = "timeline.en.svg" if language == "en" else "timeline.svg"
+        lines += [
+            "", f"## {text['timeline']}", "",
+            f"![{text['timeline_alt']}](docs/{timeline})", "", text["timeline_note"],
+        ]
+    lines += [
+        "", f"<details><summary>{text['figures']}</summary>", "",
+        localized(meta, "description", language).strip(), "",
         '<p align="center">',
         f'  <img src="{text["overview_image"]}" alt="{text["overview_alt"]}" width="760">',
-        "</p>",
-        "",
-        '<p align="center">',
+        "</p>", "", '<p align="center">',
         f'  <img src="{text["chart_image"]}" alt="{text["chart_alt"]}" width="760">',
-        "</p>",
-        "",
-        f"## {text['legend']}",
-        "",
-        text["legend_header"],
-        "| :---: | :--- |",
+        "</p>", "", "</details>",
     ]
-    for _, icon, label in FEATURE_ICONS:
-        lines.append(f"| {icon} | {label[language]} |")
-
-    lines += ["", f"## {text['contents']}", ""]
-    for c in categories:
-        count = sum(1 for p in papers if p["category"] == c["id"])
-        heading = f"{c['name']} {c['name_en']}" if language == "zh" else c["name_en"]
-        lines.append(f"- [{heading}](#{github_anchor(heading)}){text['count'].format(count=count)}")
-
-    for c in categories:
-        cat_papers = sorted(
-            (p for p in papers if p["category"] == c["id"]),
-            key=lambda p: (-p["year"], p["title"]),
-        )
-        lines += [
-            "",
-            f"## {c['name']} {c['name_en']}" if language == "zh" else f"## {c['name_en']}",
-            "",
-        ]
-        if c["id"] == "embodied":
+    for c in data["categories"]:
+        cid = c["id"]
+        lines += ["", f"## {heading(c, language)}", ""]
+        if cid == "embodied":
             lines += [
                 '<p align="center">',
                 '  <a href="assets/wam-survey.png">',
@@ -284,40 +365,96 @@ def render_readme(data: dict, language: str = "zh") -> str:
                 "  </a><br>",
                 f"  <strong>{text['wam_caption']}</strong><br>",
                 f"  <sub>{text['wam_credit'].format(paper=WAM_SURVEY)}</sub>",
-                "</p>",
-                "",
+                "</p>", "",
             ]
-        lines += [
-            text["table_header"],
-            "| :--- | :--- | :--- | :---: | :--- | :--- |",
+        for p, item in guides[cid]:
+            lines.append(f"- **{paper_link(p)}** ({p['year']}) · {localized(item, 'guide', language)}")
+        links = [
+            f"[{localized(t, 'name', language)}](papers/{filename(cid, language)}#{github_anchor(localized(t, 'name', language))})"
+            for t in topics if t["category"] == cid
         ]
-        lines += [render_paper_row(p, language) for p in cat_papers]
-
+        lines += ["", " · ".join([f"**{browse[cid]}**", *links])]
     lines += [
-        "",
-        f"## {text['contributing']}",
-        "",
-        text["contribution_text"],
-        "",
-        "## License",
-        "",
-        text["license"],
-        "",
+        "", f"## {text['offline']}", "", text["search_text"], "",
+        f"## {text['contributing']}", "", text["contribution_text"], "",
+        "## License", "", text["license"], "",
     ]
-
     return "\n".join(lines)
 
 
-def main() -> None:
-    data = load_data()
+def render_catalogue(data, category, language):
+    text = TEXT[language]
+    cid = category["id"]
+    other = "en" if language == "zh" else "zh"
+    papers = {paper_id(p): p for p in data["papers"] if p["category"] == cid}
+    topics = [t for t in data.get("topics", []) if t["category"] == cid]
+    remaining = papers.keys() - {pid for t in topics for pid in t["papers"]}
+    if remaining:
+        # New papers remain accessible before editorial topic assignment.
+        topics.append({"name": text["other"], "papers": sorted(remaining)})
+    lines = [
+        f"<!-- {text['generated']} -->", "", f"# {heading(category, language)}", "",
+        f"[{text['home']}](../{README_FILES[language].name}) · "
+        f"[{'English' if language == 'zh' else '简体中文'}]({filename(cid, other)})", "",
+        text["stats"].format(count=len(papers), updated=last_updated(data["meta"])), "",
+        f"## {text['contents']}", "", text["questions"], "| :--- | :--- | ---: |",
+    ]
+    for t in topics:
+        name = localized(t, "name", language)
+        lines.append(f"| [{name}](#{github_anchor(name)}) | {localized(t, 'question', language)} | {len(t['papers'])} |")
+    labels = " · ".join(f"{icon} {label[language]}" for _, icon, label in FEATURE_ICONS)
+    lines += ["", f"**{text['legend']}**  {labels}"]
+    for t in topics:
+        lines += ["", f"## {localized(t, 'name', language)}", "", text["table_header"],
+                  "| :--- | :--- | :--- | :---: | :--- | :--- |"]
+        group = sorted((papers[k] for k in t["papers"]), key=lambda p: (p["year"], paper_id(p)), reverse=True)
+        lines.extend(render_paper_row(p, language) for p in group)
+        lines += ["", f"[↑ {text['back']}](#{github_anchor(text['contents'])})"]
+    return "\n".join(lines) + "\n"
+
+
+def render_library(data):
+    """Keep data local so the site also works when opened from disk."""
+    topics = data.get("topics", [])
+    topic_by_id = {pid: t["id"] for t in topics for pid in t["papers"]}
+    metadata = {
+        "updated": last_updated(data["meta"]),
+        "categories": data["categories"],
+        "topics": [{k: v for k, v in t.items() if k != "papers"} for t in topics],
+        "reading": data.get("reading", []),
+    }
+    rows = []
+    for p in data["papers"]:
+        record = {k: v for k, v in p.items() if not k.startswith("_")}
+        record.setdefault("links", {})
+        record["topic"] = topic_by_id.get(paper_id(p), "")
+        record["publication"] = render_venue(p)
+        rows.append(json.dumps(record, ensure_ascii=False, separators=(",", ":")))
+    header = json.dumps(metadata, ensure_ascii=False, separators=(",", ":"))
+    return "window.LIBRARY=" + header[:-1] + ',"papers":[\n' + ",\n".join(rows) + "\n]};\n"
+
+
+def generate_files(data):
+    # Render everything before writing, so a bad translation cannot cause a partial update.
+    files = {path: render_readme(data, lang) for lang, path in README_FILES.items()}
+    for lang in README_FILES:
+        for c in data["categories"]:
+            files[ROOT / "papers" / filename(c["id"], lang)] = render_catalogue(data, c, lang)
+        timeline = "timeline.en.svg" if lang == "en" else "timeline.svg"
+        files[ROOT / "docs" / timeline] = render_timeline(data, lang)
+    files[ROOT / "docs" / "library.js"] = render_library(data)
+    return files
+
+
+def main():
     try:
-        rendered = {language: render_readme(data, language) for language in README_FILES}
+        files = generate_files(load_data())
     except ValueError as error:
         sys.exit(str(error))
-    for language, content in rendered.items():
-        path = README_FILES[language]
+    for path, content in files.items():
+        path.parent.mkdir(exist_ok=True)
         path.write_text(content, encoding="utf-8")
-        print(f"Generated {path.name} with {len(data['papers'])} papers.")
+        print(f"Generated {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

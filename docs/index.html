@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A bilingual index of interactive world models for driving, robotics and games.">
+  <title>交互世界模型论文库 · Interactive World Models</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="library.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="logo" href="./index.html"><img src="mark.svg" alt="" width="33" height="36">World Models</a>
+      <nav>
+        <button id="library" data-text="library"></button>
+        <button id="milestones" data-text="timeline"></button>
+      </nav>
+      <button id="language" class="pill"></button>
+      <a class="repo" href="https://github.com/Zizizi-hao/Awesome-interactive-world-model-for-Pysical-Intelligence" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.74.08-.74 1.21.09 1.84 1.24 1.84 1.24 1.07 1.85 2.82 1.31 3.5 1 .11-.78.42-1.31.77-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17a4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.31c0 .32.22.71.83.59A12 12 0 0 0 12 0"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <svg viewBox="0 0 650 230" id="landscape" aria-hidden="true"></svg>
+        <h1 data-text="title"></h1>
+        <div id="stats"></div>
+        <div class="search">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="history" hidden>
+        <h2 data-text="timeline"></h2>
+        <p data-text="timelineNote"></p>
+        <div class="scroll"><img id="timeline"></div>
+      </section>
+      <div id="categories"></div>
+      <div class="layout">
+        <aside>
+          <div class="filter-heading">
+            <h2 data-text="filters"></h2>
+            <button id="reset" data-text="reset"></button>
+            <button id="toggle" aria-expanded="false" aria-controls="filters"></button>
+          </div>
+          <form id="filters">
+            <label><span data-text="topic"></span><select id="topic"></select></label>
+            <label><span data-text="year"></span><select id="year"></select></label>
+            <label><span data-text="venue"></span><select id="venue"></select></label>
+            <fieldset id="features">
+              <legend data-text="features"></legend>
+              <label><input type="checkbox" id="action"><span data-text="action"></span></label>
+              <label><input type="checkbox" id="realtime"><span data-text="realtime"></span></label>
+              <label><input type="checkbox" id="closedloop"><span data-text="closedloop"></span></label>
+              <label><input type="checkbox" id="longhorizon"><span data-text="longhorizon"></span></label>
+            </fieldset>
+            <fieldset>
+              <label><input type="checkbox" id="code"><span data-text="hasCode"></span></label>
+              <label><input type="checkbox" id="picks"><span data-text="picks"></span></label>
+            </fieldset>
+          </form>
+        </aside>
+        <section class="results">
+          <div class="toolbar">
+            <h2 id="count" aria-live="polite" tabindex="-1"></h2>
+            <select id="sort"></select>
+          </div>
+          <p id="question" hidden></p>
+          <div id="papers"></div>
+          <div id="empty" hidden>
+            <h3 data-text="empty"></h3>
+            <button id="clear" data-text="reset"></button>
+          </div>
+          <div id="pages"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">Awesome Interactive World Models <span>·</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
+  <noscript>请启用 JavaScript 浏览论文库。 Enable JavaScript to browse the library.</noscript>
+</body>
+</html>

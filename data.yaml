@@ -8,6 +8,7 @@
 
 meta:
   title: "Awesome Interactive World Models"
+  library_url: "https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/"
   subtitle: "面向自动驾驶与具身智能的可交互世界模型"
   subtitle_en: "Interactive world models for autonomous driving and embodied AI"
   updated: "2026-12-14"  # 增删论文时改这一行；不要用 git 提交日，否则 CI 会和同一次 commit 打架
@@ -24,6 +25,10 @@ meta:
     for policy learning in autonomous driving and embodied AI. This repository collects
     representative work, organized by application domain and annotated with its
     interactive capabilities.
+
+# 导读和主题只引用论文编号，论文内容仍由下方 includes 提供。
+reading: reading.yaml
+topics: topics.yaml
 
 categories:
   - id: driving
