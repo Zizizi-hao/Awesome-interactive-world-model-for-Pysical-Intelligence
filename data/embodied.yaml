@@ -4657,3 +4657,135 @@ papers:
     tags: ["动作后果预测", "跨视角泛化", "策略学习"]
     note: "将动作条件视频模型的多视角预测压缩为与视角无关的动作后果，用冻结的评估器训练策略。RoboCasa 新视角下，GR00T N1.6 的成功率从相同数据模仿学习的 47.4% 升至 60.3%。部署时仅运行策略，实机相机晃动时各任务成功率仍只有 26%–40%。"
     note_en: "Pools multi-view predictions from an action-conditioned video model into view-independent action consequences and trains policies with a frozen critic. Under novel RoboCasa views, GR00T N1.6 success rises from 47.4% with imitation on the same data to 60.3%. Only the policy runs at deployment. With a shaking camera, real-robot success ranges from 26% to 40% across tasks."
+
+  - title: "Efficient Latent Planning with Pretrained Encoders"
+    short: "Frozen Eyes"
+    org: "加州大学伯克利分校 / NVIDIA"
+    org_en: "UC Berkeley / NVIDIA"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.06637"
+    features: {action: true}
+    tags: ["冻结视觉编码器", "紧凑潜状态", "动作条件规划"]
+    note: "将冻结的视觉特征压缩为 192 维状态，按候选动作预测未来。Push-T 仿真中，DINOv2 ViT-S 版成功率为 90.0%，在单张 RTX A6000 上每次规划耗时 0.63 秒，DINO-WM 分别为 73.5% 和 131.8 秒。固定视角下的精细方块操作仍落后于 DINO-WM。"
+    note_en: "Compresses frozen visual features into a 192-dimensional state and forecasts outcomes of candidate actions. On simulated Push-T, the DINOv2 ViT-S variant reaches 90.0% success and uses one RTX A6000 to plan in 0.63 seconds, versus 73.5% and 131.8 seconds for DINO-WM. It still trails DINO-WM on precise cube manipulation with fixed cameras."
+
+  - title: "Denoising Predictive Coding: End-to-End Generative World Models"
+    short: "DPC"
+    org: "KAIST / POSTECH / 纽约大学"
+    org_en: "KAIST / POSTECH / New York University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.07941"
+      project: "https://kdwonn.github.io/dpc/"
+      code: "https://github.com/kdwonn/DPC"
+    features: {action: true, closedloop: true}
+    tags: ["去噪预测编码", "随机潜动力学", "动作条件规划", "机器人操作"]
+    note: "只让去噪梯度通过历史帧更新编码器，学习动作条件下的多种可能未来。Franka 实机上，每种策略在 5 项任务中共测试 50 次，DPC-WAM 成功率为 82%，对照模型 Cosmos3-Edge 为 72%。每项仅 10 次，成功由人工判定。"
+    note_en: "Routes denoising gradients to the encoder only through past frames to learn multiple possible futures conditioned on actions. Across 5 tasks and 50 trials per policy on a Franka robot, DPC-WAM succeeds in 82% of trials, compared with Cosmos3-Edge at 72%. Each task has only 10 trials per policy, with success judged by a human."
+
+  - title: "Ψ₀.₁: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation"
+    short: "Ψ₀.₁"
+    org: "南加州大学 Physical Superintelligence Lab / 得克萨斯农工大学 / WorldEngine AI"
+    org_en: "USC Physical Superintelligence Lab / Texas A&M University / WorldEngine AI"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.06431"
+      project: "https://psi-lab.ai/Psi01/"
+      code: "https://github.com/physical-superintelligence-lab/Psi01-ImgWM"
+    features: {realtime: true, closedloop: true}
+    tags: ["人形机器人", "时间条件预测", "视觉子目标"]
+    note: "每 0.8 秒依据新观测和指令预测 2.4 秒后的图像，引导人形机器人全身动作。世界模型独占一张 RTX 5090，生成 448×256 目标图用时 298 ms。家务流程允许失败后人工复位，平均进度为 84.8%，完全自主完成仅 3/10 次。"
+    note_en: "Every 0.8 seconds, the model predicts an image 2.4 seconds ahead from the latest observation and instruction to guide whole-body humanoid actions. A dedicated RTX 5090 generates a 448×256 goal image in 298 ms. Mean household task progress is 84.8% with manual resets allowed after failures. Only 3/10 runs finish autonomously."
+
+  - title: "World Model Predictive Safety Filtering"
+    short: "WMPSF"
+    org: "普林斯顿大学 / 斯坦福大学 / 天普大学"
+    org_en: "Princeton University / Stanford University / Temple University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.06735"
+      project: "https://iaseai-2027-psf.github.io/"
+    features: {action: true, closedloop: true}
+    tags: ["动作条件预测", "安全过滤", "机器人操作"]
+    note: "在潜空间预测拟执行动作及后续备选策略的结果，据此决定是否干预。机械臂处理瓶子时，每种方法各做 27 次实机试验，采用手工备选策略的过滤器使失败率从未过滤的 51.9% 降至 25.9%。加入学习式备选策略后失败率为 44.4%，学得的模型不提供形式化安全保证。"
+    note_en: "Predicts the latent outcomes of proposed actions and subsequent fallback policies to decide when to intervene. Across 27 hardware trials per method on robotic bottle disposal, filtering with hand-designed fallbacks lowers the unfiltered failure rate from 51.9% to 25.9%. Adding a learned fallback yields 44.4% failure. Learned models provide no formal safety guarantee."
+
+  - title: "Φ-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation"
+    short: "Φ-WAM"
+    org: "中国海洋大学 / 中国科学技术大学 / five-ages"
+    org_en: "Ocean University of China / University of Science and Technology of China / five-ages"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.06836"
+    features: {closedloop: true}
+    tags: ["潜空间预测", "动作片段", "门控融合"]
+    note: "从当前观测与语言预测潜在状态变化，再预测动作片段结束时的视觉特征，以一致性门控调节其对策略的影响。LIBERO-Plus Long 零样本成功率为 55.0%，去掉门控后为 50.1%，相机扰动下完整模型仅为 5.3%。未以外部动作控制预测。"
+    note_en: "Infers latent transitions from current observations and language, predicts visual features at the end of an action chunk, and gates their influence on the policy using consistency supervision. LIBERO-Plus Long zero-shot success reaches 55.0% versus 50.1% without the gate. Under camera shifts the full model reaches only 5.3%. External actions do not condition predictions."
+
+  - title: "Compositional Embodied World Models via Implicit Coupling"
+    org: "北京理工大学（珠海） / 自主智能无人系统全国重点实验室 / 北京理工大学人工智能学院"
+    org_en: "Beijing Institute of Technology, Zhuhai / National Key Lab of Autonomous Intelligent Unmanned Systems / School of AI, Beijing Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.07233"
+    features: {action: true, realtime: true, closedloop: true}
+    tags: ["组合动力学", "负载建模", "隐式耦合"]
+    note: "通过力和力矩双向耦合冻结的人形机器人动力学与可替换负载。在 MuJoCo 分布外倒立摆动作回放中，32 步全身终点归一化 MSE 从忽略负载时的 3.401 降至 0.780，策略反馈下增益不确定。单张 RTX 5090 上模型单步耗时 13.48 ms，不含策略与主机传输，未验证实机。"
+    note_en: "Couples frozen humanoid dynamics to interchangeable payloads through bidirectional forces and torques. On out-of-distribution inverted-pendulum action replay in MuJoCo, normalized 32-step whole-body endpoint MSE falls from 3.401 when ignoring the payload to 0.780. Gains are uncertain under policy feedback. On one RTX 5090, a model step takes 13.48 ms excluding policy and host transfers. No hardware trials were reported."
+
+  - title: "PAIRS: Causal Adaptation of World Model Agents through Test-time Paired Action Attribution"
+    short: "PAIRS"
+    org: "上海人工智能实验室 / 复旦大学 / 上海交通大学"
+    org_en: "Shanghai Artificial Intelligence Laboratory / Fudan University / Shanghai Jiao Tong University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.06903"
+      code: "https://github.com/OpenCausaLab/PAIRS"
+    features: {action: true, closedloop: true}
+    tags: ["世界模型复用", "测试时适应", "动作校正", "模型预测控制"]
+    note: "冻结 LE-WM 和规划器，在同一仿真状态下执行多种动作，用结果差异训练动作适配器。8 项任务的平均末步成功率在动力学改变时从 43.5% 升至 69.6%，动力学不变时从 79.2% 降至 78.3%。采集配对数据需要能恢复环境状态。"
+    note_en: "Keeps LE-WM and the planner frozen and trains an action adapter by comparing outcomes of alternative actions executed from the same simulated state. Across 8 tasks, mean final-step success rises from 43.5% to 69.6% under dynamics shifts and falls from 79.2% to 78.3% under unchanged dynamics. Collecting paired data requires state restoration."
+
+  - title: "Learning Persistent-State World Models from Video"
+    short: "PAST-WM"
+    org: "得克萨斯大学奥斯汀分校"
+    org_en: "The University of Texas at Austin"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.06840"
+      project: "https://vision.cs.utexas.edu/projects/PAST-WM/"
+    features: {action: true}
+    tags: ["持久潜状态", "动作条件预测", "操作过程规划"]
+    note: "从历史视频学习保留动作后果的潜状态，按候选动作逐步预测未来，为给定的操作计划排序。WP-PP 准确率为 49.6%，去掉多步目标后为 22.4%。CaptainCook4D 逐步错误检测 AP 为 0.479，PROVIA 为 0.364。规划限于候选计划选择。"
+    note_en: "Learns latent states from video history to retain action consequences and ranks predefined manipulation plans via action-conditioned rollouts. WP-PP accuracy is 49.6% versus 22.4% without multi-step objectives. Step-level mistake detection AP on CaptainCook4D is 0.479 versus 0.364 for PROVIA. Planning is limited to candidate selection."
+
+  - title: "Invariance Is Not Enough: Action-Grounding for Distractor-Robust Planning with JEPA World Models"
+    short: "CALI"
+    org: "约克大学（加拿大） / 南洋理工大学"
+    org_en: "York University, Canada / Nanyang Technological University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.07779"
+    features: {action: true, closedloop: true}
+    tags: ["动作条件预测", "逆动力学", "视觉干扰鲁棒性"]
+    note: "在 LeWM 上对齐不同干扰视图下的预测，训练时从潜状态变化反推动作。PushT 仿真的留出干扰条件下，闭环成功率由仅做预测对齐的 72.2% 升至 90.2%，数据增强结合相同逆动力学目标为 88.7%。干扰物均为合成背景，未遮挡任务物体。"
+    note_en: "Aligns LeWM predictions across different distractor views and trains an inverse model to recover actions from latent changes. Under held-out distractor conditions in simulated PushT, closed-loop success rises from 72.2% with predictive alignment alone to 90.2%, versus 88.7% with augmentation and the same inverse-dynamics objective. Synthetic background distractors never occlude task objects."

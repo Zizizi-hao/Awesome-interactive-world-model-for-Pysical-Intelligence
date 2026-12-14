@@ -1574,3 +1574,18 @@ papers:
     tags: ["合成训练视频", "动作条件生成", "分阶段训练"]
     note: "先用覆盖不同场景和动作的合成视频学习动态，再用少量精确标注的动作片段对齐。分阶段训练的 WBench 导航综合分为 80.71，混用相同两套数据训练为 74.81。定量评估仅覆盖 81 帧的导航视频。"
     note_en: "Learns dynamics from synthetic videos spanning diverse scenes and actions, then aligns them with a smaller set of precise action labels. The WBench navigation score is 80.71 versus 74.81 when mixing the same two datasets. Quantitative evaluation is limited to 81-frame navigation videos."
+
+  - title: "Beyond Pixels: Grounding Video World Models with State-Centric Information"
+    short: "Beyond Pixels"
+    org: "Kyutai"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.07837"
+      project: "https://kyutai.org/beyondpixels/"
+      code: "https://github.com/kyutai-labs/beyondpixels"
+    features: {action: true, realtime: true, closedloop: true, longhorizon: true}
+    tags: ["显式游戏状态", "神经游戏引擎", "想象强化学习"]
+    note: "将动作条件下的游戏状态预测与画面渲染分开。单张 H100 上，SCWM 每次状态更新耗时 8.5 ms，每个显示帧另需 11.7 ms。用 197M 参数的状态模型训练 PPO 后，迁移至 RocketSim 的触球成功率为 47.5%，直接在 RocketSim 训练为 64.0%。"
+    note_en: "Separates action-conditioned game state prediction from rendering. On one H100, SCWM takes 8.5 ms per state update plus 11.7 ms per displayed frame. A PPO policy trained in the 197M-parameter state model reaches 47.5% ball-touch success in RocketSim, compared with 64.0% for direct training in RocketSim."
