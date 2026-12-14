@@ -4346,3 +4346,182 @@ papers:
     tags: ["navigation", "action interface", "world model audit"]
     note: "审计冻结NWM的坐标系、归一化偏置及yaw环绕错配，无需重训即使150段RECON在1–16秒的平均DreamSim误差0.240→0.139；ActRosetta用受控路径比对训练与评测动作编码，属于模型诊断。100次World-in-World反馈任务修复前后均28/100成功，未证实控制增益；故障类型识别覆盖有限，代码待发布。"
     note_en: "Audits reference-frame, normalization-offset and yaw-wrapping mismatches in frozen NWM: without retraining, mean DreamSim error over 1–16 seconds on 150 RECON clips falls from 0.240 to 0.139. ActRosetta compares training and evaluation action encoders with controlled paths as a model diagnostic. World-in-World feedback-task success remains 28/100 before and after repair, with no measured improvement in this test; fault-type identification has limited coverage and code is forthcoming."
+
+  - title: "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents"
+    short: "Kairos3.2"
+    org: "Kairos Team / ACE Robotics"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.00978"
+      project: "https://kairos-agi.github.io/kairos32_website/"
+      code: "https://github.com/kairos-agi/kairos32"
+    features: {action: true, closedloop: true}
+    tags: ["世界动作模型", "动作筛选", "分层指令"]
+    note: "分层指令和潜动作预训练支持跨平台操作。世界模型预测 8 组候选动作的后果，策略执行选中序列的前几步后根据新观测调整动作。RoboTwin 2.0 仿真中，同一智能体加入预测筛选后，平均成功率从 90.6% 升至 91.3%。实机实验未单独验证这项增益。"
+    note_en: "Hierarchical instructions and latent-action pretraining support cross-embodiment manipulation. A world model predicts outcomes for 8 candidate action sequences. The policy executes a prefix and adapts to new observations. In RoboTwin 2.0 simulation, prediction-based selection raises mean success from 90.6% to 91.3% for the same agent. Hardware tests do not isolate this gain."
+
+  - title: "LaWM: Learning Physics from Real Video with Least Action World Models for Long-Horizon Consistency"
+    short: "LaWM"
+    org: "密歇根大学"
+    org_en: "University of Michigan"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2605.08279"
+      project: "https://chloeqxq.github.io/LaWM_ProjectPage/"
+      code: "https://github.com/UMich-CURLY/LaWM"
+    features: {action: true, closedloop: true, longhorizon: true}
+    tags: ["变分积分", "物理约束", "动作条件预测", "模型预测控制"]
+    note: "从视频中的物体轨迹学习拉格朗日量和外力，用变分积分预测运动。按验证集选择训练方案后，真实阻尼振荡视频的 42 帧轨迹 NRMSE 为 0.247，最佳对照为 0.328。使用仿真器提供的物体位姿，闭环 MPC 在训练时未见的质量与摩擦组合下推动 T 形块，成功率为 39.2%。"
+    note_en: "Learns a Lagrangian and forces from video tracks and predicts motion by variational integration. With training schedules selected on validation data, 42-frame trajectory NRMSE on real damped oscillations is 0.247 versus 0.328 for the best baseline. Using simulator object poses, closed-loop MPC succeeds in 39.2% of T-block pushing trials at unseen masses and friction values."
+
+  - title: "Xiaomi-Robotics-U0: Unified Embodied Synthesis with World Foundation Model"
+    short: "Xiaomi-Robotics-U0"
+    org: "小米机器人"
+    org_en: "Xiaomi Robotics"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2607.11643"
+      project: "https://robotics.xiaomi.com/xiaomi-robotics-u0.html"
+      code: "https://github.com/XiaomiRobotics/Xiaomi-Robotics-U0"
+    features: {action: true}
+    tags: ["多视角生成", "动作条件视频", "离线数据增强"]
+    note: "38B 自回归模型统一多视角场景合成、外观迁移和视频预测。用机器人动作渲染的掩码引导预测，WorldArena 的 EWMScore 为 73.64，SisyphusWorld 为 73.06。在 3 项实机任务中，离线外观增强提高了视觉干扰下按里程碑计分的任务进度，策略执行时不调用世界模型。"
+    note_en: "A 38B autoregressive model unifies multi-view scene synthesis, appearance transfer and video prediction. Guided by masks rendered from robot actions, it scores 73.64 on WorldArena EWMScore versus 73.06 for SisyphusWorld. Offline appearance augmentation improves milestone-based task progress under visual interference on 3 real-robot tasks. The world model is absent during execution."
+
+  - title: "DexUnity: Towards Unified Cross-Embodiment World Models for Dexterous Manipulation"
+    short: "DexUnity"
+    org: "中科院计算所 / 中国科学院大学 / 北京科技大学"
+    org_en: "ICT, CAS / University of Chinese Academy of Sciences / University of Science and Technology Beijing"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.01411"
+      project: "https://griseo-cyber.github.io/DexUnity/"
+    features: {action: true}
+    tags: ["灵巧操作", "跨本体迁移", "第一视角视频"]
+    note: "UniDexWorld 将人手与机械手动作渲染为相机对齐的网格序列，预测第一视角交互视频。在 100 段 EgoSteer-RealWorld 机器人视频上，LPIPS 为 0.0852，Wan2.2-Control-5B 为 0.1295。人手到机械手的迁移仅作定性展示，复杂接触时物体仍会变形。"
+    note_en: "UniDexWorld renders human and robotic hand motions as camera-aligned mesh sequences to predict egocentric interaction videos. On 100 EgoSteer-RealWorld robot clips, LPIPS is 0.0852 compared with Wan2.2-Control-5B’s 0.1295. Human-to-robot retargeting is demonstrated qualitatively, and objects can deform during complex contact."
+
+  - title: "World Models on Segmentation Features enable Mask-Guided Planning"
+    short: "SAM-WM"
+    org: "意大利国家研究委员会 ISTI / 比萨大学"
+    org_en: "ISTI-CNR / University of Pisa"
+    year: 2026
+    venue: "ECCV Workshop (UniWorld)"
+    category: "embodied"
+    links:
+      arxiv: "2612.01651"
+      project: "https://lorebianchi98.github.io/SAM-WM/"
+      code: "https://github.com/lorebianchi98/SAM-WM"
+    features: {action: true, closedloop: true}
+    tags: ["分割特征", "掩码目标", "模型预测控制"]
+    note: "在冻结的 SAM3 特征上学习候选动作的后果，用文本指定物体，再用预测掩码与目标掩码的 gIoU 引导滚动规划。Push-T 仿真成功率为 83%，直接输入掩码的 DINO-WM 为 19%。二维掩码难以区分深度，接触场景的长序列预测会漂移。"
+    note_en: "Learns to predict how candidate actions change frozen SAM3 features. A text query identifies the object and gIoU between predicted and target masks guides receding-horizon planning. Simulated Push-T success is 83% versus 19% for DINO-WM fed masks directly. Planar masks leave depth ambiguous, and long predictions drift during contact."
+
+  - title: "ShiftWM-Bench: Planning with Frozen Latent World Models under Hidden Within-Episode Dynamics Shifts"
+    short: "ShiftWM-Bench"
+    org: "广州大学"
+    org_en: "Guangzhou University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.01237"
+    features: {action: true, closedloop: true}
+    tags: ["隐藏动力学变化", "潜空间规划", "反馈适应"]
+    note: "复用冻结的 LeWM，以检索引导候选动作搜索，再按预测与观测的偏差调整方案。四项仿真任务中，规划器事先不知道动力学何时、如何改变。整回合平均成功率从原版的 47.7% 升至检索规划的 64.8%，加入恢复模块后为 72.7%，但该模块在 PushT 上降低了成功率。"
+    note_en: "Reuses frozen LeWM for retrieval-guided action search, adapting plans to discrepancies between predictions and observations. Across four simulated tasks with hidden mid-episode dynamics shifts, mean full-episode success rises from 47.7% for native LeWM to 64.8% with retrieval-guided planning and 72.7% with recovery. Recovery reduces success on PushT."
+
+  - title: "DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation"
+    short: "DexLaWAM"
+    org: "Elastic Robotics / 上海交通大学"
+    org_en: "Elastic Robotics / Shanghai Jiao Tong University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.00916"
+    features: {closedloop: true}
+    tags: ["潜空间预测", "手物几何", "双手操作"]
+    note: "沿用 LaWAM 预测未来视觉特征，以未来物体位姿和手相对物体的位置监督交互表征，执行时无需输入物体位姿。DexJoCo 随机物体划分下，5 项双手操作仿真任务的平均成功率为 42.7%，LaWAM 为 34.4%，改用估计位姿监督后为 36.9%。策略每执行 8 步重新观测。"
+    note_en: "Builds on LaWAM to predict visual features and supervises interaction tokens with future object poses and hand–object offsets. Inference needs no object pose input. Across 5 simulated bimanual tasks in the DexJoCo rand-obj split, mean success is 42.7% versus 34.4% for LaWAM. Using estimated pose supervision reduces DexLaWAM success to 36.9%. The policy observes again every 8 steps."
+
+  - title: "Anticipating Physical Consequences: Skill-Conditioned World Tokens for Robotic Manipulation"
+    short: "APC"
+    org: "香港科技大学（广州）"
+    org_en: "The Hong Kong University of Science and Technology (Guangzhou)"
+    year: 2026
+    venue: "AAAI"
+    category: "embodied"
+    links:
+      arxiv: "2612.01845"
+    features: {}
+    tags: ["技能条件预测", "三维几何", "策略学习"]
+    note: "根据预测的操作技能学习世界表征，训练时预测机器人关键点的未来轨迹和局部深度，部署时移除两个预测头。LIBERO-Plus 仿真成功率从 π0.5 的 72.4% 升至 80.6%。实机每类仅 20 次试验，论文未单独量化预测误差。"
+    note_en: "Conditions world tokens on predicted skills and trains them to forecast robot keypoints and local depth, removing both prediction heads at deployment. LIBERO-Plus simulation success rises from the π0.5 baseline of 72.4% to 80.6%. Hardware tests cover only 20 trials per category, with no separate quantitative evaluation of forecast accuracy."
+
+  - title: "UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark for Robotic Truck Unloading and Depalletizing"
+    short: "UnloadBench"
+    org: "清华大学 / SENAD / 北京大学 / 北京理工大学（珠海） / 中北大学"
+    org_en: "Tsinghua University / SENAD / Peking University / Beijing Institute of Technology, Zhuhai / North University of China"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.02100"
+      project: "https://senad-robotics.github.io/UnloadBench/"
+      code: "https://github.com/senad-robotics/UnloadBench"
+    features: {action: true, closedloop: true}
+    tags: ["抓取后果预测", "卸货与拆垛", "仿真闭环"]
+    note: "双世界模型预测每个候选抓取能否取下目标、会扰动哪些邻箱，并根据新观测重新排序。在 1,000 个仿真场景中，货车卸货和托盘拆垛的 UBS 分别为 38.8 和 74.3，深度感知基线为 3.4 和 49.6。两套系统的感知与决策都不同，尚无实机闭环评测。"
+    note_en: "A dual world model predicts pick success and which neighboring cartons would move, reranking candidates from new observations. Across 1,000 simulated scenes, truck unloading and depalletizing score 38.8 and 74.3 UBS versus 3.4 and 49.6 for a depth-based baseline. The systems differ in both perception and decision-making. Closed-loop hardware tests are absent."
+
+  - title: "OmniVTA: Visuo-Tactile World Modeling for Contact-Rich Robotic Manipulation"
+    short: "OmniVTA"
+    org: "新加坡国立大学 / 中科院自动化所 / 复旦大学 / TARS Robotics / 清华大学 / 中关村学院 / 北京航空航天大学"
+    org_en: "NUS / CASIA / Fudan University / TARS Robotics / Tsinghua University / Zhongguancun Academy / Beihang University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2603.19201"
+      project: "https://mrsecant.github.io/OmniVTA/"
+    features: {closedloop: true}
+    tags: ["视触觉世界模型", "接触预测", "反射控制"]
+    note: "双流世界模型从历史观测和动作预测短期接触变化，反射控制器以 60 Hz 比较触觉预测和实测值并修正动作。实机扰动下，启用该控制器使擦拭长度完成比例从 0.25 升至 0.60。该频率仅指反馈控制，未测试外部指定的未来动作。"
+    note_en: "A two-stream world model predicts short-term contact changes from past observations and actions. A 60 Hz reflex controller corrects motions using predicted and measured touch. Under real-robot perturbations, enabling the controller raises the fraction of target length wiped from 0.25 to 0.60. This rate describes feedback control only. Specified future actions are untested."
+
+  - title: "Beyond Single Goal Images: Learning Goal Metrics for LeWorldModel Planning"
+    short: "Beyond Single Goal Images"
+    org: "多特蒙德工业大学 / Lamarr 研究所"
+    org_en: "TU Dortmund University / Lamarr Institute for Machine Learning and Artificial Intelligence"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.01869"
+    features: {action: true, closedloop: true}
+    tags: ["目标集合", "代价学习", "模型预测控制"]
+    note: "冻结 LeWM 的动作条件动力学，为每组成功示例学习规划代价。按忽略推杆终点的 Push-T 仿真标准，三个随机种子的平均成功率为 90.8%，潜空间最近邻为 75.7%。世界模型训练时见过评测回合，目标投影器训练时未见。"
+    note_en: "Freezes the action-conditioned dynamics of LeWM and learns a planning cost for each set of successful examples. Under a simulated Push-T criterion that ignores the final pusher position, success averages 90.8% over three seeds versus 75.7% for latent nearest-neighbor search. Evaluation episodes were used to train the world model but held out from projector training."
+
+  - title: "ContextWorld: Benchmarking In-Context Dynamics Adaptation in Latent World Models"
+    short: "ContextWorld"
+    org: "华为 / 浙江大学 / 中国科学技术大学 / 广东省人工智能与数字经济实验室（深圳）"
+    org_en: "Huawei / Zhejiang University / University of Science and Technology of China / Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.01530"
+    features: {}
+    tags: ["反事实评测", "动力学适应", "交互历史"]
+    note: "在四个仿真环境的九项任务中检验潜空间世界模型能否从交互历史推断动力学。在 PushT 推杆位移测试中，冻结编码器微调后的 LeWM 在 98.83% 的配对比较中受益于正确的历史信息。延长动作序列后，多步误差仍为预测平均未来表征的 1.436 倍。该配置仅训练一次。"
+    note_en: "Tests whether latent world models infer dynamics from interaction history on nine tasks in four simulators. On PushT pusher displacement, matched history yields lower prediction error than swapped history in 98.83% of comparisons for LeWM fine-tuned with a frozen encoder, but with longer action sequences the multi-step error is 1.436 times that of predicting the mean future representation. This configuration has a single training run."

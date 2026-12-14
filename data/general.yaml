@@ -1466,3 +1466,34 @@ papers:
     tags: ["normalizing flow", "probabilistic dynamics", "latent planning"]
     note: "可逆图像流与动作条件概率预测器通过精确似然联合训练；LIBERO-PRO 定制单一放杯任务（50 场景×50 固定候选）中，三次训练的整段开环选择成功率为 46.0%，LeWM为23.3%、SMWM为32.7%；另验证Flappy Bird反馈MPC和Boxing想象策略学习。RTX PRO 6000上96×96图像对应潜状态单步预测1.19ms，Push-T完整CEM却需10.038秒；仅仿真且各任务单独训练。"
     note_en: "Jointly trains an invertible image flow and action-conditioned probabilistic predictor by exact likelihood. Across three training runs on a custom single-task LIBERO-PRO mug-placement setup (50 scenes × 50 fixed candidates), full-sequence open-loop selection succeeds at 46.0%, versus LeWM's 23.3% and SMWM's 32.7%; Flappy Bird feedback MPC and Boxing imagination-based policy learning are also evaluated. On an RTX PRO 6000, one latent-step prediction for 96×96 images takes 1.19ms, while a complete Push-T CEM decision takes 10.038 seconds. Evidence is simulation-only with separately trained task models."
+
+  - title: "WM-TRUST: Beyond Perceptual Fidelity, Auditing World Model Trustworthiness and Causal Consistency"
+    short: "WM-TRUST"
+    org: "中东技术大学 / 比尔肯特大学 / 得克萨斯农工大学 / 麻省理工学院 / 哈佛大学 / 剑桥大学"
+    org_en: "Middle East Technical University / Bilkent University / Texas A&M University / MIT / Harvard University / University of Cambridge"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.00270"
+      project: "https://sudeonder.github.io/wm-trust/"
+      code: "https://github.com/yagmurtrkmn/WM-Trust"
+    features: {}
+    tags: ["世界模型评测", "因果一致性", "误差累积"]
+    note: "从运动保真度、误差累积和因果一致性等八个维度评测世界模型。在 150 段 nuScenes 视频上，调整 Vista 的激活使运动不足的片段从 14.7% 降至 0.7%，但跟踪目标异常消失的比例从 20.4% 升至 27.8%。"
+    note_en: "Audits eight aspects of world models, including motion fidelity, error accumulation and causal consistency. On 150 nuScenes clips, steering Vista activations reduced the share of low-motion clips from 14.7% to 0.7%, but the fraction of tracked objects that disappeared unexpectedly rose from 20.4% to 27.8%."
+
+  - title: "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models"
+    short: "CohereWorld"
+    org: "清华大学 / 中国科学技术大学 / 美团 / 华中科技大学 / 南京大学"
+    org_en: "Tsinghua University / University of Science and Technology of China / Meituan / Huazhong University of Science and Technology / Nanjing University"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.02452"
+      project: "https://archernsy.github.io/CohereWorld/"
+    features: {action: true, longhorizon: true}
+    tags: ["相机动作条件", "回访一致性", "扩散后训练"]
+    note: "用不同相机动作分支间的一致性和重访同一位姿时的画面一致性作为奖励，对 HY-WorldPlay 做后训练。CohereBench 的 381 帧跨循环相位一致性为 0.9199，同骨干的 WorldCompass 为 0.9027。评测聚焦相机探索，训练和评测可能共用源序列。"
+    note_en: "Post-trains HY-WorldPlay with consistency rewards across camera-action branches and pose-matched revisits. At 381 frames on CohereBench, cross-cycle phase consistency is 0.9199 versus 0.9027 for WorldCompass with the same backbone. Evaluation focuses on camera exploration, and the training and evaluation sets may share source sequences."

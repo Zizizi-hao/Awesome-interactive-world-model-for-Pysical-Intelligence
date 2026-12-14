@@ -2152,3 +2152,19 @@ papers:
     tags: ["占用预测", "几何纹理编码", "观测记忆", "解码器适配"]
     note: "以几何纹理编码、固定观测记忆和历史残差预测自车位姿条件下的占用；Occ3D-nuScenes 的 1/2/3 秒端点平均 mIoU 为 46.76%，GenieDrive 为 42.59%。其中自身解码器适配贡献 39.81%→46.76%；尚无规划闭环验证。"
     note_en: "Predicts ego-pose-conditioned occupancy using geometry-as-texture encoding, fixed observation memory, and historical residuals. Mean endpoint mIoU at 1/2/3 seconds on Occ3D-nuScenes is 46.76%, versus GenieDrive's 42.59%. Decoder adaptation alone raises its own score from 39.81% to 46.76%; closed-loop planning remains untested."
+
+  - title: "EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning"
+    short: "EvoGauss"
+    org: "哈尔滨工业大学"
+    org_en: "Harbin Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.00716"
+      project: "https://emiyaning.github.io/EvoGauss/"
+      code: "https://github.com/EmiyaNing/EvoGauss"
+    features: {realtime: true}
+    tags: ["语义高斯", "多模态占用预测", "开环规划"]
+    note: "用相机和激光雷达初始化语义高斯，联合预测占用与自车路点。Occ3D-nuScenes 相机掩码下，1、2、3 秒平均 mIoU 为 33.54%。单张 RTX 4090 处理六路 704×256 图像和点云时为 9.21 FPS。独立消融中，局部一致性约束改善了占用预测，开环规划误差基本不变。"
+    note_en: "Initializes semantic Gaussians from cameras and LiDAR to jointly forecast occupancy and ego waypoints. With the Occ3D-nuScenes camera mask, the mean mIoU at 1, 2 and 3 seconds is 33.54%. One RTX 4090 processes six 704×256 views and point clouds at 9.21 FPS. In a separate ablation, local consistency improved occupancy predictions with little change in open-loop planning error."
