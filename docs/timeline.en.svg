@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 450" role="img" aria-labelledby="title desc">
 <title id="title">Selected interactive world models by year</title>
-<desc id="desc">2023 GAIA-1, 2024 Vista, 2025 GAIA-2, 2026 TASC, 2023 UniSim, 2024 NWM, 2025 Ctrl-World, 2026 LinearEWM, 2023 DreamerV3, 2024 GameNGen, 2025 Matrix-Game, 2026 Waypoint-2</desc>
+<desc id="desc">2023 GAIA-1, 2024 Vista, 2025 GAIA-2, 2026 OmniDreams, 2023 UniSim, 2024 NWM, 2025 Ctrl-World, 2026 DreamDojo, 2023 DreamerV3, 2024 GameNGen, 2025 Matrix-Game, 2026 Beyond Pixels</desc>
 <style>text{font-family:Inter,"Segoe UI",Arial,"Noto Sans CJK SC",sans-serif}</style>
 <rect width="100%" height="100%" rx="20" fill="#fbfcfe"/>
 <g fill="#1b3146" font-size="25" font-weight="700" text-anchor="middle">
@@ -32,8 +32,8 @@
 </g>
 <g transform="translate(1088 0)" text-anchor="middle">
 <circle r="7" stroke="#fff3e9" stroke-width="4"/>
-<text y="-15" font-size="25" font-weight="700">TASC</text>
-<text y="32" fill="#34465b" font-size="18">Plan and scene memory</text>
+<text y="-15" font-size="25" font-weight="700">OmniDreams</text>
+<text y="32" fill="#34465b" font-size="18">Closed-loop evaluation</text>
 </g>
 </g>
 <g transform="translate(0 244)" fill="#185bb2">
@@ -58,8 +58,8 @@
 </g>
 <g transform="translate(1088 0)" text-anchor="middle">
 <circle r="7" stroke="#edf4ff" stroke-width="4"/>
-<text y="-15" font-size="25" font-weight="700">LinearEWM</text>
-<text y="32" fill="#34465b" font-size="18">Closed-loop learning</text>
+<text y="-15" font-size="25" font-weight="700">DreamDojo</text>
+<text y="32" fill="#34465b" font-size="18">Generalist robot simulation</text>
 </g>
 </g>
 <g transform="translate(0 364)" fill="#6847ad">
@@ -84,8 +84,8 @@
 </g>
 <g transform="translate(1088 0)" text-anchor="middle">
 <circle r="7" stroke="#f4effd" stroke-width="4"/>
-<text y="-15" font-size="25" font-weight="700">Waypoint-2</text>
-<text y="32" fill="#34465b" font-size="18">Real-time streaming</text>
+<text y="-15" font-size="25" font-weight="700">Beyond Pixels</text>
+<text y="32" fill="#34465b" font-size="18">Game states and transfer</text>
 </g>
 </g>
 </svg>

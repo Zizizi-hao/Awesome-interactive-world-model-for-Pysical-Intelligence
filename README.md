@@ -6,12 +6,12 @@
 
 > 面向自动驾驶与具身智能的可交互世界模型
 
-📊 共收录 **628** 篇工作 ｜ 最后更新：2026-12-14 · **[在线检索论文 ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/)**
+📊 共收录 **629** 篇工作 ｜ 最后更新：2026-12-14 · **[在线检索论文 ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/)**
 
 | 方向导读 | 完整目录 | 入门经典 | 近期精选 |
 | :--- | :--- | :--- | :--- |
 | [自动驾驶](#自动驾驶-autonomous-driving) | [浏览全部 160 篇](papers/driving.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
-| [具身智能](#具身智能-embodied-ai) | [浏览全部 354 篇](papers/embodied.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
+| [具身智能](#具身智能-embodied-ai) | [浏览全部 355 篇](papers/embodied.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
 | [通用 / 游戏](#通用--游戏-general--game) | [浏览全部 114 篇](papers/general.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
 
 ## 年度代表作
@@ -41,6 +41,7 @@
 - **[Vista](https://arxiv.org/abs/2405.17398)** (2024) · 比较转向指令、目标点和完整轨迹对驾驶视频的控制效果。
 - **[GAIA-2](https://arxiv.org/abs/2503.20523)** (2025) · 改变交通参与者或道路条件，检查不同相机视角能否保持一致。
 - **[WorldLens](https://arxiv.org/abs/2512.10958)** (2025) · 对照画面质量、动作跟随与下游任务表现，理解各项指标的差异。
+- **[OmniDreams](https://arxiv.org/abs/2606.03159)** (2026) · 从图 1 看驾驶策略如何根据生成画面重新规划，再看图 13 中 OmniDreams 和 NuRec 对四种策略配置的排名是否一致。
 - **[TASC](https://arxiv.org/abs/2612.08782)** (2026) · 固定起始画面，只改横向行驶计划，检验生成视频是否真的跟随轨迹。
 
 **[浏览全部 160 篇](papers/driving.md)** · [可控驾驶场景生成](papers/driving.md#可控驾驶场景生成) · [闭环仿真](papers/driving.md#闭环仿真) · [驾驶规划与决策](papers/driving.md#驾驶规划与决策) · [3D / 4D 场景建模](papers/driving.md#3d--4d-场景建模) · [数据生成与增强](papers/driving.md#数据生成与增强) · [评测与安全验证](papers/driving.md#评测与安全验证)
@@ -58,11 +59,12 @@
 - **[UniSim](https://arxiv.org/abs/2310.06114)** (2023) · 从动作预测视觉后果，再用模拟经验训练机器人策略。
 - **[NWM](https://arxiv.org/abs/2412.03572)** (2024) · 预演几条候选路线的第一视角画面，再选择通向目标的动作。
 - **[Ctrl-World](https://arxiv.org/abs/2510.10125)** (2025) · 看机器人如何利用位姿检索历史画面，在多视角模拟器中评估策略。
+- **[DreamDojo](https://arxiv.org/abs/2602.06949)** (2026) · 看模型如何从人的第一视角视频学会预测动作后果，再对照水果装袋实验中的模拟表现与真机表现。
 - **[ViTacWorld](https://arxiv.org/abs/2607.22530)** (2026) · 相机看不清接触时，触觉预测能给操作策略补充哪些信息？
 - **[CheckVLA](https://arxiv.org/abs/2607.26789)** (2026) · 对照预测和实际观测，判断机器人何时需要修正尚未执行的动作。
 - **[LinearEWM](https://arxiv.org/abs/2612.10559)** (2026) · 用双臂动作预测三个相机的画面，把模拟观测反馈给正在训练的策略。
 
-**[浏览全部 354 篇](papers/embodied.md)** · [世界动作模型](papers/embodied.md#世界动作模型) · [具身仿真与视频预测](papers/embodied.md#具身仿真与视频预测) · [预测控制与规划](papers/embodied.md#预测控制与规划) · [潜在动力学与表征](papers/embodied.md#潜在动力学与表征) · [策略学习与迁移](papers/embodied.md#策略学习与迁移) · [接触与物理交互](papers/embodied.md#接触与物理交互) · [导航与移动](papers/embodied.md#导航与移动) · [评测与综述](papers/embodied.md#评测与综述)
+**[浏览全部 355 篇](papers/embodied.md)** · [世界动作模型](papers/embodied.md#世界动作模型) · [具身仿真与视频预测](papers/embodied.md#具身仿真与视频预测) · [预测控制与规划](papers/embodied.md#预测控制与规划) · [潜在动力学与表征](papers/embodied.md#潜在动力学与表征) · [策略学习与迁移](papers/embodied.md#策略学习与迁移) · [接触与物理交互](papers/embodied.md#接触与物理交互) · [导航与移动](papers/embodied.md#导航与移动) · [评测与综述](papers/embodied.md#评测与综述)
 
 ## 通用 / 游戏 General / Game
 
@@ -71,6 +73,7 @@
 - **[DIAMOND](https://arxiv.org/abs/2405.12399)** (2024) · 借 Atari 游戏观察微小的视觉细节如何影响策略学习。
 - **[GameNGen](https://arxiv.org/abs/2408.14837)** (2024) · 从玩家动作和此前画面生成 DOOM 的下一帧，观察误差如何累积。
 - **[Matrix-Game](https://arxiv.org/abs/2506.18701)** (2025) · 看键盘移动和鼠标转向如何共同控制 Minecraft 画面。
+- **[Beyond Pixels](https://arxiv.org/abs/2612.07837)** (2026) · 将游戏状态预测和画面渲染分开后，在预测状态中训练的策略能否迁移到 RocketSim，在 3 秒内触球？
 - **[Waypoint-2](https://arxiv.org/abs/2612.08135)** (2026) · 拆开历史编码与逐帧去噪，分别看生成速度和鼠标控制精度。
 
 **[浏览全部 114 篇](papers/general.md)** · [游戏与多智能体](papers/general.md#游戏与多智能体) · [实时生成与控制](papers/general.md#实时生成与控制) · [长时生成与记忆](papers/general.md#长时生成与记忆) · [通用表征与学习](papers/general.md#通用表征与学习) · [物理与因果建模](papers/general.md#物理与因果建模) · [评测与诊断](papers/general.md#评测与诊断)

@@ -5036,3 +5036,19 @@ papers:
     tags: ["动作条件预测", "图像目标导航", "位姿去偏"]
     note: "用对抗位姿监督减少对场景绝对位置的依赖，按相对动作预测未来视图。在 Habitat 的 10 个未见场景中，每个模型测试 100 回合，CEM 图像目标导航成功率从 NWM 的 43% 升至 55%。递归预测后期的感知误差仍与基线接近。"
     note_en: "Uses adversarial pose supervision to reduce reliance on absolute scene positions and predicts future views from relative actions. Across 10 unseen Habitat scenes and 100 episodes per model, CEM image-goal navigation success rises from 43% for NWM to 55%. Perceptual errors remain close to the baseline late in recursive rollouts."
+
+  - title: "DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos"
+    short: "DreamDojo"
+    org: "NVIDIA / 香港科技大学 / 加州大学伯克利分校 / 华盛顿大学 / 斯坦福大学 / KAIST / 多伦多大学 / 加州大学圣迭戈分校 / 得克萨斯大学奥斯汀分校"
+    org_en: "NVIDIA / HKUST / UC Berkeley / University of Washington / Stanford University / KAIST / University of Toronto / UC San Diego / UT Austin"
+    year: 2026
+    venue: "ICML"
+    category: "embodied"
+    links:
+      arxiv: "2602.06949"
+      project: "https://dreamdojo-world.github.io/"
+      code: "https://github.com/NVIDIA/DreamDojo"
+    features: {action: true, realtime: true, closedloop: true, longhorizon: true}
+    tags: ["机器人仿真", "潜动作", "第一视角视频", "策略评估", "遥操作"]
+    note: "先从人类第一视角视频学习潜动作，再用机器人动作微调，预测操作后的画面。ICML 正式版报告蒸馏模型在 H100 上以 640×480 达到 10.93 FPS，支持实时遥操作。在 20 个水果装袋场景中，各策略检查点的模拟与实机平均成功率高度相关（Pearson r=0.995），但模拟器常高估绝对成功率。"
+    note_en: "Learns latent actions from first-person human videos, then adapts to robot actions to predict future views. The ICML paper reports that the distilled model runs on H100 GPUs at 640×480 and 10.93 FPS and supports live teleoperation. Across policy checkpoints, simulated and real success rates averaged over 20 fruit-packing scenes correlate strongly (Pearson r=0.995), but the simulator often overestimates absolute success."

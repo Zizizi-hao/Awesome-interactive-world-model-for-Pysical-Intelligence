@@ -4,14 +4,14 @@
 
 [返回首页](../README.md) · [English](embodied.en.md)
 
-📊 共收录 **354** 篇工作 ｜ 最后更新：2026-12-14
+📊 共收录 **355** 篇工作 ｜ 最后更新：2026-12-14
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
 | [世界动作模型](#世界动作模型) | 如何让机器人在生成动作时利用对未来的预测？ | 66 |
-| [具身仿真与视频预测](#具身仿真与视频预测) | 如何根据动作或指令生成机器人接下来会看到的画面？ | 51 |
+| [具身仿真与视频预测](#具身仿真与视频预测) | 如何根据动作或指令生成机器人接下来会看到的画面？ | 52 |
 | [预测控制与规划](#预测控制与规划) | 如何比较候选动作的后果，并根据执行反馈调整计划？ | 54 |
 | [潜在动力学与表征](#潜在动力学与表征) | 哪些状态表征能保留动作对环境的影响？ | 44 |
 | [策略学习与迁移](#策略学习与迁移) | 如何用模拟经验或跨本体数据训练机器人策略？ | 38 |
@@ -144,6 +144,7 @@
 | **Xiaomi-Robotics-U0**: Unified Embodied Synthesis with World Foundation Model | arXiv (2026-7) | 小米机器人 | 🎮 | [论文](https://arxiv.org/abs/2607.11643) \| [项目](https://robotics.xiaomi.com/xiaomi-robotics-u0.html) \| [代码](https://github.com/XiaomiRobotics/Xiaomi-Robotics-U0) | 38B 自回归模型统一多视角场景合成、外观迁移和视频预测。用机器人动作渲染的掩码引导预测，WorldArena 的 EWMScore 为 73.64，SisyphusWorld 为 73.06。在 3 项实机任务中，离线外观增强提高了视觉干扰下按里程碑计分的任务进度，策略执行时不调用世界模型。 |
 | **Mem-World**: Memory-Augmented Action-Conditioned World Models for Persistent Robot Manipulation | arXiv (2026-6) | 大连理工大学 / 三星北京 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2606.18960) | 多视角动作条件操作世界模型。腕部相机遮挡和快速运动使当前帧不够用，它用腕部视角的 4D 表面元记住历史观测，再按未来动作检索该看哪几帧。相对 Ctrl-World，策略评测与真机成绩的皮尔逊相关提高 14.5%；用生成轨迹做数据增广后，长时程成功率从 58% 到 72%。 |
 | **EA-WM**: Event-Aware Generative World Model with Structured Kinematic-to-Visual Action Fields | arXiv (2026-5) | 中关村人工智能研究院 / 中国科学技术大学 / 复旦大学 | 🎮 | [论文](https://arxiv.org/abs/2605.06192) \| [代码](https://github.com/Shownx-c/EA-WM) | 在 Wan2.2 上生成机器人未来视频。动作经正运动学和相机投影画成画面里的骨架、夹爪、末端热图和姿态轴，再用帧差潜变量把门控到正在变化的区域。WorldArena 上 P3CScore 为 76.60，CogVideoX 为 71.08；轨迹准确度 0.430 对 0.353。换成数值动作后同一分数掉到 70.97。构建动作场需要机器人模型和相机标定。 |
+| **DreamDojo**: A Generalist Robot World Model from Large-Scale Human Videos | ICML (2026-2) | NVIDIA / 香港科技大学 / 加州大学伯克利分校 / 华盛顿大学 / 斯坦福大学 / KAIST / 多伦多大学 / 加州大学圣迭戈分校 / 得克萨斯大学奥斯汀分校 | 🎮 ⚡ 🔁 ⏳ | [论文](https://arxiv.org/abs/2602.06949) \| [项目](https://dreamdojo-world.github.io/) \| [代码](https://github.com/NVIDIA/DreamDojo) | 先从人类第一视角视频学习潜动作，再用机器人动作微调，预测操作后的画面。ICML 正式版报告蒸馏模型在 H100 上以 640×480 达到 10.93 FPS，支持实时遥操作。在 20 个水果装袋场景中，各策略检查点的模拟与实机平均成功率高度相关（Pearson r=0.995），但模拟器常高估绝对成功率。 |
 | **Ctrl-World**: A Controllable Generative World Model for Robot Manipulation | ICLR (2025-10) | 斯坦福大学 / 清华大学 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2510.10125) \| [项目](https://ctrl-world.github.io) | 从 1.5B Stable Video Diffusion 微调成多视角动作条件世界模型，用位姿条件的记忆检索维持长时程。在 DROID（约 9.5 万条轨迹、564 个场景）上训练，新场景和新相机布置下可展开超过 20 秒。验证集 256 段 10 秒轨迹上，第三人称 FVD 为 97.4，单视角版本为 127.5，IRASim 单视角为 138.1。想象里筛出的成功轨迹用来监督微调 π0.5，陌生指令和物体上的成功率从 38.7% 到 83.4%。成功与否由人工判断。指令跟随与真机接近，但会低估底层执行成功率。 |
 | **LongScape**: Advancing Long-Horizon Embodied World Models with Context-Aware MoE | NeurIPS (2025-9) | 清华大学 / Manifold AI | ⏳ | [论文](https://arxiv.org/abs/2509.21790) \| [代码](https://github.com/tsinghua-fib-lab/Longscape) | 用动作先验划分训练视频，再由文本与当前视觉选择分块专家，进行文本条件的具身视频生成；有 1,000 帧前缀定量一致性评估。LIBERO_10 以 500 段真实示范加 1,500 段生成视频，π0.5 成功率由 58.4% 升至 68.2%；动作由逆动力学补标，尚非推理时机器人动作控制。 |
 | **Genie**: Generative Interactive Environments | ICML (2024-2, Best Paper) | Google DeepMind | 🎮 | [论文](https://arxiv.org/abs/2402.15391) | 从未标注视频中学习潜在动作空间，可从单张图像生成可玩的 2D 交互环境，是通用具身智能的基础性探索。 |
