@@ -2168,3 +2168,34 @@ papers:
     tags: ["语义高斯", "多模态占用预测", "开环规划"]
     note: "用相机和激光雷达初始化语义高斯，联合预测占用与自车路点。Occ3D-nuScenes 相机掩码下，1、2、3 秒平均 mIoU 为 33.54%。单张 RTX 4090 处理六路 704×256 图像和点云时为 9.21 FPS。独立消融中，局部一致性约束改善了占用预测，开环规划误差基本不变。"
     note_en: "Initializes semantic Gaussians from cameras and LiDAR to jointly forecast occupancy and ego waypoints. With the Occ3D-nuScenes camera mask, the mean mIoU at 1, 2 and 3 seconds is 33.54%. One RTX 4090 processes six 704×256 views and point clouds at 9.21 FPS. In a separate ablation, local consistency improved occupancy predictions with little change in open-loop planning error."
+
+  - title: "DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation"
+    short: "DriveForge"
+    org: "北京大学 / 华侨大学"
+    org_en: "Peking University / Huaqiao University"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.03708"
+      project: "https://linghaictl.github.io/DriveForge/"
+      code: "https://github.com/linghaiCTL/DriveForge"
+    features: {action: true, realtime: true}
+    tags: ["多相机视频生成", "轨迹条件", "因果蒸馏"]
+    note: "以自车运动和外部提供的交通框为条件，将双向模型蒸馏为自回归生成器。PAV 上，16 帧 FVD 为 21.324，Cosmos3-Sim 为 35.384。用 4 张 A800 同步生成五路 832×480 视频可达 10 FPS，每 12 帧延迟约 1 秒，未验证策略闭环。"
+    note_en: "Distills a bidirectional model into an autoregressive generator conditioned on ego motion and supplied traffic boxes. On PAV, 16-frame FVD is 21.324, while Cosmos3-Sim scores 35.384. With 4 A800 GPUs, five synchronized 832×480 views run at 10 FPS. Each 12-frame chunk has about 1 second of latency. Closed-loop policy tests are absent."
+
+  - title: "CrashTransfer: Evaluating Autonomous Vehicle Safety with Dashcam Crash-Conditioned World Models"
+    short: "CrashTransfer"
+    org: "卡内基梅隆大学 / NVIDIA / 华盛顿大学 / 斯坦福大学"
+    org_en: "Carnegie Mellon University / NVIDIA / University of Washington / Stanford University"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.03058"
+      project: "https://kensukenk.github.io/CrashTransfer/"
+    features: {action: true, closedloop: true}
+    tags: ["驾驶指令", "事故场景迁移", "轨迹重建", "闭环评测"]
+    note: "将行车记录仪中的危险交互迁移到正常驾驶视频，再重建轨迹供仿真回放。在筛选的 375 个场景和 11 种策略配置中，最低碰撞率为 18.4%（Alpamayo 2 Edge）。自车依据新观测闭环控制，其他车辆沿固定轨迹行驶。碰撞统计不区分责任。"
+    note_en: "Transfers hazardous interactions from dashcam footage into nominal driving videos and reconstructs trajectories for simulation. Across 375 selected scenarios and 11 policy configurations, the lowest collision rate was 18.4% (Alpamayo 2 Edge). The ego policy acts on fresh observations while other vehicles follow fixed trajectories. Collisions count regardless of fault."

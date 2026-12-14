@@ -1497,3 +1497,33 @@ papers:
     tags: ["相机动作条件", "回访一致性", "扩散后训练"]
     note: "用不同相机动作分支间的一致性和重访同一位姿时的画面一致性作为奖励，对 HY-WorldPlay 做后训练。CohereBench 的 381 帧跨循环相位一致性为 0.9199，同骨干的 WorldCompass 为 0.9027。评测聚焦相机探索，训练和评测可能共用源序列。"
     note_en: "Post-trains HY-WorldPlay with consistency rewards across camera-action branches and pose-matched revisits. At 381 frames on CohereBench, cross-cycle phase consistency is 0.9199 versus 0.9027 for WorldCompass with the same backbone. Evaluation focuses on camera exploration, and the training and evaluation sets may share source sequences."
+
+  - title: "Behavioral Hijacking of World Models"
+    short: "BHBench"
+    org: "密歇根大学 / 加州大学圣迭戈分校 / 伊利诺伊理工学院 / 麦吉尔大学 / 宾夕法尼亚大学 / 西北大学 / 香港理工大学"
+    org_en: "University of Michigan / UC San Diego / Illinois Institute of Technology / McGill University / University of Pennsylvania / Northwestern University / The Hong Kong Polytechnic University"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.04135"
+    features: {}
+    tags: ["行为一致性", "鲁棒性评测", "仿真回放"]
+    note: "在 78 个机器人操作和游戏场景中检验初始观测受扰后，视频世界模型是否仍遵循原指令或动作。对其中 39 个机器人场景，研究者用逆动力学模型从视频解码动作并在仿真中回放。有 8 例的目标达成判定与视频判定不同。尚无实机验证。"
+    note_en: "Tests whether video world models follow the original instructions or actions after initial observations are perturbed in 78 manipulation and gaming scenes. For the 39 manipulation scenes, researchers replayed actions decoded from video by an inverse dynamics model in simulation. The replay and video judgments disagreed on target completion in 8 cases. Hardware effects are untested."
+
+  - title: "DoomShift: How Much Adaptation Do World Models Need Under Domain Shift?"
+    short: "DoomShift"
+    org: "卡内基梅隆大学"
+    org_en: "Carnegie Mellon University"
+    year: 2026
+    venue: "CoRL Workshop"
+    category: "general"
+    links:
+      arxiv: "2612.04225"
+      project: "https://intelligent-control-lab.github.io/DoomShift/"
+      code: "https://github.com/intelligent-control-lab/DoomShift"
+    features: {action: true}
+    tags: ["动作条件预测", "跨地图域偏移", "LoRA 适配"]
+    note: "用按键和历史画面预测下一帧。在 13 张未见的 Doom 地图上，每张地图用 8 局数据更新 LoRA 和输入嵌入 4,000 步。三种扩散模型与训练地图的 LPIPS 差距缩小了 72%–76%（跨地图中位数）。定量评估限于单步预测和基础转向。"
+    note_en: "Trains three diffusion backbones to predict the next frame from game inputs. On 13 unseen Doom maps, adapting LoRA and the input embeddings with 8 episodes and 4,000 updates per map recovers 72%–76% of the LPIPS gap across backbones, measured by the median over maps. Quantitative evaluation is limited to one-step prediction and basic turning."

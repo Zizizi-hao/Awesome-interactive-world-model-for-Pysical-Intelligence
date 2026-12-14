@@ -4525,3 +4525,91 @@ papers:
     tags: ["反事实评测", "动力学适应", "交互历史"]
     note: "在四个仿真环境的九项任务中检验潜空间世界模型能否从交互历史推断动力学。在 PushT 推杆位移测试中，冻结编码器微调后的 LeWM 在 98.83% 的配对比较中受益于正确的历史信息。延长动作序列后，多步误差仍为预测平均未来表征的 1.436 倍。该配置仅训练一次。"
     note_en: "Tests whether latent world models infer dynamics from interaction history on nine tasks in four simulators. On PushT pusher displacement, matched history yields lower prediction error than swapped history in 98.83% of comparisons for LeWM fine-tuned with a frozen encoder, but with longer action sequences the multi-step error is 1.436 times that of predicting the mean future representation. This configuration has a single training run."
+
+  - title: "From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making"
+    short: "W2P"
+    org: "山东大学 / 浙江工业大学 / 北京大学"
+    org_en: "Shandong University / Zhejiang University of Technology / Peking University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.03548"
+      project: "https://zipmunk.github.io/w2p/"
+    features: {action: true, closedloop: true}
+    tags: ["任务进度", "停止决策", "视觉语言导航"]
+    note: "训练时根据任务状态和记录的动作预测下一步环境特征。导航时依据新观测更新进度，决定停止或继续。R2R 未见验证场景的 SPL 为 63，BEEA 论文报告为 60。训练还增加了针对错过停止时机的样本，难以单独归因。"
+    note_en: "Predicts next-step environmental features from the task state and recorded action during training. During navigation, new observations update progress to guide stopping or continuing. SPL on unseen R2R validation scenes is 63 versus the reported BEEA score of 60. Additional training on missed stopping opportunities makes it difficult to isolate the effect of the model."
+
+  - title: "RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos"
+    short: "RobotZero"
+    org: "马里兰大学帕克分校"
+    org_en: "University of Maryland, College Park"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.03019"
+      project: "https://jiayi-wu-leo.github.io/robotzero/"
+    features: {action: true}
+    tags: ["跨本体迁移", "动作条件视频", "接触预测"]
+    note: "仅用人类第一视角交互视频做后训练，给定人体或机器人表面法线序列和相机轨迹，联合预测视频与接触。评测覆盖 5 种机器人、500 条轨迹，模型在 18 项比较中居首（共 20 种数据集与指标组合）。评测使用实测未来运动，候选排序仅作离线回放，未验证直接输入控制指令时的效果。"
+    note_en: "Post-trained only on egocentric human interactions, the model predicts video and contact given body surface normals over time and camera trajectories. Across 5 robot embodiments and 500 trajectories, it leads on 18 of 20 dataset–metric pairs. Evaluation uses measured future motion and offline candidate ranking. Direct control commands remain untested."
+
+  - title: "PhysVerse: Deformable Simulation-Ready 4D World Modeling from Monocular Videos"
+    short: "PhysVerse"
+    org: "香港中文大学 / 佐治亚理工学院"
+    org_en: "The Chinese University of Hong Kong / Georgia Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.04049"
+      demo: "https://anonymous.4open.science/w/doaneqzp-0DBD/index.html"
+    features: {}
+    tags: ["可变形物体", "材料属性", "视频预测", "物质点法"]
+    note: "从单目影像估计深度和稠密材料参数，用于引导操作视频预测和初始化软体仿真。Cholec80-5k 消融中，加入这两种条件使 FVD 从 61.04 降至 55.09。材料监督用类别参考值，外力仅施加于仿真器，未验证动作条件视频控制。"
+    note_en: "Depth and dense material parameters estimated from monocular imagery guide manipulation video prediction and initialize soft-body simulation. In the Cholec80-5k ablation, adding both conditions lowers FVD from 61.04 to 55.09. Material supervision uses category reference values. Only the simulator receives external forces, leaving action-conditioned video control untested."
+
+  - title: "JudgeJEPA: Outcome-Aware Latent World Modeling via Group-Relative Feedback"
+    short: "JudgeJEPA"
+    org: "清华大学 / 国防科技大学 / Intelligent Science & Technology Academy of CASIC"
+    org_en: "Tsinghua University / National University of Defense Technology / Intelligent Science & Technology Academy of CASIC"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.04116"
+    features: {}
+    tags: ["潜空间预测", "组内偏好", "视觉规划"]
+    note: "用多模态评审与几何误差对同一观测下的候选未来排序，联合训练 JEPA 预测器与流匹配解码器。在未见布局的 MazeR 上，规划成功率为 96%，同骨干流匹配基线为 84%。预测器只读视觉上下文，评审仅用于训练，未明确验证反馈重规划。"
+    note_en: "Ranks candidate futures from a shared observation using multimodal judgments and geometric errors to train a JEPA predictor and flow-matching decoder jointly. Planning success on unseen MazeR layouts is 96% versus 84% for the same-backbone flow-matching baseline. The predictor uses visual context alone. Judging is limited to training, and feedback-based replanning is unverified."
+
+  - title: "SpatioSight: From Motion Intent to Spatially Informed Flight Actions for Aerial Vision-Language Navigation"
+    short: "SpatioSight"
+    org: "上海交通大学 / 上海人工智能实验室 / 北京航空航天大学 / 西北工业大学 / 中国电信"
+    org_en: "Shanghai Jiao Tong University / Shanghai Artificial Intelligence Laboratory / Beihang University / Northwestern Polytechnical University / China Telecom"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.04110"
+    features: {closedloop: true}
+    tags: ["无人机导航", "几何特征预测", "运动意图"]
+    note: "按内部推断的短期运动意图预测未来三维几何特征，飞行策略执行一段动作后再按新观测决策。OpenFlyV2 仿真总体成功率为 60.00%，仅用当前几何特征为 55.00%。实飞采用云端推理，仅覆盖三条预选路线。"
+    note_en: "Forecasts future three-dimensional geometry features from internally inferred short-term motion intent. The flight policy updates its decisions from new observations after each action chunk. Overall simulated OpenFlyV2 success is 60.00% versus 55.00% using only current geometry. Real flights use cloud inference on just three preselected routes."
+
+  - title: "EgoExo-WM: Unlocking Exo Video for Ego World Models"
+    short: "EgoExo-WM"
+    org: "得克萨斯大学奥斯汀分校"
+    org_en: "The University of Texas at Austin"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2605.15477"
+      project: "https://vision.cs.utexas.edu/projects/EgoExo-WM/"
+    features: {action: true}
+    tags: ["第一视角预测", "全身动作", "视角转换", "候选轨迹选择"]
+    note: "以人体姿态引导第三视角视频转为第一视角，按全身动作预测未来视觉特征。在相同的 200 小时训练预算下，用转换视频替换 10 小时数据后，从 16 条候选轨迹中选对真值的准确率在 Ego-Exo4D-Bike 上从 37.8% 升至 41.8%，HOMAGE 从 14.0% 降至 13.0%。仅评估 2 秒离线预测和选择。"
+    note_en: "Body pose guides conversion of third-person video to first-person views for predicting visual features from whole-body actions. Within the same 200-hour training budget, replacing 10 hours with converted clips raises 16-way trajectory selection accuracy on Ego-Exo4D-Bike from 37.8% to 41.8% but lowers it on HOMAGE from 14.0% to 13.0%. Evaluation covers only 2-second offline prediction and selection."
