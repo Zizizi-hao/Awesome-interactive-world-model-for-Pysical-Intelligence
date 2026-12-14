@@ -4,13 +4,13 @@
 
 [Back to the guide](../README.en.md) · [简体中文](driving.md)
 
-📊 **160** papers collected | Last updated: 2026-12-14
+📊 **161** papers collected | Last updated: 2026-12-14
 
 ## Browse by research question
 
 | Topic | Research question | Papers |
 | :--- | :--- | ---: |
-| [Controllable driving scenes](#controllable-driving-scenes) | How do ego actions and scene conditions shape future traffic? | 21 |
+| [Controllable driving scenes](#controllable-driving-scenes) | How do ego actions and scene conditions shape future traffic? | 22 |
 | [Closed-loop simulation](#closed-loop-simulation) | How can simulated traffic and sensors respond to a driving policy? | 20 |
 | [Driving decisions and planning](#driving-decisions-and-planning) | How can forecasts help a planner choose between trajectories? | 58 |
 | [3D and 4D scenes](#3d-and-4d-scenes) | How can models reconstruct road scenes and forecast spatial occupancy? | 21 |
@@ -23,6 +23,7 @@
 
 | Paper | Publication | Organization | Capabilities | Links | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **JoLI**: Boosting Driving World Models with LiDAR Supervision | arXiv (2026-12) | Valeo.ai / École Polytechnique / Institut Polytechnique de Paris / LIGM (CNRS, Université Gustave Eiffel, ENPC) | 🎮 | [Paper](https://arxiv.org/abs/2612.17126) \| [Code](https://github.com/valeoai/JoLI) | Jointly generates video and LiDAR scans from an initial image and a planned trajectory. The LiDAR branch is optional at inference. Across 100 nuScenes turns and 5 conditions including the original trajectory and changes to speed or yaw rate, average displacement error is 0.96 m for JoLI-Wan versus 1.68 m for Epona. Trajectories are estimated from video. Closed-loop driving was not tested. |
 | **TASC**: Trajectory-Aware Spatiotemporally Coherent Scene Evolution in Plan-Conditioned Driving World Models | arXiv (2026-12) | Harbin Institute of Technology | 🎮 | [Paper](https://arxiv.org/abs/2612.08782) \| [Code](https://github.com/Dovisya/TASC) | Aligns sparse ego waypoints to each frame and updates scene memory along the plan. Under lateral plan changes on nuScenes, scale-aligned endpoint error falls from 1.11 m with UniFuture to 0.84 m, and bearing-response error falls from 6.25° to 4.00°. Only jointly scorable samples count. Closed-loop driving was not tested. |
 | **DriveForge**: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation | arXiv (2026-12) | Peking University / Huaqiao University | 🎮 ⚡ | [Paper](https://arxiv.org/abs/2612.03708) \| [Project](https://linghaictl.github.io/DriveForge/) \| [Code](https://github.com/linghaiCTL/DriveForge) | Distills a bidirectional model into an autoregressive generator conditioned on ego motion and supplied traffic boxes. On PAV, 16-frame FVD is 21.324, while Cosmos3-Sim scores 35.384. With 4 A800 GPUs, five synchronized 832×480 views run at 10 FPS. Each 12-frame chunk has about 1 second of latency. Closed-loop policy tests are absent. |
 | **ReactDrive**: Self-Reactive Driving World Model | arXiv (2026-11) | Stony Brook University / Bosch Research North America / Bosch Center for Artificial Intelligence | 🎮 | [Paper](https://arxiv.org/abs/2611.27024) \| [Project](https://reactdrive.github.io/) | Jointly learns agent dynamics and video generation conditioned on ego trajectories, without prescribed future agent tracks. Augmenting TransFuser with 500 generated videos raises NAVSIM PDMS from 83.8 for real data or equal-size Cosmos3 augmentation to 85.1. Counterfactual agent responses rely on human evaluation; feedback driving is untested. |

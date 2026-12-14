@@ -4,13 +4,13 @@
 
 [返回首页](../README.md) · [English](driving.en.md)
 
-📊 共收录 **160** 篇工作 ｜ 最后更新：2026-12-14
+📊 共收录 **161** 篇工作 ｜ 最后更新：2026-12-14
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
-| [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 21 |
+| [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 22 |
 | [闭环仿真](#闭环仿真) | 如何让仿真环境中的车辆和传感器响应驾驶策略？ | 20 |
 | [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 58 |
 | [3D / 4D 场景建模](#3d--4d-场景建模) | 如何重建道路场景并预测物体将占据哪些空间？ | 21 |
@@ -23,6 +23,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **JoLI**: Boosting Driving World Models with LiDAR Supervision | arXiv (2026-12) | Valeo.ai / 巴黎综合理工学院 / 巴黎理工学院 / LIGM（法国国家科学研究中心、古斯塔夫·埃菲尔大学、国立路桥学校） | 🎮 | [论文](https://arxiv.org/abs/2612.17126) \| [代码](https://github.com/valeoai/JoLI) | 用首帧图像和规划轨迹联合生成驾驶视频与激光雷达点云，推理时可关闭点云分支。在 nuScenes 的 100 个转弯片段上，按原轨迹及改变车速或横摆角速度的共 5 种条件评测，JoLI-Wan 的平均轨迹偏移误差为 0.96 m，Epona 为 1.68 m。轨迹从生成视频中估计，未验证闭环驾驶。 |
 | **TASC**: Trajectory-Aware Spatiotemporally Coherent Scene Evolution in Plan-Conditioned Driving World Models | arXiv (2026-12) | 哈尔滨工业大学 | 🎮 | [论文](https://arxiv.org/abs/2612.08782) \| [代码](https://github.com/Dovisya/TASC) | 将稀疏自车路点对齐到每帧，沿计划更新场景记忆。nuScenes 上改变横向计划时，相比 UniFuture，尺度对齐后的终点误差从 1.11 米降至 0.84 米，方向响应误差从 6.25° 降至 4.00°。仅统计双方均可评分的样本，未测试闭环驾驶。 |
 | **DriveForge**: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation | arXiv (2026-12) | 北京大学 / 华侨大学 | 🎮 ⚡ | [论文](https://arxiv.org/abs/2612.03708) \| [项目](https://linghaictl.github.io/DriveForge/) \| [代码](https://github.com/linghaiCTL/DriveForge) | 以自车运动和外部提供的交通框为条件，将双向模型蒸馏为自回归生成器。PAV 上，16 帧 FVD 为 21.324，Cosmos3-Sim 为 35.384。用 4 张 A800 同步生成五路 832×480 视频可达 10 FPS，每 12 帧延迟约 1 秒，未验证策略闭环。 |
 | **ReactDrive**: Self-Reactive Driving World Model | arXiv (2026-11) | Stony Brook University / Bosch Research North America / Bosch Center for Artificial Intelligence | 🎮 | [论文](https://arxiv.org/abs/2611.27024) \| [项目](https://reactdrive.github.io/) | 自车轨迹条件下联合学习周车动态与视频生成，无需指定周车未来轨迹；用等量 500 段生成视频增强 TransFuser 时，NAVSIM PDMS 从真实数据或 Cosmos3 增强的 83.8 升至 85.1。反事实周车响应依赖人评，未验证反馈驾驶。 |

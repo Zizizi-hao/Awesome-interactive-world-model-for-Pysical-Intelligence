@@ -4,13 +4,13 @@
 
 [Back to the guide](../README.en.md) · [简体中文](general.md)
 
-📊 **116** papers collected | Last updated: 2026-12-14
+📊 **117** papers collected | Last updated: 2026-12-14
 
 ## Browse by research question
 
 | Topic | Research question | Papers |
 | :--- | :--- | ---: |
-| [Games and multi-agent interaction](#games-and-multi-agent-interaction) | How can players and agents interact in a shared world? | 17 |
+| [Games and multi-agent interaction](#games-and-multi-agent-interaction) | How can players and agents interact in a shared world? | 18 |
 | [Real-time generation and control](#real-time-generation-and-control) | How can a model respond to key presses, camera motion and other inputs with low latency? | 17 |
 | [Long rollouts and memory](#long-rollouts-and-memory) | How can models maintain a consistent scene and remember objects that leave the frame? | 19 |
 | [General representations and learning](#general-representations-and-learning) | How can world models transfer across tasks and environments? | 23 |
@@ -23,6 +23,7 @@
 
 | Paper | Publication | Organization | Capabilities | Links | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **PLAR**: Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles | arXiv (2026-12) | University of British Columbia / Microsoft Research | 🔁 | [Paper](https://arxiv.org/abs/2612.15943) \| [Project](https://amirabaskohi.github.io/PLAR/) \| [Code](https://github.com/AmirAbaskohi/PLAR) | Learns to forecast board states from exact solver plans during training and acts on fresh screenshots at test time. Qwen3-VL-4B was evaluated on 7 harder puzzle sets with a fixed budget of 10 latent vectors. Mean success was 51.3% with current-board supervision alone. A 4-step lookahead raised it to 59.6%. Forecasts follow the internal plan. Externally specified moves were not tested. |
 | **Beyond Pixels**: Grounding Video World Models with State-Centric Information | arXiv (2026-12) | Kyutai | 🎮 ⚡ 🔁 ⏳ | [Paper](https://arxiv.org/abs/2612.07837) \| [Project](https://kyutai.org/beyondpixels/) \| [Code](https://github.com/kyutai-labs/beyondpixels) | Separates action-conditioned game state prediction from rendering. On one H100, SCWM takes 8.5 ms per state update plus 11.7 ms per displayed frame. A PPO policy trained in the 197M-parameter state model reaches 47.5% ball-touch success in RocketSim, compared with 64.0% for direct training in RocketSim. |
 | **DoomShift**: How Much Adaptation Do World Models Need Under Domain Shift? | CoRL Workshop (2026-12) | Carnegie Mellon University | 🎮 | [Paper](https://arxiv.org/abs/2612.04225) \| [Project](https://intelligent-control-lab.github.io/DoomShift/) \| [Code](https://github.com/intelligent-control-lab/DoomShift) | Trains three diffusion backbones to predict the next frame from game inputs. On 13 unseen Doom maps, adapting LoRA and the input embeddings with 8 episodes and 4,000 updates per map recovers 72%–76% of the LPIPS gap across backbones, measured by the median over maps. Quantitative evaluation is limited to one-step prediction and basic turning. |
 | **Embodied Graph**: A Relational World Model for Long-Horizon Tasks | arXiv (2026-11) | Tsinghua University | 🎮 🔁 ⏳ | [Paper](https://arxiv.org/abs/2611.24115) | Predicts node and topology changes under supplied macro-actions on a task-filtered entity graph and trains a high-level policy on imagined rollouts. After 5 million Minecraft environment steps of training, diamond success is 6.94±2.12%, versus 0% for the compared baselines. Open-loop comparisons through 500 environment steps measure relative error growth within each model. |

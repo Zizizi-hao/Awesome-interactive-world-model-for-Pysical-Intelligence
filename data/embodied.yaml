@@ -5142,3 +5142,104 @@ papers:
     tags: ["动作条件预测", "上下文学习", "经验检索", "多视角预测", "闭环规划"]
     note: "从同一机器人配置下的历史交互中检索视频与动作，预测候选计划在多个视角下的结果。在步数上限加倍的 70 个 LIBERO 仿真回合中，策略成功率从无预览的 43% 升至 51%，固定权重检索为 50%。另在 LIBERO-Pro2.0 的 53 次抓空中，模型将 11.3% 误判为抓取成功。"
     note_en: "Retrieves past video and action segments from the same robot setup to preview candidate plans across views. Across 70 simulated LIBERO episodes with the step limit doubled, policy success rises from 43% without previews to 51%, versus 50% with fixed-weight retrieval. In a separate LIBERO-Pro2.0 test with 53 missed grasps, the model incorrectly predicted success in 11.3% of cases."
+
+  - title: "Learning Latent Skills for Hierarchical World Models"
+    short: "WISH"
+    org: "北京大学"
+    org_en: "Peking University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.16244"
+    features: {action: true}
+    tags: ["潜在技能", "分层视频预测", "跨本体迁移", "人类示范"]
+    note: "从无动作标注的视频中学习可按指令选择或由用户指定的技能，再解码为潜动作，驱动冻结的 DiLA 生成操作视频。在 Human2Robot 的 110 对示范中，迁移人类技能生成机器人视频的 FVD 为 210.07，直接迁移潜动作为 252.01。评测窗口最长 16 帧，技能提取可见人类示范的后续画面。"
+    note_en: "Learns skills from videos without action labels. Instructions or user-selected skill codes guide latent actions that drive the frozen DiLA model. On the Human2Robot test set of 110 demonstration pairs, transferring human skills to generate robot videos yields an FVD of 210.07 versus 252.01 for direct latent action transfer. Evaluation windows span at most 16 frames, and skill extraction uses future frames from the human demonstration."
+
+  - title: "Real-Time VLAs with World Model Foresight"
+    short: "WM4VLA"
+    org: "清华大学 / Velabot AI / 北京大学"
+    org_en: "Tsinghua University / Velabot AI / Peking University"
+    year: 2026
+    venue: "AAAI"
+    category: "embodied"
+    links:
+      arxiv: "2612.17132"
+      project: "https://wm4vla.github.io/"
+      code: "https://github.com/ky-ji/WM4VLA"
+    features: {action: true, realtime: true, closedloop: true}
+    tags: ["动作条件预测", "延迟补偿", "异步控制", "动态抓取"]
+    note: "根据当前观测和已下发动作，预测下一段动作开始时的画面，供 VLA 重新规划。单张 RTX 4090 上，预热后单独预测双视角 256×256 图像耗时 31.3 ms，系统端到端平均延迟为 144.71 ms。实机传送带抓取仅测一项任务，成功 31/50 次，RTC 为 26/50 次。"
+    note_en: "Uses current observations and committed actions to predict what the VLA will see when the next action chunk starts, then replans from that forecast. On one RTX 4090, a warmed-up dual-view 256×256 forecast takes 31.3 ms in isolation. Mean end-to-end latency is 144.71 ms. Hardware tests cover one conveyor picking task, with 31/50 successes versus 26/50 for RTC."
+
+  - title: "Targeting World Models to Compromise Robot Learning Pipelines"
+    org: "美国东北大学 / 马萨诸塞大学阿默斯特分校"
+    org_en: "Northeastern University / University of Massachusetts Amherst"
+    year: 2026
+    venue: "CoRL"
+    category: "embodied"
+    links:
+      arxiv: "2606.09499"
+    features: {action: true, closedloop: true}
+    tags: ["世界模型可靠性", "策略评测", "鲁棒性", "仿真训练"]
+    note: "评估动作条件世界模型的预测偏差能否传递到下游策略。在 DINO-WM 中用 5 个随机种子训练 PPO，受影响的策略在 Single Wall 仿真中的常规成功率与对照相近，但在特定观测下出现行为偏差。Cosmos-Predict 2.5 仅验证预测变化，未测试实机策略。"
+    note_en: "Tests whether errors in an action-conditioned world model carry over to a downstream policy. Across 5 seeds, PPO policies trained in DINO-WM had similar success rates to controls in standard Single Wall simulations but behaved differently under specific observations. Cosmos-Predict 2.5 was evaluated only for prediction changes. No policy was tested on hardware."
+
+  - title: "Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models"
+    short: "MIRAI"
+    org: "香港浸会大学 / 北京邮电大学"
+    org_en: "Hong Kong Baptist University / Beijing University of Posts and Telecommunications"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.16972"
+    features: {closedloop: true}
+    tags: ["多未来预测", "潜动作", "最小贝叶斯风险", "机器人操作"]
+    note: "根据观测和指令生成多种未来，将每种未来反推为潜动作，选出与其他候选平均距离最小的潜动作来生成动作序列。在 CALVIN ABC-D 上，同一模型从预测一种未来改为采样 10 种未来后，平均连续完成任务数从 3.73 升至 4.34，但每段动作的推理耗时从 0.85 秒增至 5.1 秒。"
+    note_en: "Imagines multiple futures from observations and instructions, then generates actions using the latent action with the smallest mean distance to the other candidates. On CALVIN ABC-D, switching the same model from a single future to 10 samples raises the mean number of consecutive tasks completed from 3.73 to 4.34, while inference time per action chunk increases from 0.85 to 5.1 seconds."
+
+  - title: "SeGo-WAM: Does Action Need Appearance? Semantics and Geometry Suffice"
+    short: "SeGo-WAM"
+    org: "吉林大学 / 腾讯 Robotics X / 清华大学 / 地平线 / 腾讯 ARC 实验室"
+    org_en: "Jilin University / Tencent Robotics X / Tsinghua University / Horizon Robotics / Tencent ARC Lab"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.35609"
+      project: "https://rainyrobo.github.io/SeGo-WAM/"
+      code: "https://github.com/RainyRobo/SeGo-WAM"
+    features: {closedloop: true}
+    tags: ["世界动作模型", "语义预测", "深度预测", "视觉泛化"]
+    note: "动作分支读取当前和预测的语义与深度，RGB 预测仅作训练监督。在 RoboTwin-C2R 困难场景中，让动作分支额外读取预测深度后，成功率从 48.36% 升至 55.20%。仿真使用真值深度，每种配置仅运行一轮评测。模型未用外部动作预测未来。"
+    note_en: "The action branch reads current and predicted semantics and depth. RGB prediction supplies training supervision only. On RoboTwin-C2R Hard, adding predicted depth to the action inputs raises success from 48.36% to 55.20%. Simulation uses ground-truth depth and each configuration was evaluated once. External actions do not condition the forecasts."
+
+  - title: "AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning"
+    short: "AssetWeave"
+    org: "华中科技大学 / 吉利"
+    org_en: "Huazhong University of Science and Technology / Geely"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.16464"
+    features: {action: true}
+    tags: ["接触动力学", "主动数据采集", "触觉仿真", "模仿学习"]
+    note: "WeaveLab 用可读取仿真内部状态的世界模型预测候选动作的物理后果，结合学习器误差选择下一批实验。在金库门仿真中，每种方法各采集 50 次。相比无反馈采样，下游模型对门转角的反事实预测误差从 19.10° 降至 10.10°，策略开门成功次数从 2/20 增至 13/20。实机验证限于触觉评测。"
+    note_en: "WeaveLab predicts the effects of candidate actions with a world model that accesses internal simulator states and uses learner errors to select the next experiments. With 50 acquisition trials per method in a simulated vault task, the downstream model’s counterfactual door-angle error falls from 19.10° without feedback to 10.10°, and policy successes rise from 2/20 to 13/20. Hardware tests cover tactile benchmarking only."
+
+  - title: "ExFlow: Learning Executable Control Plans through Rollout-Grounded Training across Diverse World Models"
+    short: "ExFlow"
+    org: "浙江大学 / 西北工业大学 / 西安理工大学 / 深圳大学"
+    org_en: "Zhejiang University / Northwestern Polytechnical University / Xi’an University of Technology / Shenzhen University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.16079"
+    features: {action: true, closedloop: true}
+    tags: ["视觉规划", "动作条件预测", "候选计划筛选", "流匹配", "反馈控制"]
+    note: "用冻结的世界模型预测候选动作序列的后果，训练计划生成器和解码器，并在执行时每 5 步根据新观测调整动作。搭配 LeWM 时，5 项仿真任务的平均成功率为 98.37%，同一世界模型配合 CEM 为 72.70%。测速按批量分摊，未计入环境步进和渲染。"
+    note_en: "Uses frozen world models to predict outcomes of candidate action sequences and train a plan generator and decoder. During execution, new observations guide action updates every 5 steps. Across 5 simulated tasks with LeWM, macro-average success is 98.37% versus 72.70% for CEM using the same world model. Timings are amortized across batches and exclude environment stepping and rendering."

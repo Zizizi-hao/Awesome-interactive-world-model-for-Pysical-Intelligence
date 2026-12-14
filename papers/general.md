@@ -4,13 +4,13 @@
 
 [返回首页](../README.md) · [English](general.en.md)
 
-📊 共收录 **116** 篇工作 ｜ 最后更新：2026-12-14
+📊 共收录 **117** 篇工作 ｜ 最后更新：2026-12-14
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
-| [游戏与多智能体](#游戏与多智能体) | 如何让玩家和多个智能体在同一世界中交互？ | 17 |
+| [游戏与多智能体](#游戏与多智能体) | 如何让玩家和多个智能体在同一世界中交互？ | 18 |
 | [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 17 |
 | [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 19 |
 | [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 23 |
@@ -23,6 +23,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **PLAR**: Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles | arXiv (2026-12) | 不列颠哥伦比亚大学 / 微软研究院 | 🔁 | [论文](https://arxiv.org/abs/2612.15943) \| [项目](https://amirabaskohi.github.io/PLAR/) \| [代码](https://github.com/AmirAbaskohi/PLAR) | 训练时用精确求解器的计划监督潜变量预测未来棋盘，测试时逐步看图决策。Qwen3-VL-4B 在 7 组较难谜题上使用相同的 10 个潜向量，平均成功率从仅监督当前棋盘的 51.3% 升至前瞻 4 步的 59.6%。预测沿内部计划展开，未测试外部指定的动作。 |
 | **Beyond Pixels**: Grounding Video World Models with State-Centric Information | arXiv (2026-12) | Kyutai | 🎮 ⚡ 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.07837) \| [项目](https://kyutai.org/beyondpixels/) \| [代码](https://github.com/kyutai-labs/beyondpixels) | 将动作条件下的游戏状态预测与画面渲染分开。单张 H100 上，SCWM 每次状态更新耗时 8.5 ms，每个显示帧另需 11.7 ms。用 197M 参数的状态模型训练 PPO 后，迁移至 RocketSim 的触球成功率为 47.5%，直接在 RocketSim 训练为 64.0%。 |
 | **DoomShift**: How Much Adaptation Do World Models Need Under Domain Shift? | CoRL Workshop (2026-12) | 卡内基梅隆大学 | 🎮 | [论文](https://arxiv.org/abs/2612.04225) \| [项目](https://intelligent-control-lab.github.io/DoomShift/) \| [代码](https://github.com/intelligent-control-lab/DoomShift) | 用按键和历史画面预测下一帧。在 13 张未见的 Doom 地图上，每张地图用 8 局数据更新 LoRA 和输入嵌入 4,000 步。三种扩散模型与训练地图的 LPIPS 差距缩小了 72%–76%（跨地图中位数）。定量评估限于单步预测和基础转向。 |
 | **Embodied Graph**: A Relational World Model for Long-Horizon Tasks | arXiv (2026-11) | 清华大学 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2611.24115) | 在按任务筛选的实体图上预测给定宏动作下的节点与拓扑变化，并用想象轨迹训练高层策略。Minecraft 训练 500 万环境步后，采钻成功率为 6.94±2.12%，所比基线均为 0%。最长 500 环境步的开环对照衡量各模型误差的相对增长。 |

@@ -2230,3 +2230,18 @@ papers:
     tags: ["轨迹条件生成", "场景记忆", "反事实评测"]
     note: "将稀疏自车路点对齐到每帧，沿计划更新场景记忆。nuScenes 上改变横向计划时，相比 UniFuture，尺度对齐后的终点误差从 1.11 米降至 0.84 米，方向响应误差从 6.25° 降至 4.00°。仅统计双方均可评分的样本，未测试闭环驾驶。"
     note_en: "Aligns sparse ego waypoints to each frame and updates scene memory along the plan. Under lateral plan changes on nuScenes, scale-aligned endpoint error falls from 1.11 m with UniFuture to 0.84 m, and bearing-response error falls from 6.25° to 4.00°. Only jointly scorable samples count. Closed-loop driving was not tested."
+
+  - title: "Boosting Driving World Models with LiDAR Supervision"
+    short: "JoLI"
+    org: "Valeo.ai / 巴黎综合理工学院 / 巴黎理工学院 / LIGM（法国国家科学研究中心、古斯塔夫·埃菲尔大学、国立路桥学校）"
+    org_en: "Valeo.ai / École Polytechnique / Institut Polytechnique de Paris / LIGM (CNRS, Université Gustave Eiffel, ENPC)"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.17126"
+      code: "https://github.com/valeoai/JoLI"
+    features: {action: true}
+    tags: ["自车轨迹控制", "激光雷达监督", "多模态生成", "反事实评测"]
+    note: "用首帧图像和规划轨迹联合生成驾驶视频与激光雷达点云，推理时可关闭点云分支。在 nuScenes 的 100 个转弯片段上，按原轨迹及改变车速或横摆角速度的共 5 种条件评测，JoLI-Wan 的平均轨迹偏移误差为 0.96 m，Epona 为 1.68 m。轨迹从生成视频中估计，未验证闭环驾驶。"
+    note_en: "Jointly generates video and LiDAR scans from an initial image and a planned trajectory. The LiDAR branch is optional at inference. Across 100 nuScenes turns and 5 conditions including the original trajectory and changes to speed or yaw rate, average displacement error is 0.96 m for JoLI-Wan versus 1.68 m for Epona. Trajectories are estimated from video. Closed-loop driving was not tested."
