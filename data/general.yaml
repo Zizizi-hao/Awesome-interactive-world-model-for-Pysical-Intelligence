@@ -1527,3 +1527,50 @@ papers:
     tags: ["动作条件预测", "跨地图域偏移", "LoRA 适配"]
     note: "用按键和历史画面预测下一帧。在 13 张未见的 Doom 地图上，每张地图用 8 局数据更新 LoRA 和输入嵌入 4,000 步。三种扩散模型与训练地图的 LPIPS 差距缩小了 72%–76%（跨地图中位数）。定量评估限于单步预测和基础转向。"
     note_en: "Trains three diffusion backbones to predict the next frame from game inputs. On 13 unseen Doom maps, adapting LoRA and the input embeddings with 8 episodes and 4,000 updates per map recovers 72%–76% of the LPIPS gap across backbones, measured by the median over maps. Quantitative evaluation is limited to one-step prediction and basic turning."
+
+  - title: "Nostos: Towards Place Permanence in Interactive World Generation"
+    short: "Nostos"
+    org: "阿斯顿大学"
+    org_en: "Aston University"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.04759"
+      project: "https://bincver.github.io/nostos/"
+    features: {action: true, longhorizon: true}
+    tags: ["视角对齐记忆", "相机动作条件", "场景回访"]
+    note: "将历史视图重投影到当前视角，为冻结的 Hy-Nomas 训练选择性记忆读取器。43 条 CARLA Town07 回访轨迹的背景 PSNR 从 8.55 提高到 14.46 dB，但前景运动有所减弱。单张 H100 生成 288 帧耗时 347 秒。"
+    note_en: "Reprojects past views into the current viewpoint and trains a selective memory reader for frozen Hy-Nomas. Across 43 CARLA Town07 revisits, background PSNR rises from 8.55 to 14.46 dB, while foreground motion is dampened. On one H100, generating 288 frames takes 347 seconds."
+
+  - title: "ABot-World-0.5: Reliable Physical Intelligence via Scaling"
+    short: "ABot-World-0.5"
+    org: "高德 ABot-World 团队"
+    org_en: "Amap ABot-World Team"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.05986"
+      project: "https://amap-cvlab.github.io/ABot-World/"
+      code: "https://github.com/amap-cvlab/ABot-World"
+      demo: "https://abot-world.amap.com/"
+    features: {action: true, realtime: true}
+    tags: ["动作条件生成", "事件对齐", "流式推理", "物理一致性"]
+    note: "按逐帧控制和分时段事件提示生成后续场景。Iris 搭配 LightVAE 在单张 RTX 5090 上以 1280×704 达到 21.05 FPS，原版为 15.60 FPS。稳态吞吐量不含传输和显示，物理一致性由视觉语言模型评分。"
+    note_en: "Generates future scenes from frame-level controls and time-localized event prompts. On one RTX 5090 at 1280×704, Iris with LightVAE reaches 21.05 FPS versus 15.60 FPS for the original model. Steady-state throughput excludes transmission and display. A vision-language model judges physical consistency."
+
+  - title: "AwakenWM: Scaling Video World Models by Eliciting Broad Visual Dynamics"
+    short: "AwakenWM"
+    org: "北京大学 / 字节跳动 / 香港中文大学 MMLab"
+    org_en: "Peking University / ByteDance / MMLab, The Chinese University of Hong Kong"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.05175"
+      project: "https://wwwsy03.github.io/AwakenWM/"
+    features: {action: true}
+    tags: ["合成训练视频", "动作条件生成", "分阶段训练"]
+    note: "先用覆盖不同场景和动作的合成视频学习动态，再用少量精确标注的动作片段对齐。分阶段训练的 WBench 导航综合分为 80.71，混用相同两套数据训练为 74.81。定量评估仅覆盖 81 帧的导航视频。"
+    note_en: "Learns dynamics from synthetic videos spanning diverse scenes and actions, then aligns them with a smaller set of precise action labels. The WBench navigation score is 80.71 versus 74.81 when mixing the same two datasets. Quantitative evaluation is limited to 81-frame navigation videos."

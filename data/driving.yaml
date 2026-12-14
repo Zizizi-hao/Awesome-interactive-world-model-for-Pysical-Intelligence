@@ -2199,3 +2199,19 @@ papers:
     tags: ["驾驶指令", "事故场景迁移", "轨迹重建", "闭环评测"]
     note: "将行车记录仪中的危险交互迁移到正常驾驶视频，再重建轨迹供仿真回放。在筛选的 375 个场景和 11 种策略配置中，最低碰撞率为 18.4%（Alpamayo 2 Edge）。自车依据新观测闭环控制，其他车辆沿固定轨迹行驶。碰撞统计不区分责任。"
     note_en: "Transfers hazardous interactions from dashcam footage into nominal driving videos and reconstructs trajectories for simulation. Across 375 selected scenarios and 11 policy configurations, the lowest collision rate was 18.4% (Alpamayo 2 Edge). The ego policy acts on fresh observations while other vehicles follow fixed trajectories. Collisions count regardless of fault."
+
+  - title: "Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching"
+    short: "MinSu-WAM"
+    org: "哈尔滨工业大学及其重庆研究院 / 长安汽车 / 中国汽研"
+    org_en: "Harbin Institute of Technology and its Chongqing Research Institute / Changan Automobile / China Automotive Engineering Research Institute"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.05187"
+      project: "https://cuijianxun.github.io/MinSu-WAM/"
+      code: "https://github.com/cuijianxun/MinSu-WAM"
+    features: {closedloop: true}
+    tags: ["动作敏感双模拟度量", "潜状态预测", "闭环驾驶"]
+    note: "用动作敏感的双模拟度量削弱背景干扰，预测下一步潜状态来引导驾驶。MetaDrive 闭环平均路线完成率为 59.0%，高于 VIB-WAM（54.1%），低于不使用世界模型的 BC-Flow（62.3%）。真实驾驶数据仅用于离线表征评测。"
+    note_en: "Uses an action-sensitive bisimulation metric to suppress background distractions and predicts the next latent state to guide driving. Mean closed-loop route completion in MetaDrive is 59.0%, above VIB-WAM at 54.1% but below BC-Flow without a world model at 62.3%. Real driving data is used only for offline representation evaluation."

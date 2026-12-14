@@ -4613,3 +4613,47 @@ papers:
     tags: ["第一视角预测", "全身动作", "视角转换", "候选轨迹选择"]
     note: "以人体姿态引导第三视角视频转为第一视角，按全身动作预测未来视觉特征。在相同的 200 小时训练预算下，用转换视频替换 10 小时数据后，从 16 条候选轨迹中选对真值的准确率在 Ego-Exo4D-Bike 上从 37.8% 升至 41.8%，HOMAGE 从 14.0% 降至 13.0%。仅评估 2 秒离线预测和选择。"
     note_en: "Body pose guides conversion of third-person video to first-person views for predicting visual features from whole-body actions. Within the same 200-hour training budget, replacing 10 hours with converted clips raises 16-way trajectory selection accuracy on Ego-Exo4D-Bike from 37.8% to 41.8% but lowers it on HOMAGE from 14.0% to 13.0%. Evaluation covers only 2-second offline prediction and selection."
+
+  - title: "GRIPWorld: Interaction-Aware Robot World Modeling with Single-Pass Geometric Guidance"
+    short: "GRIPWorld"
+    org: "哈尔滨工业大学（深圳） / 杭州电子科技大学"
+    org_en: "Harbin Institute of Technology, Shenzhen / Hangzhou Dianzi University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.04926"
+      project: "https://generativeintelligence-hitsz.github.io/GripWorld/"
+    features: {action: true, closedloop: true}
+    tags: ["动作条件视频", "深度引导", "交互区域监督", "策略评估"]
+    note: "根据动作预测深度，每个窗口只运行一次深度分支，多步 RGB 去噪共用几何特征。将生成的多视角图像反馈给固定策略，在 5 项任务上估计实机成功率的平均绝对误差为 12 个百分点，Cosmos-Predict2.5 为 22 个百分点。模拟假定关节命令准确执行，成功由人工判定。"
+    note_en: "At inference the action-conditioned depth branch runs once per window and its geometry features guide multiple RGB denoising steps. Feeding generated views back to a fixed policy estimates real-robot success across 5 tasks with a mean absolute error of 12 percentage points versus Cosmos-Predict2.5’s 22 percentage points. Simulation assumes perfect execution of joint commands and uses human success judgments."
+
+  - title: "Exploration through Splicing"
+    short: "Splicing"
+    org: "特拉维夫大学"
+    org_en: "Tel Aviv University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.06076"
+    features: {action: true, closedloop: true}
+    tags: ["轨迹拼接", "潜空间规划", "世界模型复用"]
+    note: "拼接 CEM 选出的高分动作序列，用现有的 LeWM 预测新方案的后果并重新评分，每执行 25 步再规划。Push-T 仿真中，随机切换方案比原规划器（成功率 83.8%）提升 2.3 个百分点（95% 置信区间半宽 2.2 个百分点），精确搜索各变体的增益区间均包含零。"
+    note_en: "Reuses LeWM to predict and rescore plans spliced from high-ranking CEM action sequences, replanning every 25 steps. In simulated Push-T, random switching improves on the original planner (83.8% success) by 2.3 percentage points (95% confidence interval half-width of 2.2 points). Gain intervals for all exact-search variants include zero."
+
+  - title: "The Camera Changes the Image, Not the Physics: Learning Robot Policies from View-Independent Consequences"
+    short: "ViCoL"
+    org: "穆罕默德·本·扎耶德人工智能大学"
+    org_en: "Mohamed bin Zayed University of Artificial Intelligence"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.05956"
+      project: "https://vovantuan1999a.github.io/vicol-project/"
+    features: {action: true}
+    tags: ["动作后果预测", "跨视角泛化", "策略学习"]
+    note: "将动作条件视频模型的多视角预测压缩为与视角无关的动作后果，用冻结的评估器训练策略。RoboCasa 新视角下，GR00T N1.6 的成功率从相同数据模仿学习的 47.4% 升至 60.3%。部署时仅运行策略，实机相机晃动时各任务成功率仍只有 26%–40%。"
+    note_en: "Pools multi-view predictions from an action-conditioned video model into view-independent action consequences and trains policies with a frozen critic. Under novel RoboCasa views, GR00T N1.6 success rises from 47.4% with imitation on the same data to 60.3%. Only the policy runs at deployment. With a shaking camera, real-robot success ranges from 26% to 40% across tasks."
