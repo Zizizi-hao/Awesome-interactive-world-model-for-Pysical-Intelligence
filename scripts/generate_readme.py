@@ -20,6 +20,10 @@ DATA_FILE = ROOT / "data.yaml"
 README_FILE = ROOT / "README.md"
 README_FILES = {"zh": README_FILE, "en": ROOT / "README.en.md"}
 CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+WAM_SURVEY = (
+    '<a href="https://arxiv.org/pdf/2609.16074v1#page=1">'
+    "World-Action Models for Robot Learning and Control: A Survey</a>"
+)
 
 FEATURE_ICONS = [
     ("action", "🎮", {"zh": "动作条件生成", "en": "Action-conditioned generation"}),
@@ -37,6 +41,9 @@ TEXT = {
         "overview_alt": "交互式世界模型：智能体与世界模型的闭环交互",
         "chart_image": "assets/monthly-paper-counts.png",
         "chart_alt": "各类别每月收录篇数",
+        "wam_alt": "从潜在世界模型、视觉语言动作模型（VLA）和视频动作模型到统一世界动作模型的时间线",
+        "wam_caption": "世界动作模型（WAM）的演进",
+        "wam_credit": "Lu 等（2026），{paper}，图 1",
         "legend": "交互能力图例",
         "legend_header": "| 图标 | 含义 |",
         "contents": "目录",
@@ -60,6 +67,9 @@ TEXT = {
         "overview_alt": "Interactive world models: closed-loop interaction between agents and world models",
         "chart_image": "assets/monthly-paper-counts.en.png",
         "chart_alt": "Monthly paper counts by category",
+        "wam_alt": "Timeline from latent world models, vision-language-action models and video-action models to unified world-action models",
+        "wam_caption": "Evolution of World-Action Models (WAMs)",
+        "wam_credit": "Figure 1 from {paper} by Lu et al. (2026)",
         "legend": "Interactive capabilities",
         "legend_header": "| Icon | Meaning |",
         "contents": "Contents",
@@ -265,6 +275,19 @@ def render_readme(data: dict, language: str = "zh") -> str:
             "",
             f"## {c['name']} {c['name_en']}" if language == "zh" else f"## {c['name_en']}",
             "",
+        ]
+        if c["id"] == "embodied":
+            lines += [
+                '<p align="center">',
+                '  <a href="assets/wam-survey.png">',
+                f'    <img src="assets/wam-survey.png" alt="{text["wam_alt"]}" width="100%">',
+                "  </a><br>",
+                f"  <strong>{text['wam_caption']}</strong><br>",
+                f"  <sub>{text['wam_credit'].format(paper=WAM_SURVEY)}</sub>",
+                "</p>",
+                "",
+            ]
+        lines += [
             text["table_header"],
             "| :--- | :--- | :--- | :---: | :--- | :--- |",
         ]

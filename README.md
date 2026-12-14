@@ -202,6 +202,14 @@
 
 ## 具身智能 Embodied AI
 
+<p align="center">
+  <a href="assets/wam-survey.png">
+    <img src="assets/wam-survey.png" alt="从潜在世界模型、视觉语言动作模型（VLA）和视频动作模型到统一世界动作模型的时间线" width="100%">
+  </a><br>
+  <strong>世界动作模型（WAM）的演进</strong><br>
+  <sub>Lu 等（2026），<a href="https://arxiv.org/pdf/2609.16074v1#page=1">World-Action Models for Robot Learning and Control: A Survey</a>，图 1</sub>
+</p>
+
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | **TwinWM**: A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models | arXiv (2026-12) | 中国科学院大学 / 上海科技大学 / KlingAI Research | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.08422) \| [项目](https://chenchen235.github.io/TwinWM/) | 用标定数字孪生的接触和反事实监督训练动作条件视频模型。Piper 留出布局的放置召回率从 48.1% 升至 64.8%，闭环策略排名与孪生真值的 Spearman 相关性由 0.616 升至 0.895。排名以孪生为参照。 |

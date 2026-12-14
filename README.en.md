@@ -202,6 +202,14 @@ World models learn dynamic representations of their environments to predict and 
 
 ## Embodied AI
 
+<p align="center">
+  <a href="assets/wam-survey.png">
+    <img src="assets/wam-survey.png" alt="Timeline from latent world models, vision-language-action models and video-action models to unified world-action models" width="100%">
+  </a><br>
+  <strong>Evolution of World-Action Models (WAMs)</strong><br>
+  <sub>Figure 1 from <a href="https://arxiv.org/pdf/2609.16074v1#page=1">World-Action Models for Robot Learning and Control: A Survey</a> by Lu et al. (2026)</sub>
+</p>
+
 | Paper | Publication | Organization | Capabilities | Links | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | **TwinWM**: A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models | arXiv (2026-12) | University of Chinese Academy of Sciences / ShanghaiTech University / KlingAI Research | 🎮 🔁 | [Paper](https://arxiv.org/abs/2612.08422) \| [Project](https://chenchen235.github.io/TwinWM/) | Trains an action-conditioned video world model with contact and counterfactual supervision from calibrated digital twins. Placement recall on held-out Piper layouts rises from 48.1% to 64.8%, and Spearman correlation for closed-loop policy rankings rises from 0.616 to 0.895. Ranking is benchmarked against the twin. |
