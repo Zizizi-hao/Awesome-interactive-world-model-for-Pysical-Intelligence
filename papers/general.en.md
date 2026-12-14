@@ -4,7 +4,7 @@
 
 [Back to the guide](../README.en.md) · [简体中文](general.md)
 
-📊 **114** papers collected | Last updated: 2026-12-14
+📊 **116** papers collected | Last updated: 2026-12-14
 
 ## Browse by research question
 
@@ -12,8 +12,8 @@
 | :--- | :--- | ---: |
 | [Games and multi-agent interaction](#games-and-multi-agent-interaction) | How can players and agents interact in a shared world? | 17 |
 | [Real-time generation and control](#real-time-generation-and-control) | How can a model respond to key presses, camera motion and other inputs with low latency? | 17 |
-| [Long rollouts and memory](#long-rollouts-and-memory) | How can models maintain a consistent scene and remember objects that leave the frame? | 18 |
-| [General representations and learning](#general-representations-and-learning) | How can world models transfer across tasks and environments? | 22 |
+| [Long rollouts and memory](#long-rollouts-and-memory) | How can models maintain a consistent scene and remember objects that leave the frame? | 19 |
+| [General representations and learning](#general-representations-and-learning) | How can world models transfer across tasks and environments? | 23 |
 | [Physics and causality](#physics-and-causality) | How can models predict motion and distinguish the effects of different interventions? | 15 |
 | [Evaluation and diagnostics](#evaluation-and-diagnostics) | How can we test action fidelity, scene memory and physical consistency? | 25 |
 
@@ -71,6 +71,7 @@
 
 | Paper | Publication | Organization | Capabilities | Links | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **AptMem**: What Memory Do World Models Need? | arXiv (2026-12) | National University of Singapore | 🎮 ⏳ | [Paper](https://arxiv.org/abs/2612.13504) \| [Project](https://aswhalefall.github.io/AptMem/) \| [Code](https://github.com/Aswhalefall/AptMem) | Assigns exemplars, learned summaries or both to each attention head in frozen LingBot-World v2 to retain scene details on camera revisits. On WBench Navigation158, mean Overall across 3 additional seeds is 77.80 versus 77.77 for full KV. In a separate test on a single B200 generating one 381-frame clip, peak memory falls from 155.60 GiB to 89.32 GiB. |
 | **World-P³**: Plan, Place, and Prompt for Entity-Consistent World Video Generation | arXiv (2026-12) | IAIC, A*STAR / Shandong University | 🎮 ⏳ | [Paper](https://arxiv.org/abs/2612.08479) | Plans entity paths from scripts and reuses LiveWorld to predict local body motion off screen. The reconstructed LiveBench covers 100 scenes and 800 revisits. Under the Qwen judge, event accuracy rises from 37.4% to 73.1% and motion naturalness falls from 78.2% to 72.8%. |
 | **Nostos**: Towards Place Permanence in Interactive World Generation | arXiv (2026-12) | Aston University | 🎮 ⏳ | [Paper](https://arxiv.org/abs/2612.04759) \| [Project](https://bincver.github.io/nostos/) | Reprojects past views into the current viewpoint and trains a selective memory reader for frozen Hy-Nomas. Across 43 CARLA Town07 revisits, background PSNR rises from 8.55 to 14.46 dB, while foreground motion is dampened. On one H100, generating 288 frames takes 347 seconds. |
 | **CohereWorld**: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models | arXiv (2026-12) | Tsinghua University / University of Science and Technology of China / Meituan / Huazhong University of Science and Technology / Nanjing University | 🎮 ⏳ | [Paper](https://arxiv.org/abs/2612.02452) \| [Project](https://archernsy.github.io/CohereWorld/) | Post-trains HY-WorldPlay with consistency rewards across camera-action branches and pose-matched revisits. At 381 frames on CohereBench, cross-cycle phase consistency is 0.9199 versus 0.9027 for WorldCompass with the same backbone. Evaluation focuses on camera exploration, and the training and evaluation sets may share source sequences. |
@@ -96,6 +97,7 @@
 
 | Paper | Publication | Organization | Capabilities | Links | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **AMODE**: Action-Grounded Motion Decomposition for Efficient Visual World Models | AAAI (2026-12) | VinUniversity | 🎮 🔁 | [Paper](https://arxiv.org/abs/2612.15008) | Retains the previous latent state, predicts action-driven motion residuals and trains a policy on imagined trajectories. On Atari100K, adding AMODE to TWISTER while reducing the hidden size from 512 to 384 raises the mean human-normalized score from 162% to 178% and cuts GPU memory use per game during training from 8.4 GB to 6.1 GB. Tests cover games and simulated control only. |
 | **AwakenWM**: Scaling Video World Models by Eliciting Broad Visual Dynamics | arXiv (2026-12) | Peking University / ByteDance / MMLab, The Chinese University of Hong Kong | 🎮 | [Paper](https://arxiv.org/abs/2612.05175) \| [Project](https://wwwsy03.github.io/AwakenWM/) | Learns dynamics from synthetic videos spanning diverse scenes and actions, then aligns them with a smaller set of precise action labels. The WBench navigation score is 80.71 versus 74.81 when mixing the same two datasets. Quantitative evaluation is limited to 81-frame navigation videos. |
 | **NFWM**: Normalizing Flows are Capable World Models | arXiv (2026-11) | University of Pennsylvania / New York University | 🎮 ⚡ 🔁 | [Paper](https://arxiv.org/abs/2611.33872) \| [Project](https://nfwm-project.github.io/) \| [Code](https://github.com/GMLR-Penn/nfwm) | Jointly trains an invertible image flow and action-conditioned probabilistic predictor by exact likelihood. Across three training runs on a custom single-task LIBERO-PRO mug-placement setup (50 scenes × 50 fixed candidates), full-sequence open-loop selection succeeds at 46.0%, versus LeWM's 23.3% and SMWM's 32.7%; Flappy Bird feedback MPC and Boxing imagination-based policy learning are also evaluated. On an RTX PRO 6000, one latent-step prediction for 96×96 images takes 1.19ms, while a complete Push-T CEM decision takes 10.038 seconds. Evidence is simulation-only with separately trained task models. |
 | **ReJEPA**: Bounded Predictive Regulation for Latent World Models | arXiv (2026-11) | Texas A&M University / Worcester Polytechnic Institute / Tohoku University / University of Michigan / Bosch Research North America / Bosch Center for AI | 🎮 🔁 | [Paper](https://arxiv.org/abs/2611.31910) | Replaces latent prediction loss with log-cosh, bounding large-error gradients while retaining near-zero smoothness. Across three training seeds and 50 episodes per seed, LeWM Cube MPC success rises from 82.67% with L2 to 88.67%. Feedback-control evidence is simulation-only; NAVSIM results do not establish reactive closed-loop driving. |

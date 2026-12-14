@@ -5052,3 +5052,93 @@ papers:
     tags: ["机器人仿真", "潜动作", "第一视角视频", "策略评估", "遥操作"]
     note: "先从人类第一视角视频学习潜动作，再用机器人动作微调，预测操作后的画面。ICML 正式版报告蒸馏模型在 H100 上以 640×480 达到 10.93 FPS，支持实时遥操作。在 20 个水果装袋场景中，各策略检查点的模拟与实机平均成功率高度相关（Pearson r=0.995），但模拟器常高估绝对成功率。"
     note_en: "Learns latent actions from first-person human videos, then adapts to robot actions to predict future views. The ICML paper reports that the distilled model runs on H100 GPUs at 640×480 and 10.93 FPS and supports live teleoperation. Across policy checkpoints, simulated and real success rates averaged over 20 fruit-packing scenes correlate strongly (Pearson r=0.995), but the simulator often overestimates absolute success."
+
+  - title: "MT-RWM: A Multi-Terrain Robotic World Model for Sample-Efficient Training of Quadrupedal Locomotion Policies"
+    short: "MT-RWM"
+    org: "华南理工大学 / 深圳大学"
+    org_en: "South China University of Technology / Shenzhen University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.14899"
+    features: {action: true, closedloop: true}
+    tags: ["四足运动", "地形建模", "足端接触", "策略蒸馏"]
+    note: "根据地形和动作预测四足机器人状态，用足端接触约束修正预测，并在模型内训练策略。Go2 实机切换地形时，前向速度跟踪平均绝对误差为 0.097 m/s，未能登上台阶的 PPO 基线为 0.346 m/s。两者在策略训练中分别使用 400 万和 2 亿次物理仿真交互。"
+    note_en: "Predicts quadruped states from terrain and actions, corrects them using foot contact constraints and trains a policy in the model. When a physical Go2 switched terrains, forward speed tracking MAE was 0.097 m/s versus 0.346 m/s for PPO, which failed to climb the step. Policy training used 4 million and 200 million physics simulator interactions, respectively."
+
+  - title: "ContactFlow: A video action conditioning that transfers across embodiments"
+    short: "ContactFlow"
+    org: "波恩大学 / Lamarr 研究所"
+    org_en: "University of Bonn / Lamarr Institute"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2607.26579"
+      project: "https://contactflow.lol/"
+    features: {action: true}
+    tags: ["三维接触轨迹", "跨本体迁移", "视频预测", "动作筛选"]
+    note: "用手或夹爪与物体的三维接触轨迹控制视频预测。仅用人类和仿真数据训练时，在 4 个留出的机器人数据集上，接触令牌在序列末段的物体掩码平均 IoU 为 0.368，同骨干的骨架编码为 0.207。该评测使用录像中提取的接触轨迹，假设相机固定。"
+    note_en: "Conditions video prediction on three-dimensional paths of hand or gripper contact points on objects. With only human and simulated training data, object mask IoU averaged over the final frames across 4 held-out robot datasets is 0.368 for contact tokens versus 0.207 for actor skeletons using the same backbone. This evaluation uses recorded contact trajectories and assumes a fixed camera."
+
+  - title: "EgoExoWM: Agent-Environment Factorization for World Models"
+    short: "EgoExoWM"
+    org: "Advanced Machine Intelligence Labs / 纽约大学"
+    org_en: "Advanced Machine Intelligence Labs / New York University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.13857"
+      project: "https://raktimgg.github.io/egoexowm-website/"
+    features: {action: true, closedloop: true}
+    tags: ["解析动力学", "交互预测", "模型预测控制", "机器人操作"]
+    note: "用解析模型从候选动作推算机械臂的预期运动，再学习接触如何改变机器人和环境状态。OGBench 的 7 项任务采用开环执行，平均成功率为 55%，AD-WM 为 42%。真机按观测重新规划，抓取和提起各仅测试 10 次。"
+    note_en: "An analytical model rolls out intended arm motion from candidate actions. A learned predictor then accounts for how contact changes the robot and environment states. Open-loop execution across 7 OGBench tasks averages 55% success versus 42% for AD-WM. The real robot replans from observations, with only 10 trials each for grasping and lifting."
+
+  - title: "CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation"
+    short: "CoMo-WM"
+    org: "Astroup Lab / 中国科学院大学 / 山东大学"
+    org_en: "Astroup Lab / University of Chinese Academy of Sciences / Shandong University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.14830"
+      code: "https://github.com/AstroUpLab/CoMo-WM"
+    features: {action: true, closedloop: true}
+    tags: ["自由漂浮操作", "动量守恒", "接触冲量", "惯量辨识"]
+    note: "结合动量守恒与学习到的接触冲量，预测机械臂动作引起的基座反冲与目标运动。在 CALIPSO 全 CAD 仿真的 60 次分布外试验中，闭环控制器捕获成功率为 23.3%，去除基座与机械臂耦合后为 11.7%，已知真实惯性参数的控制器为 48.3%。尚无实机验证。"
+    note_en: "Combines momentum conservation with learned contact impulses to predict base recoil and target motion from arm actions. In 60 out-of-distribution trials in the full CAD simulation of CALIPSO, closed-loop capture success was 23.3%, compared with 11.7% without base–arm coupling and 48.3% for a controller given the true inertial parameters. No physical hardware tests were reported."
+
+  - title: "RoboExam: A Shared-Task Benchmark for Robotic Components and Systems"
+    short: "RoboExam"
+    org: "北京大学 / 电子科技大学 / 南洋理工大学 / 香港大学 / 中国人民大学 / 北京人形机器人创新中心"
+    org_en: "Peking University / University of Electronic Science and Technology of China / Nanyang Technological University / University of Hong Kong / Renmin University of China / Beijing Humanoid Robot Innovation Center"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.15228"
+      project: "https://roboquiz.github.io/"
+      code: "https://github.com/roboquiz/roboquiz"
+    features: {action: true, closedloop: true}
+    tags: ["动作条件预测", "双臂操作", "闭环评测", "决策回放"]
+    note: "在 24 项双臂任务上评测动作条件视频预测，并检验预测能否帮助智能体修改计划。在 600 个配对仿真案例中，混合智能体禁用与启用 LingBot-VA 预测工具时的闭环任务成功率分别为 30.33% 和 31.67%，差异不显著（p=0.488）。"
+    note_en: "Evaluates action-conditioned video prediction on 24 dual-arm tasks and tests whether forecasts help an agent revise plans. Across 600 paired simulation cases, the hybrid agent’s closed-loop task success was 30.33% without the LingBot-VA forecasting tool and 31.67% with it. The difference was not statistically significant (p=0.488)."
+
+  - title: "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding"
+    short: "DejaWorld"
+    org: "马萨诸塞大学阿默斯特分校"
+    org_en: "University of Massachusetts Amherst"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.15199"
+      project: "https://dejaworld.github.io/"
+    features: {action: true, closedloop: true}
+    tags: ["动作条件预测", "上下文学习", "经验检索", "多视角预测", "闭环规划"]
+    note: "从同一机器人配置下的历史交互中检索视频与动作，预测候选计划在多个视角下的结果。在步数上限加倍的 70 个 LIBERO 仿真回合中，策略成功率从无预览的 43% 升至 51%，固定权重检索为 50%。另在 LIBERO-Pro2.0 的 53 次抓空中，模型将 11.3% 误判为抓取成功。"
+    note_en: "Retrieves past video and action segments from the same robot setup to preview candidate plans across views. Across 70 simulated LIBERO episodes with the step limit doubled, policy success rises from 43% without previews to 51%, versus 50% with fixed-weight retrieval. In a separate LIBERO-Pro2.0 test with 53 missed grasps, the model incorrectly predicted success in 11.3% of cases."

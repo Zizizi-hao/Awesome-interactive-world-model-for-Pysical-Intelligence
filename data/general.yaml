@@ -1632,3 +1632,32 @@ papers:
     tags: ["分离式因果扩散", "实时视频生成", "键鼠控制"]
     note: "每帧编码一次历史并用浅层解码器迭代去噪。单 RTX 5090 生成 720p 视频含解码达到 74.62 FPS。留出录像的鼠标与估计相机旋转相关性为 0.87，Waypoint-1.5 为 0.64。量化控制限于 4 秒录像。"
     note_en: "Encodes history once per frame and iteratively denoises with a shallow decoder. On one RTX 5090, 720p generation reaches 74.62 FPS including decoding. Mouse input and estimated camera rotation correlate at 0.87 on held-out footage, versus Waypoint-1.5 at 0.64. Quantitative control evaluation is limited to 4-second clips."
+
+  - title: "AMODE: Action-Grounded Motion Decomposition for Efficient Visual World Models"
+    short: "AMODE"
+    org: "VinUniversity"
+    year: 2026
+    venue: "AAAI"
+    category: "general"
+    links:
+      arxiv: "2612.15008"
+    features: {action: true, closedloop: true}
+    tags: ["动作条件预测", "运动分解", "潜空间动力学", "想象强化学习"]
+    note: "保留上一时刻的潜状态，预测动作引起的运动残差，用想象轨迹训练策略。在 Atari100K 上，TWISTER 加入 AMODE 并将隐藏维度从 512 缩至 384 后，平均人类归一化得分从 162% 升至 178%，每款游戏的训练显存从 8.4 GB 降至 6.1 GB。实验限于游戏和仿真控制。"
+    note_en: "Retains the previous latent state, predicts action-driven motion residuals and trains a policy on imagined trajectories. On Atari100K, adding AMODE to TWISTER while reducing the hidden size from 512 to 384 raises the mean human-normalized score from 162% to 178% and cuts GPU memory use per game during training from 8.4 GB to 6.1 GB. Tests cover games and simulated control only."
+
+  - title: "What Memory Do World Models Need?"
+    short: "AptMem"
+    org: "新加坡国立大学"
+    org_en: "National University of Singapore"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.13504"
+      project: "https://aswhalefall.github.io/AptMem/"
+      code: "https://github.com/Aswhalefall/AptMem"
+    features: {action: true, longhorizon: true}
+    tags: ["场景回访", "相机控制", "长时记忆", "KV 缓存"]
+    note: "在冻结的 LingBot-World v2 上，为每个注意力头选择保留历史样本、学习得到的摘要或两者，保留相机回访时的场景细节。在 WBench Navigation158 上用 3 个额外随机种子复测，平均总分为 77.80，完整 KV 缓存为 77.77。另测单张 B200 生成一段 381 帧视频，峰值显存从 155.60 GiB 降至 89.32 GiB。"
+    note_en: "Assigns exemplars, learned summaries or both to each attention head in frozen LingBot-World v2 to retain scene details on camera revisits. On WBench Navigation158, mean Overall across 3 additional seeds is 77.80 versus 77.77 for full KV. In a separate test on a single B200 generating one 381-frame clip, peak memory falls from 155.60 GiB to 89.32 GiB."

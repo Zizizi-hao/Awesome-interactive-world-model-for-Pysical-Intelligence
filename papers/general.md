@@ -4,7 +4,7 @@
 
 [返回首页](../README.md) · [English](general.en.md)
 
-📊 共收录 **114** 篇工作 ｜ 最后更新：2026-12-14
+📊 共收录 **116** 篇工作 ｜ 最后更新：2026-12-14
 
 ## 按研究问题浏览
 
@@ -12,8 +12,8 @@
 | :--- | :--- | ---: |
 | [游戏与多智能体](#游戏与多智能体) | 如何让玩家和多个智能体在同一世界中交互？ | 17 |
 | [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 17 |
-| [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 18 |
-| [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 22 |
+| [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 19 |
+| [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 23 |
 | [物理与因果建模](#物理与因果建模) | 如何预测物体运动，并区分不同干预带来的物理后果？ | 15 |
 | [评测与诊断](#评测与诊断) | 如何检验模型能否遵循动作、记住场景并保持物理一致性？ | 25 |
 
@@ -71,6 +71,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **AptMem**: What Memory Do World Models Need? | arXiv (2026-12) | 新加坡国立大学 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.13504) \| [项目](https://aswhalefall.github.io/AptMem/) \| [代码](https://github.com/Aswhalefall/AptMem) | 在冻结的 LingBot-World v2 上，为每个注意力头选择保留历史样本、学习得到的摘要或两者，保留相机回访时的场景细节。在 WBench Navigation158 上用 3 个额外随机种子复测，平均总分为 77.80，完整 KV 缓存为 77.77。另测单张 B200 生成一段 381 帧视频，峰值显存从 155.60 GiB 降至 89.32 GiB。 |
 | **World-P³**: Plan, Place, and Prompt for Entity-Consistent World Video Generation | arXiv (2026-12) | 新加坡科技研究局 IAIC / 山东大学 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.08479) | 用脚本规划主体路径，复用 LiveWorld 预测视野外的局部身体运动。重建的 LiveBench 覆盖 100 个场景、800 次回访。按 Qwen 评审，事件准确率从 37.4% 升至 73.1%，动作自然度从 78.2% 降至 72.8%。 |
 | **Nostos**: Towards Place Permanence in Interactive World Generation | arXiv (2026-12) | 阿斯顿大学 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.04759) \| [项目](https://bincver.github.io/nostos/) | 将历史视图重投影到当前视角，为冻结的 Hy-Nomas 训练选择性记忆读取器。43 条 CARLA Town07 回访轨迹的背景 PSNR 从 8.55 提高到 14.46 dB，但前景运动有所减弱。单张 H100 生成 288 帧耗时 347 秒。 |
 | **CohereWorld**: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models | arXiv (2026-12) | 清华大学 / 中国科学技术大学 / 美团 / 华中科技大学 / 南京大学 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.02452) \| [项目](https://archernsy.github.io/CohereWorld/) | 用不同相机动作分支间的一致性和重访同一位姿时的画面一致性作为奖励，对 HY-WorldPlay 做后训练。CohereBench 的 381 帧跨循环相位一致性为 0.9199，同骨干的 WorldCompass 为 0.9027。评测聚焦相机探索，训练和评测可能共用源序列。 |
@@ -96,6 +97,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **AMODE**: Action-Grounded Motion Decomposition for Efficient Visual World Models | AAAI (2026-12) | VinUniversity | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.15008) | 保留上一时刻的潜状态，预测动作引起的运动残差，用想象轨迹训练策略。在 Atari100K 上，TWISTER 加入 AMODE 并将隐藏维度从 512 缩至 384 后，平均人类归一化得分从 162% 升至 178%，每款游戏的训练显存从 8.4 GB 降至 6.1 GB。实验限于游戏和仿真控制。 |
 | **AwakenWM**: Scaling Video World Models by Eliciting Broad Visual Dynamics | arXiv (2026-12) | 北京大学 / 字节跳动 / 香港中文大学 MMLab | 🎮 | [论文](https://arxiv.org/abs/2612.05175) \| [项目](https://wwwsy03.github.io/AwakenWM/) | 先用覆盖不同场景和动作的合成视频学习动态，再用少量精确标注的动作片段对齐。分阶段训练的 WBench 导航综合分为 80.71，混用相同两套数据训练为 74.81。定量评估仅覆盖 81 帧的导航视频。 |
 | **NFWM**: Normalizing Flows are Capable World Models | arXiv (2026-11) | 宾夕法尼亚大学 / 纽约大学 | 🎮 ⚡ 🔁 | [论文](https://arxiv.org/abs/2611.33872) \| [项目](https://nfwm-project.github.io/) \| [代码](https://github.com/GMLR-Penn/nfwm) | 可逆图像流与动作条件概率预测器通过精确似然联合训练；LIBERO-PRO 定制单一放杯任务（50 场景×50 固定候选）中，三次训练的整段开环选择成功率为 46.0%，LeWM为23.3%、SMWM为32.7%；另验证Flappy Bird反馈MPC和Boxing想象策略学习。RTX PRO 6000上96×96图像对应潜状态单步预测1.19ms，Push-T完整CEM却需10.038秒；仅仿真且各任务单独训练。 |
 | **ReJEPA**: Bounded Predictive Regulation for Latent World Models | arXiv (2026-11) | 得克萨斯农工大学 / 伍斯特理工学院 / 日本东北大学 / 密歇根大学 / Bosch Research North America / Bosch Center for AI | 🎮 🔁 | [论文](https://arxiv.org/abs/2611.31910) | 用 log-cosh 替代潜预测损失，在大误差处限制梯度并保留近零平滑性；三训练种子、每种子 50 回合的 LeWM Cube MPC 成功率从 L2 的 82.67% 升至 88.67%。反馈控制证据限仿真，NAVSIM 结果不代表反应式闭环驾驶。 |
