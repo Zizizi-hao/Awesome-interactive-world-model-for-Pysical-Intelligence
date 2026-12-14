@@ -4,7 +4,7 @@
 
 [返回首页](../README.md) · [English](embodied.en.md)
 
-📊 共收录 **368** 篇工作 ｜ 最后更新：2026-12-14
+📊 共收录 **372** 篇工作 ｜ 最后更新：2026-12-14
 
 ## 按研究问题浏览
 
@@ -12,9 +12,9 @@
 | :--- | :--- | ---: |
 | [世界动作模型](#世界动作模型) | 如何让机器人在生成动作时利用对未来的预测？ | 68 |
 | [具身仿真与视频预测](#具身仿真与视频预测) | 如何根据动作或指令生成机器人接下来会看到的画面？ | 54 |
-| [预测控制与规划](#预测控制与规划) | 如何比较候选动作的后果，并根据执行反馈调整计划？ | 56 |
+| [预测控制与规划](#预测控制与规划) | 如何比较候选动作的后果，并根据执行反馈调整计划？ | 58 |
 | [潜在动力学与表征](#潜在动力学与表征) | 哪些状态表征能保留动作对环境的影响？ | 45 |
-| [策略学习与迁移](#策略学习与迁移) | 如何用模拟经验或跨本体数据训练机器人策略？ | 40 |
+| [策略学习与迁移](#策略学习与迁移) | 如何用模拟经验或跨本体数据训练机器人策略？ | 42 |
 | [接触与物理交互](#接触与物理交互) | 如何预测接触力、物体运动和形变来改善操作？ | 39 |
 | [导航与移动](#导航与移动) | 如何利用预测的观测结果规划地面路线或飞行航迹？ | 28 |
 | [评测与综述](#评测与综述) | 如何判断模型的预测能否支持可靠的机器人决策？ | 38 |
@@ -161,6 +161,8 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **FCP**: Imagine Beyond, Plan the Next: Future-Context Planning with Latent World Models | arXiv (2026-12) | 北京邮电大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.18243) | 先预测较远的潜在状态，再以这些状态为条件生成下一个子目标。冻结的世界模型预测候选动作的结果，控制器每执行 10 步就根据新观测重规划。在实机 PushT 的同一组 50 个初始配置上，FCP-Generated 成功 39 次，联合预测基线成功 25 次。每次 60 秒的执行预算不含规划时间。 |
+| **Fast-MOSAIC**: Parallel Skill-Centric Manipulation Planning via Non-Sequential Search | arXiv (2026-12) | 卡内基梅隆大学 / 以色列理工学院 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.17692) \| [项目](https://skill-mosaic.github.io/) | 并行搜索时用离线训练的 Transformer 预测候选技能的成功率和执行后的物体位姿，再用 SAPIEN 逐项验证。在 60 个仿真布局中，固定 16 个工作进程和 120 秒预算，加入预测模型后求解率从 68.3% 升至 93.3%。真机仅测试已知物体的单臂操作，14 次试验中有 7 次根据实测状态重新规划。 |
 | **WM4VLA**: Real-Time VLAs with World Model Foresight | AAAI (2026-12) | 清华大学 / Velabot AI / 北京大学 | 🎮 ⚡ 🔁 | [论文](https://arxiv.org/abs/2612.17132) \| [项目](https://wm4vla.github.io/) \| [代码](https://github.com/ky-ji/WM4VLA) | 根据当前观测和已下发动作，预测下一段动作开始时的画面，供 VLA 重新规划。单张 RTX 4090 上，预热后单独预测双视角 256×256 图像耗时 31.3 ms，系统端到端平均延迟为 144.71 ms。实机传送带抓取仅测一项任务，成功 31/50 次，RTC 为 26/50 次。 |
 | **ExFlow**: Learning Executable Control Plans through Rollout-Grounded Training across Diverse World Models | arXiv (2026-12) | 浙江大学 / 西北工业大学 / 西安理工大学 / 深圳大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.16079) | 用冻结的世界模型预测候选动作序列的后果，训练计划生成器和解码器，并在执行时每 5 步根据新观测调整动作。搭配 LeWM 时，5 项仿真任务的平均成功率为 98.37%，同一世界模型配合 CEM 为 72.70%。测速按批量分摊，未计入环境步进和渲染。 |
 | **W-MoE**: Predictive World-Model-Grounded Routing for Residual Flow Skill Experts | arXiv (2026-12) | 清华大学 / 华中科技大学 / 上海交通大学 / 南洋理工大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.11015) | 预测初始动作计划的后果，逐步选择技能专家并按风险提前重规划。打乱预测顺序使 LIBERO-Long 成功率从 98.0% 降至 88.4%。单臂实机四项任务平均成功率为 62.5%，OpenVLA-OFT 为 43.8%，每种方法每项仅试验 20 次。 |
@@ -276,6 +278,8 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Echo-RoboWorld**: Action-Conditioned Video World Model as a Generalist Robotic Data Platform | arXiv (2026-12) | 香港大学 / 香港科技大学 / 京东探索研究院 / 中国科学技术大学 / 密歇根大学 / 南洋理工大学 | 🎮 | [论文](https://arxiv.org/abs/2612.18985) \| [项目](https://waynejin0918.github.io/echo-roboworld-page/) \| [代码](https://github.com/WayneJin0918/Echo-RoboWorld) | 按双臂末端指令生成头部相机视频，保留原动作和腕部视图微调策略。在 RoboTwin 子集上用一个随机种子测试时，替换 20% 的头部视图后，标准场景 Elo 比纯仿真训练高 52 分。替换 60% 时，标准场景下降 101 分，随机化场景提高 223 分。闭环评测仅针对下游策略。视频评测集 ERWBench 与训练数据有重叠。 |
+| **BodyFutures**: Predictive Interoception for Preserving Future Action Capacity Under Self-Induced Degradation | arXiv (2026-12) | 加州大学圣迭戈分校 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.17733) | 根据动作预测执行器温度、磨损和剩余能量，用未来 5 步的行动能力损失调整 PPO 训练奖励。在 FeverAnt 仿真中，相比仅用任务奖励的 PPO，完整方案将每步任务奖励从 0.824 提高到 0.919，回合结束时的行动能力指标从 0.535 提高到 0.588。两组的其他成本项和学习率也不同，无法将收益单独归因于预测。评测时策略不调用模型。 |
 | **AssetWeave**: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning | arXiv (2026-12) | 华中科技大学 / 吉利 | 🎮 | [论文](https://arxiv.org/abs/2612.16464) | WeaveLab 用可读取仿真内部状态的世界模型预测候选动作的物理后果，结合学习器误差选择下一批实验。在金库门仿真中，每种方法各采集 50 次。相比无反馈采样，下游模型对门转角的反事实预测误差从 19.10° 降至 10.10°，策略开门成功次数从 2/20 增至 13/20。实机验证限于触觉评测。 |
 | **MT-RWM**: A Multi-Terrain Robotic World Model for Sample-Efficient Training of Quadrupedal Locomotion Policies | arXiv (2026-12) | 华南理工大学 / 深圳大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.14899) | 根据地形和动作预测四足机器人状态，用足端接触约束修正预测，并在模型内训练策略。Go2 实机切换地形时，前向速度跟踪平均绝对误差为 0.097 m/s，未能登上台阶的 PPO 基线为 0.346 m/s。两者在策略训练中分别使用 400 万和 2 亿次物理仿真交互。 |
 | **RoboWorld100**: Learning and Evaluating Robot World Models from Diverse Play | arXiv (2026-12) | Simate / 上海交通大学 / 复旦大学 / 南京大学 / 同济大学 / 南方科技大学 / 香港科技大学 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.11069) \| [项目](https://boardersmoved.github.io/roboworld100-page/) | 用任务相关探索数据适配动作条件模型。匹配训练预算后，Cosmos Edge 的 FVD 由 30.99 降至 16.01。模拟器内强化学习迁移至三项真机任务后，探索数据版本成功率为 63.3%，任务中心数据版本为 33.3%。评估未直接衡量接触和形变。 |

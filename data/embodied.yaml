@@ -5243,3 +5243,62 @@ papers:
     tags: ["视觉规划", "动作条件预测", "候选计划筛选", "流匹配", "反馈控制"]
     note: "用冻结的世界模型预测候选动作序列的后果，训练计划生成器和解码器，并在执行时每 5 步根据新观测调整动作。搭配 LeWM 时，5 项仿真任务的平均成功率为 98.37%，同一世界模型配合 CEM 为 72.70%。测速按批量分摊，未计入环境步进和渲染。"
     note_en: "Uses frozen world models to predict outcomes of candidate action sequences and train a plan generator and decoder. During execution, new observations guide action updates every 5 steps. Across 5 simulated tasks with LeWM, macro-average success is 98.37% versus 72.70% for CEM using the same world model. Timings are amortized across batches and exclude environment stepping and rendering."
+
+  - title: "Fast-MOSAIC: Parallel Skill-Centric Manipulation Planning via Non-Sequential Search"
+    short: "Fast-MOSAIC"
+    org: "卡内基梅隆大学 / 以色列理工学院"
+    org_en: "Carnegie Mellon University / Technion – Israel Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.17692"
+      project: "https://skill-mosaic.github.io/"
+    features: {action: true, closedloop: true}
+    tags: ["技能效果预测", "并行规划", "物理仿真", "真机重规划"]
+    note: "并行搜索时用离线训练的 Transformer 预测候选技能的成功率和执行后的物体位姿，再用 SAPIEN 逐项验证。在 60 个仿真布局中，固定 16 个工作进程和 120 秒预算，加入预测模型后求解率从 68.3% 升至 93.3%。真机仅测试已知物体的单臂操作，14 次试验中有 7 次根据实测状态重新规划。"
+    note_en: "During parallel search, an offline-trained Transformer predicts skill success probabilities and resulting object poses. SAPIEN then verifies each skill in the plan. Across 60 simulated layouts with 16 workers and a 120-second budget, adding the predictor raises the solve rate from 68.3% to 93.3%. Physical tests covered only single-arm manipulation with known objects. Of 14 trials, 7 required replanning from measured states."
+
+  - title: "BodyFutures: Predictive Interoception for Preserving Future Action Capacity Under Self-Induced Degradation"
+    short: "BodyFutures"
+    org: "加州大学圣迭戈分校"
+    org_en: "University of California San Diego"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.17733"
+    features: {action: true, closedloop: true}
+    tags: ["本体状态预测", "执行器退化", "奖励塑形", "策略学习"]
+    note: "根据动作预测执行器温度、磨损和剩余能量，用未来 5 步的行动能力损失调整 PPO 训练奖励。在 FeverAnt 仿真中，相比仅用任务奖励的 PPO，完整方案将每步任务奖励从 0.824 提高到 0.919，回合结束时的行动能力指标从 0.535 提高到 0.588。两组的其他成本项和学习率也不同，无法将收益单独归因于预测。评测时策略不调用模型。"
+    note_en: "Predicts actuator temperature, wear and remaining energy from actions. The predicted loss of action capacity over 5 steps shapes PPO training rewards. In FeverAnt simulation, the full system raised task reward per step from 0.824 to 0.919 and final action capacity from 0.535 to 0.588 compared with task-only PPO. Other cost terms and learning rates also differed, so the effect of prediction alone is unclear. The policy runs without the model at evaluation."
+
+  - title: "Action-Conditioned Video World Model as a Generalist Robotic Data Platform"
+    short: "Echo-RoboWorld"
+    org: "香港大学 / 香港科技大学 / 京东探索研究院 / 中国科学技术大学 / 密歇根大学 / 南洋理工大学"
+    org_en: "The University of Hong Kong / The Hong Kong University of Science and Technology / Joy Future Academy, JD / University of Science and Technology of China / University of Michigan / Nanyang Technological University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.18985"
+      project: "https://waynejin0918.github.io/echo-roboworld-page/"
+      code: "https://github.com/WayneJin0918/Echo-RoboWorld"
+    features: {action: true}
+    tags: ["双臂操作", "动作条件预测", "合成数据", "策略微调"]
+    note: "按双臂末端指令生成头部相机视频，保留原动作和腕部视图微调策略。在 RoboTwin 子集上用一个随机种子测试时，替换 20% 的头部视图后，标准场景 Elo 比纯仿真训练高 52 分。替换 60% 时，标准场景下降 101 分，随机化场景提高 223 分。闭环评测仅针对下游策略。视频评测集 ERWBench 与训练数据有重叠。"
+    note_en: "Generates head-camera video from bimanual end-effector commands, retaining the original actions and wrist views for policy fine-tuning. In a single-seed RoboTwin subset study, replacing 20% of head views raised clean Elo by 52 points over simulator-only training. At 60% replacement, clean Elo fell by 101 points while randomized Elo rose by 223 points. Only the downstream policy was evaluated in closed loop. The ERWBench video evaluation set overlaps with the training data."
+
+  - title: "Imagine Beyond, Plan the Next: Future-Context Planning with Latent World Models"
+    short: "FCP"
+    org: "北京邮电大学"
+    org_en: "Beijing University of Posts and Telecommunications"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.18243"
+    features: {action: true, closedloop: true}
+    tags: ["潜在世界模型", "子目标生成", "模型预测控制", "真机重规划"]
+    note: "先预测较远的潜在状态，再以这些状态为条件生成下一个子目标。冻结的世界模型预测候选动作的结果，控制器每执行 10 步就根据新观测重规划。在实机 PushT 的同一组 50 个初始配置上，FCP-Generated 成功 39 次，联合预测基线成功 25 次。每次 60 秒的执行预算不含规划时间。"
+    note_en: "FCP predicts more distant latent states and uses them to generate the next subgoal. A frozen world model predicts the outcomes of candidate actions. The controller replans from new observations every 10 steps. On the same 50 physical PushT configurations, FCP-Generated succeeded in 39 trials and the joint prediction baseline in 25. The 60-second execution budget excludes planning time."

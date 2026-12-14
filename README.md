@@ -6,12 +6,12 @@
 
 > 面向自动驾驶与具身智能的可交互世界模型
 
-📊 共收录 **646** 篇工作 ｜ 最后更新：2026-12-14 · **[在线检索论文 ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/)**
+📊 共收录 **650** 篇工作 ｜ 最后更新：2026-12-14 · **[在线检索论文 ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/)**
 
 | 方向导读 | 完整目录 | 入门经典 | 近期精选 |
 | :--- | :--- | :--- | :--- |
 | [自动驾驶](#自动驾驶-autonomous-driving) | [浏览全部 161 篇](papers/driving.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
-| [具身智能](#具身智能-embodied-ai) | [浏览全部 368 篇](papers/embodied.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
+| [具身智能](#具身智能-embodied-ai) | [浏览全部 372 篇](papers/embodied.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
 | [通用 / 游戏](#通用--游戏-general--game) | [浏览全部 117 篇](papers/general.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
 
 ## 年度代表作
@@ -64,7 +64,7 @@
 - **[CheckVLA](https://arxiv.org/abs/2607.26789)** (2026) · 对照预测和实际观测，判断机器人何时需要修正尚未执行的动作。
 - **[LinearEWM](https://arxiv.org/abs/2612.10559)** (2026) · 用双臂动作预测三个相机的画面，把模拟观测反馈给正在训练的策略。
 
-**[浏览全部 368 篇](papers/embodied.md)** · [世界动作模型](papers/embodied.md#世界动作模型) · [具身仿真与视频预测](papers/embodied.md#具身仿真与视频预测) · [预测控制与规划](papers/embodied.md#预测控制与规划) · [潜在动力学与表征](papers/embodied.md#潜在动力学与表征) · [策略学习与迁移](papers/embodied.md#策略学习与迁移) · [接触与物理交互](papers/embodied.md#接触与物理交互) · [导航与移动](papers/embodied.md#导航与移动) · [评测与综述](papers/embodied.md#评测与综述)
+**[浏览全部 372 篇](papers/embodied.md)** · [世界动作模型](papers/embodied.md#世界动作模型) · [具身仿真与视频预测](papers/embodied.md#具身仿真与视频预测) · [预测控制与规划](papers/embodied.md#预测控制与规划) · [潜在动力学与表征](papers/embodied.md#潜在动力学与表征) · [策略学习与迁移](papers/embodied.md#策略学习与迁移) · [接触与物理交互](papers/embodied.md#接触与物理交互) · [导航与移动](papers/embodied.md#导航与移动) · [评测与综述](papers/embodied.md#评测与综述)
 
 ## 通用 / 游戏 General / Game
 
