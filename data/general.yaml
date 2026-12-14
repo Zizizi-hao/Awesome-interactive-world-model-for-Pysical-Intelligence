@@ -1589,3 +1589,46 @@ papers:
     tags: ["显式游戏状态", "神经游戏引擎", "想象强化学习"]
     note: "将动作条件下的游戏状态预测与画面渲染分开。单张 H100 上，SCWM 每次状态更新耗时 8.5 ms，每个显示帧另需 11.7 ms。用 197M 参数的状态模型训练 PPO 后，迁移至 RocketSim 的触球成功率为 47.5%，直接在 RocketSim 训练为 64.0%。"
     note_en: "Separates action-conditioned game state prediction from rendering. On one H100, SCWM takes 8.5 ms per state update plus 11.7 ms per displayed frame. A PPO policy trained in the 197M-parameter state model reaches 47.5% ball-touch success in RocketSim, compared with 64.0% for direct training in RocketSim."
+
+  - title: "World-P³: Plan, Place, and Prompt for Entity-Consistent World Video Generation"
+    short: "World-P³"
+    org: "新加坡科技研究局 IAIC / 山东大学"
+    org_en: "IAIC, A*STAR / Shandong University"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.08479"
+    features: {action: true, longhorizon: true}
+    tags: ["离屏运动", "回访一致性", "脚本控制"]
+    note: "用脚本规划主体路径，复用 LiveWorld 预测视野外的局部身体运动。重建的 LiveBench 覆盖 100 个场景、800 次回访。按 Qwen 评审，事件准确率从 37.4% 升至 73.1%，动作自然度从 78.2% 降至 72.8%。"
+    note_en: "Plans entity paths from scripts and reuses LiveWorld to predict local body motion off screen. The reconstructed LiveBench covers 100 scenes and 800 revisits. Under the Qwen judge, event accuracy rises from 37.4% to 73.1% and motion naturalness falls from 78.2% to 72.8%."
+
+  - title: "PhotoKoopman-ODE: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting"
+    short: "PhotoKoopman-ODE"
+    org: "中国科学技术大学"
+    org_en: "University of Science and Technology of China"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.08790"
+      project: "https://fateaxs.github.io/PhotoKoopman-ODE/"
+    features: {}
+    tags: ["三维高斯", "运动外推", "神经常微分方程"]
+    note: "结合全局运动和局部形变，从每个场景前 80% 的观测预测后续三维运动与新视角画面。22 个场景的平均 PSNR 为 22.70 dB，ODE-GS 为 20.50 dB。可用于估计交互前的物体运动，未验证动作干预或规划收益。"
+    note_en: "Combines global motion and local deformation to forecast three-dimensional motion and novel views from the first 80% of each scene. Across 22 scenes, mean PSNR is 22.70 dB versus 20.50 dB for ODE-GS. The forecasts could inform object motion estimates before interaction. Action interventions and planning gains were not tested."
+
+  - title: "Waypoint-2: A Separable Causal Video World Model for Real-Time Streaming on Consumer Devices"
+    short: "Waypoint-2"
+    org: "Overworld"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.08135"
+      project: "https://over.world/waypoint-2"
+    features: {action: true, realtime: true}
+    tags: ["分离式因果扩散", "实时视频生成", "键鼠控制"]
+    note: "每帧编码一次历史并用浅层解码器迭代去噪。单 RTX 5090 生成 720p 视频含解码达到 74.62 FPS。留出录像的鼠标与估计相机旋转相关性为 0.87，Waypoint-1.5 为 0.64。量化控制限于 4 秒录像。"
+    note_en: "Encodes history once per frame and iteratively denoises with a shallow decoder. On one RTX 5090, 720p generation reaches 74.62 FPS including decoding. Mouse input and estimated camera rotation correlate at 0.87 on held-out footage, versus Waypoint-1.5 at 0.64. Quantitative control evaluation is limited to 4-second clips."

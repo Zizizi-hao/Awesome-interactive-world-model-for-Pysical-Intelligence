@@ -2215,3 +2215,18 @@ papers:
     tags: ["动作敏感双模拟度量", "潜状态预测", "闭环驾驶"]
     note: "用动作敏感的双模拟度量削弱背景干扰，预测下一步潜状态来引导驾驶。MetaDrive 闭环平均路线完成率为 59.0%，高于 VIB-WAM（54.1%），低于不使用世界模型的 BC-Flow（62.3%）。真实驾驶数据仅用于离线表征评测。"
     note_en: "Uses an action-sensitive bisimulation metric to suppress background distractions and predicts the next latent state to guide driving. Mean closed-loop route completion in MetaDrive is 59.0%, above VIB-WAM at 54.1% but below BC-Flow without a world model at 62.3%. Real driving data is used only for offline representation evaluation."
+
+  - title: "TASC: Trajectory-Aware Spatiotemporally Coherent Scene Evolution in Plan-Conditioned Driving World Models"
+    short: "TASC"
+    org: "哈尔滨工业大学"
+    org_en: "Harbin Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.08782"
+      code: "https://github.com/Dovisya/TASC"
+    features: {action: true}
+    tags: ["轨迹条件生成", "场景记忆", "反事实评测"]
+    note: "将稀疏自车路点对齐到每帧，沿计划更新场景记忆。nuScenes 上改变横向计划时，相比 UniFuture，尺度对齐后的终点误差从 1.11 米降至 0.84 米，方向响应误差从 6.25° 降至 4.00°。仅统计双方均可评分的样本，未测试闭环驾驶。"
+    note_en: "Aligns sparse ego waypoints to each frame and updates scene memory along the plan. Under lateral plan changes on nuScenes, scale-aligned endpoint error falls from 1.11 m with UniFuture to 0.84 m, and bearing-response error falls from 6.25° to 4.00°. Only jointly scorable samples count. Closed-loop driving was not tested."

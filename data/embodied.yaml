@@ -4789,3 +4789,250 @@ papers:
     tags: ["动作条件预测", "逆动力学", "视觉干扰鲁棒性"]
     note: "在 LeWM 上对齐不同干扰视图下的预测，训练时从潜状态变化反推动作。PushT 仿真的留出干扰条件下，闭环成功率由仅做预测对齐的 72.2% 升至 90.2%，数据增强结合相同逆动力学目标为 88.7%。干扰物均为合成背景，未遮挡任务物体。"
     note_en: "Aligns LeWM predictions across different distractor views and trains an inverse model to recover actions from latent changes. Under held-out distractor conditions in simulated PushT, closed-loop success rises from 72.2% with predictive alignment alone to 90.2%, versus 88.7% with augmentation and the same inverse-dynamics objective. Synthetic background distractors never occlude task objects."
+
+  - title: "Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV"
+    short: "UAVX"
+    org: "西安交通大学 / 山东大学 / 格里菲斯大学 / MBZUAI"
+    org_en: "Xi’an Jiaotong University / Shandong University / Griffith University / MBZUAI"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.08574"
+      project: "https://zlsbksdxl.github.io/DynamicAirspace/"
+    features: {}
+    tags: ["无人机", "四维语义占用", "动作一致性评测"]
+    note: "评测无人机视角的未来语义占用，并从生成序列反推飞行指令。在六种模型的比较中，GenieDrive 的生成 mIoU 为 38.20%，平面、升降和偏航指令的联合识别准确率为 64.76%。仅用仿真数据，各模型输入条件不同。"
+    note_en: "Benchmarks future semantic occupancy from a UAV viewpoint and recovers flight commands from generated sequences. Among six models, GenieDrive achieves 38.20% generation mIoU and 64.76% joint recognition accuracy for planar, vertical and yaw commands. Data is simulated and conditioning inputs differ across models."
+
+  - title: "TeamEgoWAM: A Joint World-Action Model for Egocentric Teams"
+    short: "TeamEgoWAM"
+    org: "北京大学 / 剑桥大学 / 卡内基梅隆大学 / 京东探索研究院 / 浙江大学 / 伦敦大学学院"
+    org_en: "Peking University / University of Cambridge / Carnegie Mellon University / Joy Future Academy, JD.com / Zhejiang University / University College London"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.08637"
+    features: {action: true}
+    tags: ["多智能体预测", "第一人称视频", "姿态条件控制"]
+    note: "联合预测多人动作和各自第一人称状态，也支持指定姿态控制视频。相同真实姿态条件下，LPIPS 为 0.175，Gamma-World 为 0.195。RoboFactory 的动作跟随得分为 83.8，MultiWorld 为 77.2。真机只展示短时预测。"
+    note_en: "Jointly forecasts group actions and per-person egocentric states, with video control from specified poses. Under the same ground-truth poses, LPIPS is 0.175 versus 0.195 for Gamma-World. RoboFactory action-following scores are 83.8 versus 77.2 for MultiWorld. The physical robot demonstration covers short-term prediction only."
+
+  - title: "DEWM: Disentangling Physical Dynamics from Sensor Thresholds in Event-Based World Models for Robotic Manipulation"
+    short: "DEWM"
+    org: "中国科学技术大学"
+    org_en: "University of Science and Technology of China"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.09639"
+      project: "https://fateaxs.github.io/DEWM/"
+    features: {action: true, closedloop: true}
+    tags: ["事件相机", "动力学解耦", "模型预测控制"]
+    note: "用配对事件流分离相机阈值与物体运动，预测不同动作的后果。未见阈值下的预测漂移从去除解耦时的 0.93 cm 降至 0.29 cm。仿真闭环推块成功率为 92.2%，保留配对训练并去掉计数解码器后为 96.1%。实拍数据仅验证观测扰动。"
+    note_en: "Paired event streams separate camera thresholds from object motion to predict action outcomes. Prediction drift at unseen thresholds falls from 0.93 cm without disentanglement to 0.29 cm. Closed-loop simulated pushing succeeds in 92.2% of trials versus 96.1% with paired training but no count decoder. Real recordings test only observation perturbations."
+
+  - title: "RAPID-WAM: Rethinking the World-Action Interface for Compact Action Decoding"
+    short: "RAPID-WAM"
+    org: "香港科技大学 / 哈尔滨工业大学"
+    org_en: "The Hong Kong University of Science and Technology / Harbin Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.08628"
+    features: {closedloop: true}
+    tags: ["世界模型复用", "特征压缩", "动作解码"]
+    note: "压缩 Fast-WAM 的视觉特征来生成动作。RoboCasa 仿真中，读取预测未来的逆动力学版本成功率从 42.9% 升至 56.0%，联合预测版本从 42.8% 升至 54.9%。实机只测了读取当前画面的默认版本。"
+    note_en: "Compresses Fast-WAM visual features for action decoding. In simulated RoboCasa, success rises from 42.9% to 56.0% for the inverse dynamics variant using predicted futures and from 42.8% to 54.9% for the joint prediction variant. Hardware trials cover only the default variant using current observations."
+
+  - title: "Toward Safe Autonomous Robotic Endovascular Interventions using World Models"
+    org: "伦敦国王学院 / 台湾大学医院 / 伦敦国王学院医院"
+    org_en: "King’s College London / National Taiwan University Hospital / King’s College Hospital"
+    year: 2026
+    venue: "IROS"
+    category: "embodied"
+    links:
+      arxiv: "2604.20151"
+    features: {action: true, closedloop: true}
+    tags: ["血管介入机器人", "模型预测控制", "仿真到现实"]
+    note: "将 TD-MPC2 的短期动力学预测与透视图像中的器械位置反馈用于血管导航。未见解剖结构仿真中，成功率为 58%，SAC 为 36%。单一体外仿体上分别为 68% 和 60%，差异不显著且前者更慢，未做临床验证。"
+    note_en: "Combines TD-MPC2 short-horizon dynamics with device position feedback from fluoroscopy for vascular navigation. Success on unseen simulated anatomies reaches 58% versus 36% for SAC. On a single physical phantom, rates are 68% and 60% respectively. The difference is insignificant and the former is slower. There is no clinical validation."
+
+  - title: "OrchardWorld-Sim: Physics-Grounded Action-Conditioned World Models for Robotic Apple Harvesting in Digital Orchards"
+    short: "OrchardWorld-Sim"
+    org: "康奈尔大学 / 伯罗奔尼撒大学 / 俄勒冈州立大学"
+    org_en: "Cornell University / University of the Peloponnese / Oregon State University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.08044"
+      code: "https://github.com/SustainableFieldRoboticsLab/OrchardWorld"
+    features: {action: true, closedloop: true}
+    tags: ["农业机器人", "动作条件预测", "采摘规划"]
+    note: "从 RGB-D 和机器人状态预测采摘后果，风险高时跳过目标。在 16 组由新随机种子生成的果树仿真中，相较于检测后直接采摘，校准后的规划器使单次采摘成功率从 33.1% 升至 56.4%，但每台机器人每分钟采果量由 0.83 个降至 0.56 个。"
+    note_en: "Predicts picking outcomes from RGB-D and robot state and skips risky targets. Across 16 unseen tree seeds in simulated orchards, the calibrated planner raises success per pick from 33.1% with detect-and-pick to 56.4%, but harvest throughput falls from 0.83 to 0.56 apples per robot-minute."
+
+  - title: "A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models"
+    short: "TwinWM"
+    org: "中国科学院大学 / 上海科技大学 / KlingAI Research"
+    org_en: "University of Chinese Academy of Sciences / ShanghaiTech University / KlingAI Research"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.08422"
+      project: "https://chenchen235.github.io/TwinWM/"
+    features: {action: true, closedloop: true}
+    tags: ["接触动力学", "数字孪生监督", "闭环策略评估"]
+    note: "用标定数字孪生的接触和反事实监督训练动作条件视频模型。Piper 留出布局的放置召回率从 48.1% 升至 64.8%，闭环策略排名与孪生真值的 Spearman 相关性由 0.616 升至 0.895。排名以孪生为参照。"
+    note_en: "Trains an action-conditioned video world model with contact and counterfactual supervision from calibrated digital twins. Placement recall on held-out Piper layouts rises from 48.1% to 64.8%, and Spearman correlation for closed-loop policy rankings rises from 0.616 to 0.895. Ranking is benchmarked against the twin."
+
+  - title: "SoundMimic: Tracking Hand Motion and Contact Sound through a Differentiable Acoustic World Model"
+    short: "SoundMimic"
+    org: "加州大学洛杉矶分校 RoMeLa"
+    org_en: "UCLA RoMeLa"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.09444"
+    features: {action: true, closedloop: true}
+    tags: ["灵巧手", "声学世界模型", "模仿学习"]
+    note: "通过可微的关节、接触与声音预测训练腕指反馈策略。留出仿真敲击的接触率为 83%，开环回放为 67%。相较动作加时序基线，加入声音误差使响度相关从 0.47 升至 0.58，接触率未提高。仿真声音由另一模型估计，真机仅测一段序列。"
+    note_en: "Trains a wrist and finger feedback policy through differentiable joint, contact and sound predictions. Contact on held-out simulated strikes reaches 83% versus 67% for open-loop replay. Adding sound error to motion and timing raises loudness correlation from 0.47 to 0.58 without improving contact. Another model estimates simulated sound. Hardware testing covers a single sequence."
+
+  - title: "Learning First-Order Symbolic Visual World Models for Multi-Skill Robot Manipulation"
+    short: "First-Order Symbolic Visual World Models"
+    org: "伍斯特理工学院"
+    org_en: "Worcester Polytechnic Institute"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.09464"
+    features: {action: true}
+    tags: ["一阶符号模型", "视觉动力学", "技能规划"]
+    note: "从视觉转移和技能编号学习可跨物体复用的符号规则。只用 3 个物体的场景训练，在含 4–6 个物体的 MuJoCo 新布局中，广度优先搜索得到 196/198 个有效计划，开环执行成功 173/198 次，有效计划的执行失误均来自抓取或推动。"
+    note_en: "Learns reusable symbolic rules from visual transitions and skill IDs. After training on scenes with 3 objects, the model supports breadth-first search on new MuJoCo layouts with 4–6 objects, yielding 196/198 valid plans. Open-loop execution succeeds in 173/198 trials. Failed grasps and pushes account for all execution failures on valid plans."
+
+  - title: "LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator"
+    short: "LinearEWM"
+    org: "北京大学 / 上海交通大学 / 小米 / 智能驾驶大模型与仿真北京市重点实验室"
+    org_en: "Peking University / Shanghai Jiao Tong University / Xiaomi Corporation / Beijing Key Laboratory of Intelligent Driving Foundation Models and Simulation"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.10559"
+    features: {action: true, realtime: true, closedloop: true, longhorizon: true}
+    tags: ["三视角机器人视频", "几何动作编码", "模拟器内强化学习"]
+    note: "按双臂末端位姿和夹爪命令预测三视角视频。单 RTX 4090 去噪 480p 的 40 帧约需 1 秒。模拟器内闭环强化学习使 LIBERO 成功率由 88.1% 升至 96.8%。真机只测试三项任务。"
+    note_en: "Predicts three synchronized camera views from dual-arm end-effector poses and gripper commands. On one RTX 4090, denoising 480p clips of 40 frames takes about 1 second. Closed-loop reinforcement learning in the simulator raises LIBERO success from 88.1% to 96.8%. Physical evaluation covers only three tasks."
+
+  - title: "W-MoE: Predictive World-Model-Grounded Routing for Residual Flow Skill Experts"
+    short: "W-MoE"
+    org: "清华大学 / 华中科技大学 / 上海交通大学 / 南洋理工大学"
+    org_en: "Tsinghua University / Huazhong University of Science and Technology / Shanghai Jiao Tong University / Nanyang Technological University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.11015"
+    features: {action: true, closedloop: true}
+    tags: ["动作条件预测", "技能路由", "闭环重规划"]
+    note: "预测初始动作计划的后果，逐步选择技能专家并按风险提前重规划。打乱预测顺序使 LIBERO-Long 成功率从 98.0% 降至 88.4%。单臂实机四项任务平均成功率为 62.5%，OpenVLA-OFT 为 43.8%，每种方法每项仅试验 20 次。"
+    note_en: "Predicts the consequences of an initial action plan to select skill experts at each step and replan early when risk rises. Shuffling predicted futures in time cuts LIBERO-Long success from 98.0% to 88.4%. On four physical single-arm tasks, mean success is 62.5% versus 43.8% for OpenVLA-OFT, with only 20 trials per task per method."
+
+  - title: "RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play"
+    short: "RoboWorld100"
+    org: "Simate / 上海交通大学 / 复旦大学 / 南京大学 / 同济大学 / 南方科技大学 / 香港科技大学"
+    org_en: "Simate / Shanghai Jiao Tong University / Fudan University / Nanjing University / Tongji University / Southern University of Science and Technology / The Hong Kong University of Science and Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.11069"
+      project: "https://boardersmoved.github.io/roboworld100-page/"
+    features: {action: true, closedloop: true, longhorizon: true}
+    tags: ["机器人探索数据", "动作一致性评估", "模拟到真机迁移"]
+    note: "用任务相关探索数据适配动作条件模型。匹配训练预算后，Cosmos Edge 的 FVD 由 30.99 降至 16.01。模拟器内强化学习迁移至三项真机任务后，探索数据版本成功率为 63.3%，任务中心数据版本为 33.3%。评估未直接衡量接触和形变。"
+    note_en: "Adapts action-conditioned models with task-relevant play data. Under matched training budgets, Cosmos Edge FVD falls from 30.99 to 16.01. After in-model reinforcement learning and transfer to three physical tasks, success is 63.3% with the play-trained simulator versus 33.3% with task-centered data. Evaluation does not directly measure contact or deformation."
+
+  - title: "ContactForge: Amortizing Dexterous Skill Learning via a Shared Contact-Centric World Model"
+    short: "ContactForge"
+    org: "HEC Future Lab"
+    org_en: "HEC Future Lab"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.11705"
+      project: "https://contactforge.github.io/"
+      code: "https://github.com/contactforge/ContactForge"
+    features: {action: true, closedloop: true}
+    tags: ["接触动力学", "灵巧操作", "基于模型的强化学习"]
+    note: "多个灵巧手策略共享可微世界模型，联合预测物体运动和手物接触。在共享模型中加入接触建模后，52 条掌内旋转仿真轨迹的跟踪成功率由 80.8% 升至 88.5%，每条轨迹平均训练成本由 0.12 降至 0.10 GPU 小时。每条示范仍需单独策略。"
+    note_en: "Dexterous hand policies share a differentiable model that forecasts object motion and hand–object contact. On 52 simulated in-hand rotation trajectories, adding contact modeling to shared dynamics raises tracking success from 80.8% to 88.5% and lowers mean training cost per trajectory from 0.12 to 0.10 GPU-hours. Each demonstration still needs its own policy."
+
+  - title: "WM-DAgger: Enabling Efficient Data Aggregation for Imitation Learning with World Models"
+    short: "WM-DAgger"
+    org: "北京大学 / 京东物流 / 南开大学 / 香港科技大学（广州） / 罗格斯大学 / 得克萨斯大学达拉斯分校 / 巴黎理工学院"
+    org_en: "Peking University / JD Logistics / Nankai University / HKUST (Guangzhou) / Rutgers University / University of Texas at Dallas / Institut Polytechnique de Paris"
+    year: 2026
+    venue: "RA-L"
+    category: "embodied"
+    links:
+      arxiv: "2604.11351"
+      code: "https://github.com/czs12354-xxdbd/WM-Dagger"
+    features: {action: true}
+    tags: ["模仿学习", "动作条件视频", "纠错数据合成"]
+    note: "用动作条件世界模型合成偏离示范及返回时的腕部视频，筛选后训练模仿策略。四项实机任务平均成功率为 75.0%，DART 为 61.7%，去掉一致性过滤后为 51.7%。每项另采集 5 分钟自由交互数据，主要覆盖平移偏差。"
+    note_en: "An action-conditioned world model synthesizes wrist-camera video of deviations from demonstrations and recoveries for filtered imitation training. Mean success on four physical tasks is 75.0%, versus 61.7% for DART and 51.7% without consistency filtering. Each task uses 5 additional minutes of free interaction data, and deviations are primarily translational."
+
+  - title: "ViTacWorld: Scaling Visuo-Tactile World Models for Contact-Rich Robot Manipulation"
+    short: "ViTacWorld"
+    org: "上海科技大学 / InstAdapt"
+    org_en: "ShanghaiTech University / InstAdapt"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2607.22530"
+      project: "https://vitacworld.github.io/"
+    features: {action: true, closedloop: true}
+    tags: ["视触觉预测", "接触密集操作", "合成轨迹"]
+    note: "按末端与夹爪动作生成多视角图像和触觉，反馈给策略采样新轨迹。两轮加入人工筛选的成功轨迹后，视触觉策略在四项实机任务上的平均成功率从 43.0% 升至 67.5% 和 79.5%。数据量与筛选效应未分离，模型与实机成功率的平均绝对误差为 12.33 个百分点。"
+    note_en: "Predicts multiview images and touch from end-effector and gripper actions, feeding them back to the policy for new rollouts. Two rounds of adding human-selected successful rollouts raise mean visuotactile policy success on four hardware tasks from 43.0% to 67.5% and 79.5%. Data volume and selection effects remain entangled. Imagined and real success rates differ by 12.33 percentage points in mean absolute error."
+
+  - title: "CheckVLA: Execution-Time Verification with Action-Conditioned World Model for Long-Horizon Mobile Manipulation"
+    short: "CheckVLA"
+    org: "清华大学 / 广东省人工智能与数字经济实验室（深圳） / 上海交通大学 / 北京大学 / 南洋理工大学 / Xspark AI"
+    org_en: "Tsinghua University / Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ) / Shanghai Jiao Tong University / Peking University / Nanyang Technological University / Xspark AI"
+    year: 2026
+    venue: "AAAI"
+    category: "embodied"
+    links:
+      arxiv: "2607.26789"
+    features: {action: true, closedloop: true}
+    tags: ["动作条件预测", "执行监测", "移动操作"]
+    note: "用已下发动作预测近期观测，执行中检测偏差并改写尚可替换的动作。在 RoboCasa365 仿真中，策略调用次数相近时，平均成功率从定期重规划的 27.6% 升至 36.1%。校准仅约束正常成功回合的首次误干预，任务分布改变后需重新校准。"
+    note_en: "Predicts near-term observations from dispatched actions and rewrites pending commands when execution deviates. With similar policy call budgets in RoboCasa365 simulation, mean success rises from 27.6% for periodic replanning to 36.1%. Calibration covers only the first unnecessary intervention on nominal successful episodes and must be repeated after a task distribution shift."
+
+  - title: "Decoupling Spatial Memory in Navigation World Models"
+    short: "DS-NWM"
+    org: "清华大学 / 北京信息科技大学 / Shadow AI"
+    org_en: "Tsinghua University / Beijing Information Science and Technology University / Shadow AI"
+    year: 2026
+    venue: "AAAI"
+    category: "embodied"
+    links:
+      arxiv: "2612.09794"
+      code: "https://github.com/robotnav-bot/DS-NWM"
+    features: {action: true}
+    tags: ["动作条件预测", "图像目标导航", "位姿去偏"]
+    note: "用对抗位姿监督减少对场景绝对位置的依赖，按相对动作预测未来视图。在 Habitat 的 10 个未见场景中，每个模型测试 100 回合，CEM 图像目标导航成功率从 NWM 的 43% 升至 55%。递归预测后期的感知误差仍与基线接近。"
+    note_en: "Uses adversarial pose supervision to reduce reliance on absolute scene positions and predicts future views from relative actions. Across 10 unseen Habitat scenes and 100 episodes per model, CEM image-goal navigation success rises from 43% for NWM to 55%. Perceptual errors remain close to the baseline late in recursive rollouts."
