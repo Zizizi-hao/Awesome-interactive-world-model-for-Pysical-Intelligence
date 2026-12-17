@@ -4,13 +4,13 @@
 
 [返回首页](../README.md) · [English](driving.en.md)
 
-📊 共收录 **163** 篇工作 ｜ 最后更新：2026-12-17
+📊 共收录 **164** 篇工作 ｜ 最后更新：2026-12-17
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
-| [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 22 |
+| [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 23 |
 | [闭环仿真](#闭环仿真) | 如何让仿真环境中的车辆和传感器响应驾驶策略？ | 20 |
 | [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 60 |
 | [3D / 4D 场景建模](#3d--4d-场景建模) | 如何重建道路场景并预测物体将占据哪些空间？ | 21 |
@@ -34,6 +34,7 @@
 | **Long-term Traffic Scene Prediction via Polynomial Representations in Autonomous Driving** | arXiv (2026-8) | Yue Yao 团队 | ⏳ | [论文](https://arxiv.org/abs/2608.03330) | 多项式轨迹与地图表示 + 扩散生成，提升长期交通场景预测的泛化与运动学合理性。 |
 | **Mitigating Compounding Error via Video Representation Regularization** | arXiv (2026-7) | Yisen Wang 团队 | ⏳ | [论文](https://arxiv.org/abs/2607.27036) | 揭示自回归视频世界模型误差累积与表示维度坍塌的关联，提出表示正则化稳定长程生成。 |
 | **E2E-CDiff**: End-to-end Conditional Diffusion for Realistic and Controllable Visual Traffic Scenario Generation | arXiv (2026-7) | Philip S Yu 团队 | 🎮 | [论文](https://arxiv.org/abs/2607.18637) | 前视条件联合去噪运动状态与低层控制，支持碰撞规避/碰撞引导的交互场景生成。 |
+| **M4World**: A Multi-view Multimodal Driving World Model for Interactive Object Manipulation and Minute-long Streaming | arXiv (2026-7) | 美团 / 中国科学院自动化研究所 / 北京理工大学 | 🎮 | [论文](https://arxiv.org/abs/2607.14005) | 按自车位姿、地图和物体属性生成环视视频与同步激光雷达数据。在 50,000 段真实视频中加入 500 段合成视频后，检测器对运树卡车的召回率从 1.0% 升至 69.7%，常规测试集 mAP 从 66.7% 变为 66.8%。长尾评测仅覆盖这一类目标的 99 个标注框，未验证闭环驾驶。 |
 | **FrozenDrive**: Zero-Shot Text-Guided Driving Scene Generation with Parameter-Free Frozen Diffusion | arXiv (2026-6) | Kuk-Jin Yoon 团队 | — | [论文](https://arxiv.org/abs/2606.20110) | 冻结扩散骨干 + 知识保持时空注意力，零样本生成多视角一致驾驶场景。 |
 | **CausalDrive**: Real-time Causal World Models for Autonomous Driving | arXiv (2026-6) | Xiaomi | 🎮 ⚡ | [论文](https://arxiv.org/abs/2606.15341) | 仅用初始图像、自车轨迹和宏观社会学提示让模型自主生成周车反应的实时因果视频世界模型。 |
 | **DrivePTS**: A Progressive Learning Framework for Driving Scene Generation | arXiv (2026-2) | Cheng Lu 团队 | — | [论文](https://arxiv.org/abs/2602.22549) | 渐进学习解耦几何条件依赖，VLM 多视角描述 + 频率结构损失提升场景生成保真度。 |

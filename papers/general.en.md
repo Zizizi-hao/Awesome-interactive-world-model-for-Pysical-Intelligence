@@ -4,7 +4,7 @@
 
 [Back to the guide](../README.en.md) · [简体中文](general.md)
 
-📊 **118** papers collected | Last updated: 2026-12-17
+📊 **119** papers collected | Last updated: 2026-12-17
 
 ## Browse by research question
 
@@ -14,7 +14,7 @@
 | [Real-time generation and control](#real-time-generation-and-control) | How can a model respond to key presses, camera motion and other inputs with low latency? | 17 |
 | [Long rollouts and memory](#long-rollouts-and-memory) | How can models maintain a consistent scene and remember objects that leave the frame? | 20 |
 | [General representations and learning](#general-representations-and-learning) | How can world models transfer across tasks and environments? | 23 |
-| [Physics and causality](#physics-and-causality) | How can models predict motion and distinguish the effects of different interventions? | 15 |
+| [Physics and causality](#physics-and-causality) | How can models predict motion and distinguish the effects of different interventions? | 16 |
 | [Evaluation and diagnostics](#evaluation-and-diagnostics) | How can we test action fidelity, scene memory and physical consistency? | 25 |
 
 **Interactive capabilities**  🎮 Action-conditioned generation · ⚡ Real-time inference · 🔁 Closed-loop support · ⏳ Long-horizon consistency
@@ -129,6 +129,7 @@
 
 | Paper | Publication | Organization | Capabilities | Links | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **A trainable world-model environment platform for embodied animal simulation** | arXiv (2026-12) | University of Cambridge | 🔁 ⏳ | [Paper](https://arxiv.org/abs/2612.23869) | Learns environmental forces and sensory feedback for physics simulation with fixed motor controllers. In a 60-second closed-loop test on an unseen medium, expanding training from 3 to 7 media reduced worm speed error relative to the native simulator from 18.40 to 0.76 micrometers per second. Force supervision is synthetic, and history-dependent effects such as persistent wakes remain a challenge. |
 | **PhotoKoopman-ODE**: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting | arXiv (2026-12) | University of Science and Technology of China | — | [Paper](https://arxiv.org/abs/2612.08790) \| [Project](https://fateaxs.github.io/PhotoKoopman-ODE/) | Combines global motion and local deformation to forecast three-dimensional motion and novel views from the first 80% of each scene. Across 22 scenes, mean PSNR is 22.70 dB versus 20.50 dB for ODE-GS. The forecasts could inform object motion estimates before interaction. Action interventions and planning gains were not tested. |
 | **NoPeWorld**: Non-penetrating World Models | arXiv (2026-11) | The Hong Kong Polytechnic University | 🎮 🔁 | [Paper](https://arxiv.org/abs/2611.27963) \| [Project](https://nopeworld.github.io/) \| [Code](https://github.com/yuhangdai427/NoPeWorld) | Reads collision risk from frozen video-DiT states and corrects controls during chunkwise generation; mean penetration or obstacle-erasure rate across six models on NoPeBench falls from 74% to 16%, but WorldPlay2's Safe-Intent Score decreases. |
 | **PhysForce**: Physics-aware Force Control for Interactive Video World Model | arXiv (2026-11) | Nanjing University of Posts and Telecommunications / Tsinghua University / GigaAI / Hefei University of Technology | 🎮 | [Paper](https://arxiv.org/abs/2611.27164) \| [Project](https://xuxuancheng0208.github.io/PhysForce_page/) | Combines force encoding without future-trajectory leakage, localized response attribution, and V-JEPA-rewarded reinforcement learning. Directional cosine similarity on 357 out-of-distribution cases rises from ForcePrompting's 0.575 to 0.782. Generation remains offline in a 2D latent space, without evaluated online control. |

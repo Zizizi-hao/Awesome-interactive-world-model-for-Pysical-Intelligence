@@ -2276,3 +2276,17 @@ papers:
     tags: ["交错生成", "单目深度", "未来帧预测", "驾驶规划"]
     note: "交替生成前视画面和自车轨迹。在 NAVSIM 上，不使用深度信息时，先预测再规划的 PDMS 为 88.3，交错生成为 89.2。加入单目深度后，FVD 从 164.2 降至 141.8，PDMS 小幅升至 89.4。未验证外部指定动作对未来场景的影响或持续闭环驾驶。"
     note_en: "Alternates front-view prediction and ego trajectory planning. Without depth fusion, NAVSIM PDMS was 88.3 for prediction followed by planning and 89.2 for interleaved generation. Adding monocular depth reduced FVD from 164.2 to 141.8 and slightly increased PDMS to 89.4. The study did not test how externally specified actions affect future scenes or evaluate continuous closed-loop driving."
+
+  - title: "M4World: A Multi-view Multimodal Driving World Model for Interactive Object Manipulation and Minute-long Streaming"
+    short: "M4World"
+    org: "美团 / 中国科学院自动化研究所 / 北京理工大学"
+    org_en: "Meituan / Institute of Automation, Chinese Academy of Sciences / Beijing Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2607.14005"
+    features: {action: true}
+    tags: ["多视角生成", "相机与激光雷达", "物体控制", "长尾数据增强"]
+    note: "按自车位姿、地图和物体属性生成环视视频与同步激光雷达数据。在 50,000 段真实视频中加入 500 段合成视频后，检测器对运树卡车的召回率从 1.0% 升至 69.7%，常规测试集 mAP 从 66.7% 变为 66.8%。长尾评测仅覆盖这一类目标的 99 个标注框，未验证闭环驾驶。"
+    note_en: "Generates surround-view video and synchronized LiDAR from ego poses, maps and object attributes. Expanding a dataset of 50,000 real clips with 500 synthetic clips raised detector recall on trucks hauling trees from 1.0% to 69.7%, while regular-set mAP changed from 66.7% to 66.8%. The long-tail evaluation covered only 99 annotated boxes of this object type. Closed-loop driving was not tested."

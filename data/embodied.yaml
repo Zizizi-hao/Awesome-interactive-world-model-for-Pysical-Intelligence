@@ -5406,3 +5406,106 @@ papers:
     tags: ["肌骨仿真", "可微动力学", "动作模仿", "策略学习"]
     note: "采用 SuperMimic 的训练方法，学习肌肉激励下的骨骼动力学与足部接触，通过 16 步想象轨迹反向传播优化策略。固定参数量和训练预算，将训练时骨盆偏移阈值设为 0.5 米，残差架构在 2612 段留出动作上的模仿成功率为 95.25%，加宽的原架构为 91.08%。两组均用世界模型，各训练一次，在 MuJoCo 中评测。"
     note_en: "Uses SuperMimic-style training to learn skeletal dynamics and foot contacts under muscle excitations, optimizing the policy by backpropagating through 16 imagined steps. With matched parameter counts and training budgets and a 0.5 m pelvis-deviation threshold during training, the completion rate on 2612 held-out motions was 95.25% for the residual architecture versus 91.08% for the widened original architecture. Both variants used a world model, with one training run each and evaluation in MuJoCo."
+
+  - title: "FleetAlign: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure"
+    short: "FleetAlign"
+    org: "韩国科学技术院 / 首尔大学"
+    org_en: "KAIST / Seoul National University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.23083"
+    features: {action: true, closedloop: true}
+    tags: ["多智能体协作", "操作结果预测", "多步规划", "物流仿真"]
+    note: "预测每种操作执行后的物体状态，模拟后续智能体如何接手，并向当前规划器建议替代操作。在大规模物流仿真的 5 个测试回合中，把模拟中的理想放置规则换成学习到的状态转移模型后，平均任务失败程度从 0.435 降至 0.295。在小规模任务上，单步预测验证器表现更好。"
+    note_en: "Predicts the physical outcome of each candidate operation, simulates how subsequent agents take over and suggests alternatives to the current planner. Across 5 large-scale logistics simulation episodes, replacing nominal placement rules with learned state transitions reduced mean task failure degree from 0.435 to 0.295. A one-step predictive verifier performed better on the small-scale task."
+
+  - title: "RoboWorld4D: A Coherent 4D World Model Toward Real-Time Scene Forecasting for Robotic Manipulation"
+    short: "RoboWorld4D"
+    org: "慕尼黑工业大学 / 慕尼黑机器学习中心 / 剑桥大学 / 牛津大学"
+    org_en: "Technical University of Munich / Munich Center for Machine Learning / University of Cambridge / University of Oxford"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.23210"
+      project: "https://cnlintum.github.io/RoboWorld4D/"
+    features: {action: true, realtime: true, closedloop: true}
+    tags: ["三维轨迹预测", "刚体运动", "目标流", "闭环操作"]
+    note: "预测三维点轨迹，用刚体运动约束保持物体各点运动一致。部署时根据已执行动作和新观测更新目标流，仅在单独评测预测精度时提供未来动作。在 RTX 5090 上预测 366 个点耗时 25.6 毫秒。在 Franka 的 4 项真机任务中，每项测试 10 次，加入目标流后扩散策略的平均成功率从 22.5% 升至 50.0%。"
+    note_en: "Predicts point trajectories in three dimensions and couples points on rigid bodies to keep their motion coherent. The deployed policy updates goal flow from executed actions and new observations. The authors supplied future actions only in a separate forecasting test. On an RTX 5090, predicting 366 points took 25.6 ms. Across 4 physical Franka tasks with 10 trials each, adding goal flow raised the diffusion policy’s mean success rate from 22.5% to 50.0%."
+
+  - title: "Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos"
+    short: "HMH"
+    org: "上海交通大学 / 摩尔线程 / 香港大学 / 地瓜机器人"
+    org_en: "Shanghai Jiao Tong University / Moore Threads / The University of Hong Kong / D-Robotics"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.23185"
+      project: "https://swjthedad.github.io/hmh/"
+    features: {action: true, closedloop: true}
+    tags: ["人形机器人", "动作重定向", "可微世界模型", "接触动力学"]
+    note: "将第三人称视频转为人形机器人的参考动作，通过可微世界模型预测物体运动与接触，训练残差控制器。在搬箱和拖地的 12 条固定参考轨迹上，每组进行 768 次 MuJoCo 测试，稳定化方案的跟踪成功率为 65.9%，基础世界模型控制器为 44.3%。两组训练预算不同，尚未验证真机。"
+    note_en: "Converts third-person videos into humanoid reference motions and trains a residual controller through a differentiable world model that predicts object motion and contact. On 12 fixed carton-carrying and mopping references with 768 MuJoCo trials per method, tracking success was 65.9% for the stabilized controller and 44.3% for the baseline world-model controller. Training budgets differed, and hardware transfer was not tested."
+
+  - title: "Worlds Teach, Actions Execute: Decoupled World-to-Action Distillation for Robot Manipulation"
+    short: "DAWN"
+    org: "复旦大学 / 上海创智学院 / 萨里大学"
+    org_en: "Fudan University / Shanghai Innovation Institute / University of Surrey"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.23828"
+      project: "https://logosintelligencelab.github.io/DAWN/"
+    features: {closedloop: true}
+    tags: ["世界模型蒸馏", "运动与外观解耦", "双臂操作", "策略学习"]
+    note: "训练时用辅助分支学习画面外观，让动作模型从冻结的世界模型中学习物体和夹爪的运动。部署时只保留动作模型，根据当前观测和指令执行。在两种双臂平台的 6 项实机任务中，每项测试 20 次，平均成功率为 72.5%，GR00T N1.5 为 68.3%。仅在叠块任务上做了实机蒸馏消融。"
+    note_en: "An auxiliary branch learns appearance while the action model distills object and gripper motion from a frozen world model. At deployment, only the action model runs on current observations and instructions. Across 6 physical tasks on two dual-arm platforms with 20 trials per task, DAWN averaged 72.5% success and GR00T N1.5 averaged 68.3%. The hardware distillation ablation covered only block stacking."
+
+  - title: "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space"
+    short: "Cosmos-Latent-Policy"
+    org: "英伟达 / 南洋理工大学 / 北京大学"
+    org_en: "NVIDIA / Nanyang Technological University / Peking University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.23913"
+      project: "https://zyshan0929.github.io/Cosmos-Latent-Policy/"
+    features: {closedloop: true}
+    tags: ["视频生成监督", "潜在表征", "策略学习", "机械臂操作"]
+    note: "用视频生成器的去噪目标训练查询向量，再让动作模块读取查询和视觉特征，部署时移除生成器。在单台 UR7e 的 5 项实机任务上，每项使用 50 条示范、评测 40 次，平均成功率为 81.0%，π0.5 为 54.5%。在 LIBERO-Plus 仿真中，跳过视频训练阶段后成功率从 91.5% 降至 82.6%。"
+    note_en: "Trains query tokens with a video generator’s denoising objective. The action module reads query and visual features without the generator at deployment. On a single UR7e arm, the authors used 5 tasks with 50 demonstrations and 40 trials each. The policy averaged 81.0% success and π0.5 averaged 54.5%. Skipping the video training stage reduced success in LIBERO-Plus simulation from 91.5% to 82.6%."
+
+  - title: "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling"
+    short: "HWM-0"
+    org: "地平线世界模型团队"
+    org_en: "Horizon Robotics World Model Team"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.24933"
+      project: "https://horizonrobotics.github.io/HWM/"
+    features: {closedloop: true}
+    tags: ["世界动作模型", "第一视角视频", "跨本体学习", "灵巧操作"]
+    note: "联合学习指令理解、视频预测和机器人动作，让动作分支读取视频模型预测的动态特征。RoboDojo 仿真中，平均终局成功率为 40.89%，Era0 为 38.58%。另在 3 项真机灵巧操作中，每项用 3–6 小时遥操作示范微调，平均成功率为 65%，其中安装灯泡仅为 30%。"
+    note_en: "Jointly learns instruction understanding, video prediction and robot actions. The action branch reads predicted dynamics from video features. Mean terminal success in RoboDojo simulation was 40.89%, compared with Era0’s 38.58%. Across 3 physical dexterity tasks, fine-tuning on 3–6 hours of teleoperated demonstrations per task yielded 65% mean success, with only 30% on bulb installation."
+
+  - title: "LIP: A Single-Step Latent Interaction Prior from Frozen Video World Models for Robot Manipulation"
+    short: "LIP"
+    org: "清华大学深圳国际研究生院 / 华为"
+    org_en: "Tsinghua Shenzhen International Graduate School / Huawei Technologies"
+    year: 2026
+    venue: "NeurIPS Workshop (RoboWM)"
+    category: "embodied"
+    links:
+      arxiv: "2607.04652"
+    features: {closedloop: true}
+    tags: ["视频世界模型", "交互先验", "流匹配", "闭环操作"]
+    note: "在任务开始时，将冻结视频模型根据首帧和指令预测的初始流匹配速度压缩为 8 个先验向量。策略复用这些向量，结合新图像和本体状态执行动作。在 PiPER 机械臂的 4 项任务上，加入先验后，π0 的成功次数从 32/80 增至 42/80，但将苹果放入篮子的成功次数从 13 降至 12。"
+    note_en: "At episode start, LIP compresses a frozen video model’s initial flow-matching velocity prediction from the first frame and instruction into 8 prior tokens. The policy reuses them with fresh images and proprioception. Across 4 tasks on a PiPER arm, adding LIP to π0 increased successes from 32/80 to 42/80, though successes on placing an apple in a basket fell from 13 to 12."

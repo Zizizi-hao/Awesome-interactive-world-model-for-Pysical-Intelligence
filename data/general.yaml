@@ -1692,3 +1692,16 @@ papers:
     tags: ["深度条件渲染", "视频续写", "交互仿真", "时序一致性"]
     note: "物理仿真器根据动作更新深度图，UniWorld 据此续写视频，切换轨迹时保留已生成的画面。在 8 段留出视频上，从只传递边界帧改为同步跨窗口状态并加入边界引导后，接缝处与窗口内的 DINOv2 特征变化之比从 4.311 降至 2.238。在另 17 段 60 秒留出视频上，外观仍会逐渐漂移。"
     note_en: "A physics simulator updates depth from actions. UniWorld renders the continuation without rewriting past frames when trajectories branch. On 8 held-out videos, synchronizing state across windows and adding boundary guidance reduced the ratio of DINOv2 feature changes at seams to those within windows from 4.311 to 2.238 compared with passing only the boundary frame. Appearance still drifted over time on a separate set of 17 held-out 60-second videos."
+
+  - title: "A trainable world-model environment platform for embodied animal simulation"
+    org: "剑桥大学"
+    org_en: "University of Cambridge"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.23869"
+    features: {closedloop: true, longhorizon: true}
+    tags: ["物理仿真", "环境反作用力", "感觉反馈", "跨介质泛化"]
+    note: "固定运动控制器，学习环境作用力和感觉反馈并接入物理仿真。在未见介质的 60 秒闭环运动测试中，训练介质从 3 种增至 7 种后，线虫速度相对原仿真器的误差从 18.40 降至 0.76 微米/秒。力的监督来自仿真，尚难处理持续尾流等依赖历史的效应。"
+    note_en: "Learns environmental forces and sensory feedback for physics simulation with fixed motor controllers. In a 60-second closed-loop test on an unseen medium, expanding training from 3 to 7 media reduced worm speed error relative to the native simulator from 18.40 to 0.76 micrometers per second. Force supervision is synthetic, and history-dependent effects such as persistent wakes remain a challenge."

@@ -4,13 +4,13 @@
 
 [Back to the guide](../README.en.md) · [简体中文](driving.md)
 
-📊 **163** papers collected | Last updated: 2026-12-17
+📊 **164** papers collected | Last updated: 2026-12-17
 
 ## Browse by research question
 
 | Topic | Research question | Papers |
 | :--- | :--- | ---: |
-| [Controllable driving scenes](#controllable-driving-scenes) | How do ego actions and scene conditions shape future traffic? | 22 |
+| [Controllable driving scenes](#controllable-driving-scenes) | How do ego actions and scene conditions shape future traffic? | 23 |
 | [Closed-loop simulation](#closed-loop-simulation) | How can simulated traffic and sensors respond to a driving policy? | 20 |
 | [Driving decisions and planning](#driving-decisions-and-planning) | How can forecasts help a planner choose between trajectories? | 60 |
 | [3D and 4D scenes](#3d-and-4d-scenes) | How can models reconstruct road scenes and forecast spatial occupancy? | 21 |
@@ -34,6 +34,7 @@
 | **Long-term Traffic Scene Prediction via Polynomial Representations in Autonomous Driving** | arXiv (2026-8) | Yue Yao team | ⏳ | [Paper](https://arxiv.org/abs/2608.03330) | Combines polynomial trajectory and map representations with diffusion generation to improve generalization and kinematic plausibility in long-term traffic-scene prediction. |
 | **Mitigating Compounding Error via Video Representation Regularization** | arXiv (2026-7) | Yisen Wang team | ⏳ | [Paper](https://arxiv.org/abs/2607.27036) | Reveals a link between error accumulation and representation dimensional collapse in autoregressive video world models, and introduces representation regularization to stabilize long-horizon generation. |
 | **E2E-CDiff**: End-to-end Conditional Diffusion for Realistic and Controllable Visual Traffic Scenario Generation | arXiv (2026-7) | Philip S Yu team | 🎮 | [Paper](https://arxiv.org/abs/2607.18637) | Jointly denoises motion states and low-level controls under forward-view conditioning, supporting interactive scenario generation for collision avoidance or collision guidance. |
+| **M4World**: A Multi-view Multimodal Driving World Model for Interactive Object Manipulation and Minute-long Streaming | arXiv (2026-7) | Meituan / Institute of Automation, Chinese Academy of Sciences / Beijing Institute of Technology | 🎮 | [Paper](https://arxiv.org/abs/2607.14005) | Generates surround-view video and synchronized LiDAR from ego poses, maps and object attributes. Expanding a dataset of 50,000 real clips with 500 synthetic clips raised detector recall on trucks hauling trees from 1.0% to 69.7%, while regular-set mAP changed from 66.7% to 66.8%. The long-tail evaluation covered only 99 annotated boxes of this object type. Closed-loop driving was not tested. |
 | **FrozenDrive**: Zero-Shot Text-Guided Driving Scene Generation with Parameter-Free Frozen Diffusion | arXiv (2026-6) | Kuk-Jin Yoon team | — | [Paper](https://arxiv.org/abs/2606.20110) | Combines a frozen diffusion backbone with knowledge-preserving spatiotemporal attention for zero-shot generation of multi-view-consistent driving scenes. |
 | **CausalDrive**: Real-time Causal World Models for Autonomous Driving | arXiv (2026-6) | Xiaomi | 🎮 ⚡ | [Paper](https://arxiv.org/abs/2606.15341) | A real-time causal video world model that autonomously generates surrounding vehicles' responses using only an initial image, ego trajectories, and macrosociological prompts. |
 | **DrivePTS**: A Progressive Learning Framework for Driving Scene Generation | arXiv (2026-2) | Cheng Lu team | — | [Paper](https://arxiv.org/abs/2602.22549) | Uses progressive learning to decouple dependencies on geometric conditions, with VLM multi-view descriptions and a frequency-structure loss improving scene-generation fidelity. |

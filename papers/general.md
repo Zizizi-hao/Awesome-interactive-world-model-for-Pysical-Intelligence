@@ -4,7 +4,7 @@
 
 [返回首页](../README.md) · [English](general.en.md)
 
-📊 共收录 **118** 篇工作 ｜ 最后更新：2026-12-17
+📊 共收录 **119** 篇工作 ｜ 最后更新：2026-12-17
 
 ## 按研究问题浏览
 
@@ -14,7 +14,7 @@
 | [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 17 |
 | [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 20 |
 | [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 23 |
-| [物理与因果建模](#物理与因果建模) | 如何预测物体运动，并区分不同干预带来的物理后果？ | 15 |
+| [物理与因果建模](#物理与因果建模) | 如何预测物体运动，并区分不同干预带来的物理后果？ | 16 |
 | [评测与诊断](#评测与诊断) | 如何检验模型能否遵循动作、记住场景并保持物理一致性？ | 25 |
 
 **交互能力图例**  🎮 动作条件生成 · ⚡ 实时推理 · 🔁 闭环支持 · ⏳ 长时序一致性
@@ -129,6 +129,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **A trainable world-model environment platform for embodied animal simulation** | arXiv (2026-12) | 剑桥大学 | 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.23869) | 固定运动控制器，学习环境作用力和感觉反馈并接入物理仿真。在未见介质的 60 秒闭环运动测试中，训练介质从 3 种增至 7 种后，线虫速度相对原仿真器的误差从 18.40 降至 0.76 微米/秒。力的监督来自仿真，尚难处理持续尾流等依赖历史的效应。 |
 | **PhotoKoopman-ODE**: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting | arXiv (2026-12) | 中国科学技术大学 | — | [论文](https://arxiv.org/abs/2612.08790) \| [项目](https://fateaxs.github.io/PhotoKoopman-ODE/) | 结合全局运动和局部形变，从每个场景前 80% 的观测预测后续三维运动与新视角画面。22 个场景的平均 PSNR 为 22.70 dB，ODE-GS 为 20.50 dB。可用于估计交互前的物体运动，未验证动作干预或规划收益。 |
 | **NoPeWorld**: Non-penetrating World Models | arXiv (2026-11) | 香港理工大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2611.27963) \| [项目](https://nopeworld.github.io/) \| [代码](https://github.com/yuhangdai427/NoPeWorld) | 冻结视频 DiT，从隐藏状态预测候选动作的碰撞风险并在逐块生成中修正控制；NoPeBench 六模型的穿透或障碍消失率均值由 74% 降至 16%，但 WorldPlay2 的安全意图综合分下降。 |
 | **PhysForce**: Physics-aware Force Control for Interactive Video World Model | arXiv (2026-11) | 南京邮电大学 / 清华大学 / GigaAI / 合肥工业大学 | 🎮 | [论文](https://arxiv.org/abs/2611.27164) \| [项目](https://xuxuancheng0208.github.io/PhysForce_page/) | 用不泄露未来轨迹的力编码、局部响应归因和 V-JEPA 奖励强化学习预测受力演化；357 个分布外案例上，方向余弦相似度从 ForcePrompting 的 0.575 升至 0.782。生成仍为二维潜空间的离线推演，未验证在线控制。 |
