@@ -4,14 +4,14 @@
 
 [Back to the guide](../README.en.md) · [简体中文](driving.md)
 
-📊 **164** papers collected | Last updated: 2026-12-17
+📊 **165** papers collected | Last updated: 2026-12-17
 
 ## Browse by research question
 
 | Topic | Research question | Papers |
 | :--- | :--- | ---: |
 | [Controllable driving scenes](#controllable-driving-scenes) | How do ego actions and scene conditions shape future traffic? | 23 |
-| [Closed-loop simulation](#closed-loop-simulation) | How can simulated traffic and sensors respond to a driving policy? | 20 |
+| [Closed-loop simulation](#closed-loop-simulation) | How can simulated traffic and sensors respond to a driving policy? | 21 |
 | [Driving decisions and planning](#driving-decisions-and-planning) | How can forecasts help a planner choose between trajectories? | 60 |
 | [3D and 4D scenes](#3d-and-4d-scenes) | How can models reconstruct road scenes and forecast spatial occupancy? | 21 |
 | [Data generation and augmentation](#data-generation-and-augmentation) | How can we generate rare traffic scenarios and sensor data for training and testing? | 23 |
@@ -53,6 +53,7 @@
 
 | Paper | Publication | Organization | Capabilities | Links | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Apollo World**: Building Driveable Worlds at Scale | arXiv (2026-11) | World Model Team, Baidu | 🎮 🔁 | [Paper](https://arxiv.org/abs/2611.36445) \| [Project](https://apollogo.com/apolloworld) | Traffic agents react to ego actions, and the model jointly generates 10 camera views and 4 LiDAR streams for the Apollo Go autonomy stack to make its next decision. On the nominal simulation set, replacing fixed trajectory replay with reactive agents raised the share of scenes completed without a collision from 92.32% to 98.94%. This comparison measures the effect of traffic responses in simulation and does not establish a real-world safety gain. |
 | **Making the World React Realistically: A Closed-Loop Interactive World Model for Autonomous Driving** | arXiv (2026-11) | Tongji University / ZERON / Zhengzhou University of Light Industry / Budapest University of Technology and Economics / HUN-REN SZTAKI | 🎮 🔁 | [Paper](https://arxiv.org/abs/2611.22691) | Fine-tunes background-vehicle policies with rendering in the loop, repairs 3D Gaussian vehicle assets, and renders signal lights from vehicle intent. Across 288 long-tail NAVSIM scenes with 6-second rollouts, mean interaction-feature JS divergence is 85% lower than for World Engine, while background-vehicle collision overlap remains above the log reference (9.74% versus 3.50%). |
 | **Xiaomi Auto World Model 2.0**: Causal World Models for Real-World Driving and Embodied Intelligence | arXiv (2026-11) | Xiaomi Auto | 🎮 🔁 ⏳ | [Paper](https://arxiv.org/abs/2611.01677) \| [Project](https://xiaomiautoworldmodel.github.io/CausalWorldModel/) | Combines multi-view temporal generation with WorldRec 2.0 scene priors, quantitatively evaluating 211-frame future generation and separately supporting action-conditioned prediction and PPO closed-loop training; across 1,000 simulated scenarios, E2E-WM-RL has a 0.4% collision rate versus 1.2% for ST-JEPA-E2E. The comparison does not isolate world-model gains, and latent-frame timing does not establish full-video real-time throughput. |
 | **X-World 1.6**: Building Controllable Virtual Cities with World Models | arXiv (2026-11) | XPeng | 🎮 🔁 | [Paper](https://arxiv.org/abs/2611.00596) \| [Project](https://xworld16.github.io/) | Improves seven-view action-conditioned driving simulation with reference-scene control, traffic-signal conditioning, and Connected Self Forcing, supporting policy-feedback loops; paired tests improve failure-behavior reproduction in 19% of cases and regress in 3.6%, while scene memory after prolonged occlusion remains limited. Different reference modalities use separately trained variants. |

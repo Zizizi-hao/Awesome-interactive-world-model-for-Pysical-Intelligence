@@ -2290,3 +2290,18 @@ papers:
     tags: ["多视角生成", "相机与激光雷达", "物体控制", "长尾数据增强"]
     note: "按自车位姿、地图和物体属性生成环视视频与同步激光雷达数据。在 50,000 段真实视频中加入 500 段合成视频后，检测器对运树卡车的召回率从 1.0% 升至 69.7%，常规测试集 mAP 从 66.7% 变为 66.8%。长尾评测仅覆盖这一类目标的 99 个标注框，未验证闭环驾驶。"
     note_en: "Generates surround-view video and synchronized LiDAR from ego poses, maps and object attributes. Expanding a dataset of 50,000 real clips with 500 synthetic clips raised detector recall on trucks hauling trees from 1.0% to 69.7%, while regular-set mAP changed from 66.7% to 66.8%. The long-tail evaluation covered only 99 annotated boxes of this object type. Closed-loop driving was not tested."
+
+  - title: "Apollo World: Building Driveable Worlds at Scale"
+    short: "Apollo World"
+    org: "百度世界模型团队"
+    org_en: "World Model Team, Baidu"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2611.36445"
+      project: "https://apollogo.com/apolloworld"
+    features: {action: true, closedloop: true}
+    tags: ["多智能体交互", "多视角生成", "相机与激光雷达", "闭环仿真"]
+    note: "交通智能体根据自车动作调整行为，模型联合生成 10 路相机画面和 4 路激光雷达数据，供 Apollo Go 自动驾驶系统做下一步决策。在常规仿真集上，用响应式智能体替代固定轨迹回放后，无碰撞完成的场景占比从 92.32% 升至 98.94%。这一对照仅反映仿真中交通参与者的响应对结果的影响，不能据此推断实车安全性提升。"
+    note_en: "Traffic agents react to ego actions, and the model jointly generates 10 camera views and 4 LiDAR streams for the Apollo Go autonomy stack to make its next decision. On the nominal simulation set, replacing fixed trajectory replay with reactive agents raised the share of scenes completed without a collision from 92.32% to 98.94%. This comparison measures the effect of traffic responses in simulation and does not establish a real-world safety gain."

@@ -6,11 +6,11 @@
 
 > Interactive world models for autonomous driving and embodied AI
 
-📊 **669** papers collected | Last updated: 2026-12-17 · **[Search the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en)**
+📊 **670** papers collected | Last updated: 2026-12-17 · **[Search the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en)**
 
 | Reading guide | Full catalogue | Start here | Recent pick |
 | :--- | :--- | :--- | :--- |
-| [Autonomous Driving](#autonomous-driving) | [Browse all 164 papers](papers/driving.en.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
+| [Autonomous Driving](#autonomous-driving) | [Browse all 165 papers](papers/driving.en.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
 | [Embodied AI](#embodied-ai) | [Browse all 386 papers](papers/embodied.en.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
 | [General / Game](#general--game) | [Browse all 119 papers](papers/general.en.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
 
@@ -44,7 +44,7 @@ World models learn dynamic representations of their environments to predict and 
 - **[OmniDreams](https://arxiv.org/abs/2606.03159)** (2026) · Follow the feedback loop in Figure 1, then check whether OmniDreams and NuRec rank the four driving policy configurations in the same order in Figure 13.
 - **[TASC](https://arxiv.org/abs/2612.08782)** (2026) · Hold the initial view fixed and change the lateral plan to test whether the video follows it.
 
-**[Browse all 164 papers](papers/driving.en.md)** · [Controllable driving scenes](papers/driving.en.md#controllable-driving-scenes) · [Closed-loop simulation](papers/driving.en.md#closed-loop-simulation) · [Driving decisions and planning](papers/driving.en.md#driving-decisions-and-planning) · [3D and 4D scenes](papers/driving.en.md#3d-and-4d-scenes) · [Data generation and augmentation](papers/driving.en.md#data-generation-and-augmentation) · [Evaluation and safety testing](papers/driving.en.md#evaluation-and-safety-testing)
+**[Browse all 165 papers](papers/driving.en.md)** · [Controllable driving scenes](papers/driving.en.md#controllable-driving-scenes) · [Closed-loop simulation](papers/driving.en.md#closed-loop-simulation) · [Driving decisions and planning](papers/driving.en.md#driving-decisions-and-planning) · [3D and 4D scenes](papers/driving.en.md#3d-and-4d-scenes) · [Data generation and augmentation](papers/driving.en.md#data-generation-and-augmentation) · [Evaluation and safety testing](papers/driving.en.md#evaluation-and-safety-testing)
 
 ## Embodied AI
 

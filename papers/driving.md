@@ -4,14 +4,14 @@
 
 [返回首页](../README.md) · [English](driving.en.md)
 
-📊 共收录 **164** 篇工作 ｜ 最后更新：2026-12-17
+📊 共收录 **165** 篇工作 ｜ 最后更新：2026-12-17
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
 | [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 23 |
-| [闭环仿真](#闭环仿真) | 如何让仿真环境中的车辆和传感器响应驾驶策略？ | 20 |
+| [闭环仿真](#闭环仿真) | 如何让仿真环境中的车辆和传感器响应驾驶策略？ | 21 |
 | [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 60 |
 | [3D / 4D 场景建模](#3d--4d-场景建模) | 如何重建道路场景并预测物体将占据哪些空间？ | 21 |
 | [数据生成与增强](#数据生成与增强) | 如何合成罕见路况和多传感器数据，补充训练与测试样本？ | 23 |
@@ -53,6 +53,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Apollo World**: Building Driveable Worlds at Scale | arXiv (2026-11) | 百度世界模型团队 | 🎮 🔁 | [论文](https://arxiv.org/abs/2611.36445) \| [项目](https://apollogo.com/apolloworld) | 交通智能体根据自车动作调整行为，模型联合生成 10 路相机画面和 4 路激光雷达数据，供 Apollo Go 自动驾驶系统做下一步决策。在常规仿真集上，用响应式智能体替代固定轨迹回放后，无碰撞完成的场景占比从 92.32% 升至 98.94%。这一对照仅反映仿真中交通参与者的响应对结果的影响，不能据此推断实车安全性提升。 |
 | **Making the World React Realistically: A Closed-Loop Interactive World Model for Autonomous Driving** | arXiv (2026-11) | 同济大学 / ZERON / 郑州轻工业大学 / 布达佩斯技术与经济大学 / HUN-REN SZTAKI | 🎮 🔁 | [论文](https://arxiv.org/abs/2611.22691) | 在渲染闭环中微调背景车辆策略，并修复 3D 高斯车辆资产、按意图渲染车灯。288 个 NAVSIM 长尾场景的 6 秒回放中，平均交互特征 JS 散度比 World Engine 低 85%，背景车碰撞重叠率仍高于日志参考（9.74% 对 3.50%）。 |
 | **Xiaomi Auto World Model 2.0**: Causal World Models for Real-World Driving and Embodied Intelligence | arXiv (2026-11) | Xiaomi Auto | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2611.01677) \| [项目](https://xiaomiautoworldmodel.github.io/CausalWorldModel/) | 结合多视角时序生成与 WorldRec 2.0 场景先验，量化评估 211 帧未来生成，另支持动作条件预测和 PPO 闭环训练；1,000 个模拟场景中，E2E-WM-RL 碰撞率为 0.4%，ST-JEPA-E2E 为 1.2%。对照未隔离世界模型收益，潜帧计时也不等于完整视频实时吞吐。 |
 | **X-World 1.6**: Building Controllable Virtual Cities with World Models | arXiv (2026-11) | XPeng | 🎮 🔁 | [论文](https://arxiv.org/abs/2611.00596) \| [项目](https://xworld16.github.io/) | 通过参考场景控制、交通信号条件和 Connected Self Forcing 改进七视角动作条件驾驶仿真，支持策略反馈闭环；配对测试中 19% 的失败行为复现得到改善、3.6% 退步，长遮挡后的场景记忆仍有限。不同参考模态采用分别训练的变体。 |
