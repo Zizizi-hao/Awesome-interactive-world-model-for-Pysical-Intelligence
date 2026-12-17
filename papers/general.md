@@ -4,7 +4,7 @@
 
 [返回首页](../README.md) · [English](general.en.md)
 
-📊 共收录 **117** 篇工作 ｜ 最后更新：2026-12-14
+📊 共收录 **118** 篇工作 ｜ 最后更新：2026-12-17
 
 ## 按研究问题浏览
 
@@ -12,7 +12,7 @@
 | :--- | :--- | ---: |
 | [游戏与多智能体](#游戏与多智能体) | 如何让玩家和多个智能体在同一世界中交互？ | 18 |
 | [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 17 |
-| [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 19 |
+| [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 20 |
 | [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 23 |
 | [物理与因果建模](#物理与因果建模) | 如何预测物体运动，并区分不同干预带来的物理后果？ | 15 |
 | [评测与诊断](#评测与诊断) | 如何检验模型能否遵循动作、记住场景并保持物理一致性？ | 25 |
@@ -81,6 +81,7 @@
 | **AgiWorld**: An Agentic Video World Model for Building Persistent Worlds | arXiv (2026-11) | The University of Texas at Austin / Adobe Research | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2611.02341) \| [项目](https://bshfang.github.io/agiworld/) | 训练相机条件视频生成与空间记忆，并由 agent 读取生成内容后修正布局和路线；60 秒评测中，双记忆组件使最后 10 秒深度重投影误差从 0.049 降至 0.031。主要面向静态场景的相机探索，agent 消融以定性证据为主，未报告实时吞吐。 |
 | **ReDate**: Old Is Not False: Valid-Time Memory for Interactive Video World Models | arXiv (2026-11) | HKUST / Beihang University / Monash University / Sun Yat-sen University / Renmin University of China | — | [论文](https://arxiv.org/abs/2611.00758) | 不重训生成器，按已执行动作日志修正记忆 token 的有效时间以处理撤销后的状态恢复；197 个留出片段在两个生成种子下合计 590 个返还步骤，FAR 当前状态准确率从 0.342 升至 0.585。依赖可识别恢复的动作日志和历史视角，缺对应视角时准确率仍不超过 0.10。 |
 | **FutureWorld**: A Plug-and-Play Causal Next-State Predictor for Interactive Video World Exploration | arXiv (2026-10) | Zhejiang University / National University of Singapore / Zhejiang Lab / Bournemouth University / vivo BlueImage | 🎮 ⏳ | [论文](https://arxiv.org/abs/2610.39619) \| [项目](https://guangyuankk.github.io/futureworld/) | 用动作条件 C-NCP 预测下一潜视频块，并调制四个冻结生成器；60 秒 RealEstate10K 评测中，Matrix-Game 3.0 主体一致性从 0.7946 升至 0.8387。包含动作条件、预测方向与训练计划消融；A800 上 720P 每交互耗时从 6.677 增至 7.294 秒。未报告多训练种子或置信区间，长时证据限感知指标。 |
+| **UniWorld**: Stateful Depth-Conditioned Rendering and Synchronized Continuation for Visual World Models | arXiv (2026-10) | 复旦大学 / 中国电信人工智能研究院（TeleAI） | ⏳ | [论文](https://arxiv.org/abs/2610.32381) \| [项目](https://zephipage.github.io/UniWorld/) | 物理仿真器根据动作更新深度图，UniWorld 据此续写视频，切换轨迹时保留已生成的画面。在 8 段留出视频上，从只传递边界帧改为同步跨窗口状态并加入边界引导后，接缝处与窗口内的 DINOv2 特征变化之比从 4.311 降至 2.238。在另 17 段 60 秒留出视频上，外观仍会逐渐漂移。 |
 | **ActionRoPE**: Action as Coordinates for Spatially Consistent Control in Planar-Camera Game World Models | arXiv (2026-10) | Tencent / National University of Singapore / Nanyang Technological University | 🎮 | [论文](https://arxiv.org/abs/2610.25861) \| [项目](https://teawhite.cn/ActionRoPE/) | 将动作引起的平面相机位移写入世界坐标 RoPE，并以坐标条件噪声调度稳定已观测区域；在俯视游戏中较最强基线降低 66% 的回访漂移，控制接口不新增参数，但依赖近似平面平移假设。 |
 | **Frechet Forcing**: Training Long-Horizon Streaming World Models from Short Clips | arXiv (2026-10) | — | 🎮 ⏳ | [论文](https://arxiv.org/abs/2610.25666) \| [项目](https://zhao-yian.github.io/Frechet_Forcing/) \| [代码](https://github.com/zhao-yian/Frechet_Forcing) | 用生成锚定与真实数据的 Fréchet 统计约束微调流式世界模型，从 381 帧短片训练扩展到超过 4000 帧的机器人动作或相机条件生成；长时程仍可能出现局部伪影与场景漂移，尚无策略闭环验证。 |
 | **LongForcing**: Scaling Temporal Manifold Matching for Long-Horizon World Rollout | arXiv (2026-10) | 高德 / 清华大学 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2610.18289) | 用长窗口教师监督学生自身长展开，保持推理架构不变。固定 1.3B 骨干的第一人称 60 秒 WorldRoamBench 中，将监督窗口从约 5 秒扩到 20 秒，动作分从 64.39 升至 88.26；教师检查点也随窗口替换，24 小时展开仅为定性压力测试。 |

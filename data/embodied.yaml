@@ -5302,3 +5302,107 @@ papers:
     tags: ["潜在世界模型", "子目标生成", "模型预测控制", "真机重规划"]
     note: "先预测较远的潜在状态，再以这些状态为条件生成下一个子目标。冻结的世界模型预测候选动作的结果，控制器每执行 10 步就根据新观测重规划。在实机 PushT 的同一组 50 个初始配置上，FCP-Generated 成功 39 次，联合预测基线成功 25 次。每次 60 秒的执行预算不含规划时间。"
     note_en: "FCP predicts more distant latent states and uses them to generate the next subgoal. A frozen world model predicts the outcomes of candidate actions. The controller replans from new observations every 10 steps. On the same 50 physical PushT configurations, FCP-Generated succeeded in 39 trials and the joint prediction baseline in 25. The 60-second execution budget excludes planning time."
+
+  - title: "JEPAGeneralist: Generalizing Action-Conditioned Latent World Models with Video Model Rewards"
+    short: "JEPAGeneralist"
+    org: "美国东北大学 / 加州大学圣迭戈分校 / 马里兰大学帕克分校"
+    org_en: "Northeastern University / University of California San Diego / University of Maryland, College Park"
+    year: 2026
+    venue: "NeurIPS"
+    category: "embodied"
+    links:
+      arxiv: "2612.19163"
+      project: "https://www.zhanghaichao.xyz/GeneralistJEPA/"
+    features: {action: true}
+    tags: ["潜在动力学", "动作条件预测", "视频蒸馏", "跨任务泛化"]
+    note: "在相同动作下离线生成不同场景的视频，用帧间特征变化监督潜在动力学预测。在 EgoDex 的 111 项任务上，从预测特征还原动作轨迹时，平均位移误差从 V-JEPA2 AC 的 0.090111 降至 0.089947，关键点正确率几乎持平。未测试闭环控制。"
+    note_en: "Generates offline videos of different scenes under the same actions and uses temporal feature differences to supervise latent dynamics. Across 111 EgoDex tasks, the mean displacement error for actions recovered from predicted features fell from the V-JEPA2 AC baseline of 0.090111 to 0.089947, while keypoint accuracy was nearly unchanged. Closed-loop control was not evaluated."
+
+  - title: "Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models"
+    short: "Te-LAWM"
+    org: "布朗大学 / 亚马逊"
+    org_en: "Brown University / Amazon"
+    year: 2026
+    venue: "RLC Workshop (MBRL+WM)"
+    category: "embodied"
+    links:
+      arxiv: "2612.20272"
+      code: "https://github.com/DanHrmti/TeLAWM"
+    features: {action: true, closedloop: true}
+    tags: ["分层强化学习", "多步潜动作", "子目标规划", "轨迹拼接"]
+    note: "用跨多步的潜动作预测未来状态，选出子目标交给底层策略执行，再根据当前状态重规划。在 OGBench 仿真的大型 PointMaze 轨迹拼接任务上，5 个随机种子的平均成功率为 84%，单次预测子目标的变体为 41%，固定先验的变体为 94%。在双立方体操作任务 cube-double-play 上，成功率为 73%，低于子目标扩散基线的 85%。"
+    note_en: "Predicts future states from temporally extended latent actions, selects a subgoal for the low-level policy and replans from the current state. On the simulated OGBench large PointMaze stitching task, the mean success rate over 5 seeds was 84% versus 41% for the single-step subgoal variant and 94% for the fixed-prior variant. On cube-double-play, success was 73% versus 85% for the Subgoal Diffuser baseline."
+
+  - title: "Fast World Models Without Losing Sight of Objects"
+    short: "StreamST-WM"
+    org: "浙江大学 / 北京理工大学"
+    org_en: "Zhejiang University / Beijing Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.20875"
+    features: {action: true, closedloop: true}
+    tags: ["物体中心表征", "遮挡鲁棒性", "并行动力学预测", "模型预测控制"]
+    note: "用多尺度特征追踪被遮挡的物体，一次前向计算预测候选动作序列下的物体状态。在遮挡版 PushT 仿真中，使用相同的仿真掩码监督，3 次训练的平均闭环成功率为 59.3%，ViT 对照为 51.3%。测试时只输入 RGB 图像，在 RTX 3060 Ti 上完整规划一次约需 0.46 秒。"
+    note_en: "Tracks occluded objects with multi-scale features and predicts object states for candidate action sequences in one pass. In simulated occluded PushT with the same simulator mask supervision, the mean closed-loop success rate over 3 training runs was 59.3% versus 51.3% for the ViT control. Inference uses RGB images alone. On an RTX 3060 Ti, a full plan takes about 0.46 seconds."
+
+  - title: "Planning Far by Imagining Near: Long-Horizon Control with Short-Horizon World Models"
+    short: "TP-WM"
+    org: "罗格斯大学 / 马里兰大学"
+    org_en: "Rutgers University / University of Maryland"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.20149"
+    features: {action: true, closedloop: true}
+    tags: ["轨迹先验", "子目标生成", "模型预测控制", "视觉规划"]
+    note: "用扩散模型生成视觉子目标，预测候选动作序列的结果，每执行 5 步就根据新观测重新规划。在 PushT、Cube 和 TwoRoom 仿真中，使用 3 个随机种子训练后，平均成功率为 70.3%，HWM 为 55.1%。各方法的交互预算相同，重规划频率可不同。"
+    note_en: "A diffusion model generates visual subgoals. The planner predicts the outcomes of candidate action sequences and replans from new observations every 5 steps. Across PushT, Cube and TwoRoom simulations with 3 training seeds, mean success was 70.3% versus 55.1% for HWM. Interaction budgets matched, but replanning frequencies could differ."
+
+  - title: "I-WAM: Data-Efficient In-Context Learning from Human Videos with Supervised Interaction Tokens"
+    short: "I-WAM"
+    org: "澳门大学 / 香港大学 / 香港科技大学（广州） / 帝国理工学院 / 湖南大学 / 复旦大学 / 南方科技大学 / 香港理工大学 / 广东省人工智能与数字经济实验室（深圳）"
+    org_en: "University of Macau / The University of Hong Kong / The Hong Kong University of Science and Technology (Guangzhou) / Imperial College London / Hunan University / Fudan University / Southern University of Science and Technology / The Hong Kong Polytechnic University / Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.21000"
+      project: "https://primorlee.github.io/I-WAM/"
+      code: "https://github.com/primorLee/I-WAM"
+    features: {closedloop: true}
+    tags: ["人类示范", "交互表征", "视频世界模型", "闭环模仿"]
+    note: "从单段人类示范中提取交互区域、状态和相对位置，引导视频世界模型预测机器人运动。部署时根据新观测输出动作，无需生成未来画面。经相同的平台适配训练后，加入交互监督使单臂实机在 10 项未见任务上的平均成功率从 34.8% 升至 57.4%。训练仍依赖人机配对视频。"
+    note_en: "Extracts interaction regions, states and relative positions from a single human demonstration to guide a video world model in predicting robot motion. At deployment it acts on fresh observations without rendering future frames. After identical platform adaptation, adding interaction supervision raised mean success on 10 unseen tasks on a physical robot arm from 34.8% to 57.4%. Training still requires paired human and robot videos."
+
+  - title: "Drift-JEPA: Drift-Aware Joint-Embedding Predictive World Models for Long-Horizon Visual Planning"
+    short: "Drift-JEPA"
+    org: "香港科技大学（广州） / 清华大学"
+    org_en: "The Hong Kong University of Science and Technology (Guangzhou) / Tsinghua University"
+    year: 2026
+    venue: "AAAI"
+    category: "embodied"
+    links:
+      arxiv: "2612.22331"
+    features: {action: true, closedloop: true}
+    tags: ["潜在动力学", "自回归漂移", "误差校正", "视觉规划"]
+    note: "在后训练阶段，把历史预测误差注入容易漂移的潜在特征，让模型学会纠正偏差。规划器按预测结果选择动作，每执行一步就重新观测。在 6 个仿真任务上，平均成功率为 69.9%，比 JEPA-WM 高 22.2 个百分点。漂移估计器增加训练显存开销，推理时移除。"
+    note_en: "During post-training, the model learns to correct drift after recorded prediction errors are injected into drift-prone latent features. The planner selects actions by predicted outcomes and observes the environment again after each step. Mean success across 6 simulated tasks was 69.9%, up 22.2 percentage points over JEPA-WM. The drift estimator adds training memory cost and is removed at inference."
+
+  - title: "Towards Embodied AI with MuscleMimic: Unlocking full-body musculoskeletal motor learning at scale"
+    short: "MuscleMimic"
+    org: "洛桑联邦理工学院 / 麦吉尔大学 / Feil & Oberfeld CRIR-Jewish Rehabilitation Hospital Research Center"
+    org_en: "EPFL / McGill University / Feil & Oberfeld CRIR-Jewish Rehabilitation Hospital Research Center"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2603.25544"
+      project: "https://cnai.epfl.ch/mm-blog/"
+      code: "https://github.com/amathislab/musclemimic"
+    features: {action: true, closedloop: true}
+    tags: ["肌骨仿真", "可微动力学", "动作模仿", "策略学习"]
+    note: "采用 SuperMimic 的训练方法，学习肌肉激励下的骨骼动力学与足部接触，通过 16 步想象轨迹反向传播优化策略。固定参数量和训练预算，将训练时骨盆偏移阈值设为 0.5 米，残差架构在 2612 段留出动作上的模仿成功率为 95.25%，加宽的原架构为 91.08%。两组均用世界模型，各训练一次，在 MuJoCo 中评测。"
+    note_en: "Uses SuperMimic-style training to learn skeletal dynamics and foot contacts under muscle excitations, optimizing the policy by backpropagating through 16 imagined steps. With matched parameter counts and training budgets and a 0.5 m pelvis-deviation threshold during training, the completion rate on 2612 held-out motions was 95.25% for the residual architecture versus 91.08% for the widened original architecture. Both variants used a world model, with one training run each and evaluation in MuJoCo."

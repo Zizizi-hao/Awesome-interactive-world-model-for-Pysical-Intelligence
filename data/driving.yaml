@@ -2245,3 +2245,34 @@ papers:
     tags: ["自车轨迹控制", "激光雷达监督", "多模态生成", "反事实评测"]
     note: "用首帧图像和规划轨迹联合生成驾驶视频与激光雷达点云，推理时可关闭点云分支。在 nuScenes 的 100 个转弯片段上，按原轨迹及改变车速或横摆角速度的共 5 种条件评测，JoLI-Wan 的平均轨迹偏移误差为 0.96 m，Epona 为 1.68 m。轨迹从生成视频中估计，未验证闭环驾驶。"
     note_en: "Jointly generates video and LiDAR scans from an initial image and a planned trajectory. The LiDAR branch is optional at inference. Across 100 nuScenes turns and 5 conditions including the original trajectory and changes to speed or yaw rate, average displacement error is 0.96 m for JoLI-Wan versus 1.68 m for Epona. Trajectories are estimated from video. Closed-loop driving was not tested."
+
+  - title: "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling"
+    short: "ReWAM (Afari)"
+    org: "西湖大学 / 千里智驾"
+    org_en: "Westlake University / Afari Intelligent Drive"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.22746"
+      project: "https://wswdx.github.io/ReWAM/"
+      code: "https://github.com/AFARI-Research/ReWAM"
+    features: {action: true, closedloop: true, longhorizon: true}
+    tags: ["驾驶规划", "表征对比", "动作一致性", "闭环仿真"]
+    note: "在同一架构下比较 9 种表征，用逆动力学检验预测场景是否遵循给定轨迹。在 300 段长达 60 秒的滚动预测中，最后 8 秒的动作恢复误差为 0.771 米（DINOv3）和 4.501 米（SD-VAE）。另在 HUGSIM 的 436 个闭环场景中，ReWAM 平均 HD-Score 为 42.46，DriveVA 为 38.44。未验证实车表现。"
+    note_en: "Compares 9 representations in a shared architecture and uses inverse dynamics to test whether predicted scenes follow a supplied trajectory. Across 300 rollouts lasting 60 seconds each, action recovery error in the final 8 seconds was 0.771 m for DINOv3 and 4.501 m for SD-VAE. In a separate closed-loop test on 436 HUGSIM scenarios, ReWAM averaged 42.46 HD-Score versus 38.44 for DriveVA. The study did not test on real vehicles."
+
+  - title: "Uni-World VLA: Depth-Aware Interleaved World Modeling and Planning for Autonomous Driving"
+    short: "Uni-World VLA"
+    org: "复旦大学 / 上海创智学院 / 理想汽车 / 萨里大学"
+    org_en: "Fudan University / Shanghai Innovation Institute / Li Auto Inc. / University of Surrey"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2603.27287"
+      code: "https://github.com/LogosIntelligenceLab/UniWorldVLA"
+    features: {}
+    tags: ["交错生成", "单目深度", "未来帧预测", "驾驶规划"]
+    note: "交替生成前视画面和自车轨迹。在 NAVSIM 上，不使用深度信息时，先预测再规划的 PDMS 为 88.3，交错生成为 89.2。加入单目深度后，FVD 从 164.2 降至 141.8，PDMS 小幅升至 89.4。未验证外部指定动作对未来场景的影响或持续闭环驾驶。"
+    note_en: "Alternates front-view prediction and ego trajectory planning. Without depth fusion, NAVSIM PDMS was 88.3 for prediction followed by planning and 89.2 for interleaved generation. Adding monocular depth reduced FVD from 164.2 to 141.8 and slightly increased PDMS to 89.4. The study did not test how externally specified actions affect future scenes or evaluate continuous closed-loop driving."

@@ -4,7 +4,7 @@
 
 [返回首页](../README.md) · [English](driving.en.md)
 
-📊 共收录 **161** 篇工作 ｜ 最后更新：2026-12-14
+📊 共收录 **163** 篇工作 ｜ 最后更新：2026-12-17
 
 ## 按研究问题浏览
 
@@ -12,7 +12,7 @@
 | :--- | :--- | ---: |
 | [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 22 |
 | [闭环仿真](#闭环仿真) | 如何让仿真环境中的车辆和传感器响应驾驶策略？ | 20 |
-| [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 58 |
+| [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 60 |
 | [3D / 4D 场景建模](#3d--4d-场景建模) | 如何重建道路场景并预测物体将占据哪些空间？ | 21 |
 | [数据生成与增强](#数据生成与增强) | 如何合成罕见路况和多传感器数据，补充训练与测试样本？ | 23 |
 | [评测与安全验证](#评测与安全验证) | 如何检验驾驶预测的可靠性并找出策略失效的场景？ | 17 |
@@ -79,6 +79,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **ReWAM (Afari)**: ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling | arXiv (2026-12) | 西湖大学 / 千里智驾 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.22746) \| [项目](https://wswdx.github.io/ReWAM/) \| [代码](https://github.com/AFARI-Research/ReWAM) | 在同一架构下比较 9 种表征，用逆动力学检验预测场景是否遵循给定轨迹。在 300 段长达 60 秒的滚动预测中，最后 8 秒的动作恢复误差为 0.771 米（DINOv3）和 4.501 米（SD-VAE）。另在 HUGSIM 的 436 个闭环场景中，ReWAM 平均 HD-Score 为 42.46，DriveVA 为 38.44。未验证实车表现。 |
 | **MinSu-WAM**: Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching | arXiv (2026-12) | 哈尔滨工业大学及其重庆研究院 / 长安汽车 / 中国汽研 | 🔁 | [论文](https://arxiv.org/abs/2612.05187) \| [项目](https://cuijianxun.github.io/MinSu-WAM/) \| [代码](https://github.com/cuijianxun/MinSu-WAM) | 用动作敏感的双模拟度量削弱背景干扰，预测下一步潜状态来引导驾驶。MetaDrive 闭环平均路线完成率为 59.0%，高于 VIB-WAM（54.1%），低于不使用世界模型的 BC-Flow（62.3%）。真实驾驶数据仅用于离线表征评测。 |
 | **MOVER**: Planning Beyond Motion | arXiv (2026-11) | 得克萨斯大学奥斯汀分校 / 苏黎世联邦理工学院 | 🔁 | [论文](https://arxiv.org/abs/2611.30022) | 在残差 BEV 世界模型上，以历史遮蔽教师学习互补事件路由，同时修正未来场景和轨迹读出；nuScenes UniAD 协议平均 L2 从 ResWorld 的 0.65 降至 0.55 米。Bench2Drive 三种子相对均匀路由仅增 0.60 驾驶分，置信区间跨零。 |
 | **JEPA-Shield**: Safe Diffusion Planning with Latent World Models via Conformal Shielding | arXiv (2026-11) | 密歇根大学 / 伊利诺伊大学厄巴纳香槟分校 / 丰田北美研发 | 🎮 🔁 | [论文](https://arxiv.org/abs/2611.29609) \| [项目](https://www.taekyung.me/jepa-shield) | 复用冻结 Le-WM，把潜空间预测读成物理运动，以保形不确定性管和备份策略约束候选计划；96 个牵引挂车仿真回合中成功率为 82.3%，去掉屏蔽为 60.4%，未观测到约束违规。理论仅覆盖假设下的计划块边界，不保证连续时间安全。 |
@@ -133,6 +134,7 @@
 | **CoPhy**: Distill to Think, Foresee to Act: Cognitive-Physical Reinforcement Learning for Autonomous Driving | NeurIPS (2026-5) | 南京理工大学 / 南京大学 / 上海交通大学 / 复旦大学 | 🎮 | [论文](https://arxiv.org/abs/2605.21139) \| [项目](https://wuyang98.github.io/CoPhy/) | 将 VLM 认知先验蒸馏到 BEV 编码器，以候选轨迹条件预测未来语义地图，并用物理与认知双奖励优化策略；NAVSIM v1 消融中 PDMS 从仅模仿学习的 88.9 升至 91.4。尚无反馈驾驶或实车验证，世界预测缺少量化指标，不能视为安全保证。 |
 | **CoWorld-VLA**: Thinking in a Multi-Expert World Model for Autonomous Driving | arXiv (2026-5) | Gong Che 团队 | — | [论文](https://arxiv.org/abs/2605.10426) | 四类专家 token（交互/几何/演化/轨迹）+ 扩散层级融合规划器。 |
 | **GSDrive**: Reinforcing Driving Policies by Multi-mode Future Trajectory Probing with 3D Gaussian Splatting Environment | arXiv (2026-4) | Zufeng Zhang 团队 | 🔁 | [论文](https://arxiv.org/abs/2604.28111) | 3DGS 可微环境中多模态轨迹探测，将仿真回报转为密集奖励塑造端到端策略。 |
+| **Uni-World VLA**: Depth-Aware Interleaved World Modeling and Planning for Autonomous Driving | arXiv (2026-3) | 复旦大学 / 上海创智学院 / 理想汽车 / 萨里大学 | — | [论文](https://arxiv.org/abs/2603.27287) \| [代码](https://github.com/LogosIntelligenceLab/UniWorldVLA) | 交替生成前视画面和自车轨迹。在 NAVSIM 上，不使用深度信息时，先预测再规划的 PDMS 为 88.3，交错生成为 89.2。加入单目深度后，FVD 从 164.2 降至 141.8，PDMS 小幅升至 89.4。未验证外部指定动作对未来场景的影响或持续闭环驾驶。 |
 | **ADV-0**: Closed-Loop Min-Max Adversarial Training for Long-Tail Robustness in Autonomous Driving | arXiv (2026-3) | Jian Sun 团队 | 🔁 | [论文](https://arxiv.org/abs/2603.15221) | 零和马尔可夫博弈 + 迭代偏好学习逼近最优对手分布，attacker-defender 共演化。 |
 | **WorldDrive**: Bridging Scene Generation and Planning via Unifying Vision and Motion Representation | arXiv (2026-3) | Jianbing Shen 团队 | — | [论文](https://arxiv.org/abs/2603.14948) | 轨迹感知驾驶世界模型统一视觉与运动表征，未来感知奖励器选优轨迹。 |
 | **AD-R1**: Closed-Loop Reinforcement Learning for End-to-End Autonomous Driving with Impartial World Models | arXiv (2025-11) | Jianbing Shen 团队 | 🔁 | [论文](https://arxiv.org/abs/2511.20325) | 通过反事实合成构造危险结果，将世界模型作为内部 critic 进行策略闭环后训练。 |

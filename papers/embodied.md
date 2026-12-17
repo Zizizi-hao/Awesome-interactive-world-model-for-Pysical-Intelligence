@@ -4,17 +4,17 @@
 
 [返回首页](../README.md) · [English](embodied.en.md)
 
-📊 共收录 **372** 篇工作 ｜ 最后更新：2026-12-14
+📊 共收录 **379** 篇工作 ｜ 最后更新：2026-12-17
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
-| [世界动作模型](#世界动作模型) | 如何让机器人在生成动作时利用对未来的预测？ | 68 |
+| [世界动作模型](#世界动作模型) | 如何让机器人在生成动作时利用对未来的预测？ | 69 |
 | [具身仿真与视频预测](#具身仿真与视频预测) | 如何根据动作或指令生成机器人接下来会看到的画面？ | 54 |
-| [预测控制与规划](#预测控制与规划) | 如何比较候选动作的后果，并根据执行反馈调整计划？ | 58 |
-| [潜在动力学与表征](#潜在动力学与表征) | 哪些状态表征能保留动作对环境的影响？ | 45 |
-| [策略学习与迁移](#策略学习与迁移) | 如何用模拟经验或跨本体数据训练机器人策略？ | 42 |
+| [预测控制与规划](#预测控制与规划) | 如何比较候选动作的后果，并根据执行反馈调整计划？ | 60 |
+| [潜在动力学与表征](#潜在动力学与表征) | 哪些状态表征能保留动作对环境的影响？ | 48 |
+| [策略学习与迁移](#策略学习与迁移) | 如何用模拟经验或跨本体数据训练机器人策略？ | 43 |
 | [接触与物理交互](#接触与物理交互) | 如何预测接触力、物体运动和形变来改善操作？ | 39 |
 | [导航与移动](#导航与移动) | 如何利用预测的观测结果规划地面路线或飞行航迹？ | 28 |
 | [评测与综述](#评测与综述) | 如何判断模型的预测能否支持可靠的机器人决策？ | 38 |
@@ -25,6 +25,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **I-WAM**: Data-Efficient In-Context Learning from Human Videos with Supervised Interaction Tokens | arXiv (2026-12) | 澳门大学 / 香港大学 / 香港科技大学（广州） / 帝国理工学院 / 湖南大学 / 复旦大学 / 南方科技大学 / 香港理工大学 / 广东省人工智能与数字经济实验室（深圳） | 🔁 | [论文](https://arxiv.org/abs/2612.21000) \| [项目](https://primorlee.github.io/I-WAM/) \| [代码](https://github.com/primorLee/I-WAM) | 从单段人类示范中提取交互区域、状态和相对位置，引导视频世界模型预测机器人运动。部署时根据新观测输出动作，无需生成未来画面。经相同的平台适配训练后，加入交互监督使单臂实机在 10 项未见任务上的平均成功率从 34.8% 升至 57.4%。训练仍依赖人机配对视频。 |
 | **MIRAI**: Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models | arXiv (2026-12) | 香港浸会大学 / 北京邮电大学 | 🔁 | [论文](https://arxiv.org/abs/2612.16972) | 根据观测和指令生成多种未来，将每种未来反推为潜动作，选出与其他候选平均距离最小的潜动作来生成动作序列。在 CALVIN ABC-D 上，同一模型从预测一种未来改为采样 10 种未来后，平均连续完成任务数从 3.73 升至 4.34，但每段动作的推理耗时从 0.85 秒增至 5.1 秒。 |
 | **TeamEgoWAM**: A Joint World-Action Model for Egocentric Teams | arXiv (2026-12) | 北京大学 / 剑桥大学 / 卡内基梅隆大学 / 京东探索研究院 / 浙江大学 / 伦敦大学学院 | 🎮 | [论文](https://arxiv.org/abs/2612.08637) | 联合预测多人动作和各自第一人称状态，也支持指定姿态控制视频。相同真实姿态条件下，LPIPS 为 0.175，Gamma-World 为 0.195。RoboFactory 的动作跟随得分为 83.8，MultiWorld 为 77.2。真机只展示短时预测。 |
 | **RAPID-WAM**: Rethinking the World-Action Interface for Compact Action Decoding | arXiv (2026-12) | 香港科技大学 / 哈尔滨工业大学 | 🔁 | [论文](https://arxiv.org/abs/2612.08628) | 压缩 Fast-WAM 的视觉特征来生成动作。RoboCasa 仿真中，读取预测未来的逆动力学版本成功率从 42.9% 升至 56.0%，联合预测版本从 42.8% 升至 54.9%。实机只测了读取当前画面的默认版本。 |
@@ -161,6 +162,8 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Te-LAWM**: Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models | RLC Workshop (2026-12, MBRL+WM) | 布朗大学 / 亚马逊 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.20272) \| [代码](https://github.com/DanHrmti/TeLAWM) | 用跨多步的潜动作预测未来状态，选出子目标交给底层策略执行，再根据当前状态重规划。在 OGBench 仿真的大型 PointMaze 轨迹拼接任务上，5 个随机种子的平均成功率为 84%，单次预测子目标的变体为 41%，固定先验的变体为 94%。在双立方体操作任务 cube-double-play 上，成功率为 73%，低于子目标扩散基线的 85%。 |
+| **TP-WM**: Planning Far by Imagining Near: Long-Horizon Control with Short-Horizon World Models | arXiv (2026-12) | 罗格斯大学 / 马里兰大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.20149) | 用扩散模型生成视觉子目标，预测候选动作序列的结果，每执行 5 步就根据新观测重新规划。在 PushT、Cube 和 TwoRoom 仿真中，使用 3 个随机种子训练后，平均成功率为 70.3%，HWM 为 55.1%。各方法的交互预算相同，重规划频率可不同。 |
 | **FCP**: Imagine Beyond, Plan the Next: Future-Context Planning with Latent World Models | arXiv (2026-12) | 北京邮电大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.18243) | 先预测较远的潜在状态，再以这些状态为条件生成下一个子目标。冻结的世界模型预测候选动作的结果，控制器每执行 10 步就根据新观测重规划。在实机 PushT 的同一组 50 个初始配置上，FCP-Generated 成功 39 次，联合预测基线成功 25 次。每次 60 秒的执行预算不含规划时间。 |
 | **Fast-MOSAIC**: Parallel Skill-Centric Manipulation Planning via Non-Sequential Search | arXiv (2026-12) | 卡内基梅隆大学 / 以色列理工学院 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.17692) \| [项目](https://skill-mosaic.github.io/) | 并行搜索时用离线训练的 Transformer 预测候选技能的成功率和执行后的物体位姿，再用 SAPIEN 逐项验证。在 60 个仿真布局中，固定 16 个工作进程和 120 秒预算，加入预测模型后求解率从 68.3% 升至 93.3%。真机仅测试已知物体的单臂操作，14 次试验中有 7 次根据实测状态重新规划。 |
 | **WM4VLA**: Real-Time VLAs with World Model Foresight | AAAI (2026-12) | 清华大学 / Velabot AI / 北京大学 | 🎮 ⚡ 🔁 | [论文](https://arxiv.org/abs/2612.17132) \| [项目](https://wm4vla.github.io/) \| [代码](https://github.com/ky-ji/WM4VLA) | 根据当前观测和已下发动作，预测下一段动作开始时的画面，供 VLA 重新规划。单张 RTX 4090 上，预热后单独预测双视角 256×256 图像耗时 31.3 ms，系统端到端平均延迟为 144.71 ms。实机传送带抓取仅测一项任务，成功 31/50 次，RTC 为 26/50 次。 |
@@ -226,6 +229,9 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Drift-JEPA**: Drift-Aware Joint-Embedding Predictive World Models for Long-Horizon Visual Planning | AAAI (2026-12) | 香港科技大学（广州） / 清华大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.22331) | 在后训练阶段，把历史预测误差注入容易漂移的潜在特征，让模型学会纠正偏差。规划器按预测结果选择动作，每执行一步就重新观测。在 6 个仿真任务上，平均成功率为 69.9%，比 JEPA-WM 高 22.2 个百分点。漂移估计器增加训练显存开销，推理时移除。 |
+| **StreamST-WM**: Fast World Models Without Losing Sight of Objects | arXiv (2026-12) | 浙江大学 / 北京理工大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.20875) | 用多尺度特征追踪被遮挡的物体，一次前向计算预测候选动作序列下的物体状态。在遮挡版 PushT 仿真中，使用相同的仿真掩码监督，3 次训练的平均闭环成功率为 59.3%，ViT 对照为 51.3%。测试时只输入 RGB 图像，在 RTX 3060 Ti 上完整规划一次约需 0.46 秒。 |
+| **JEPAGeneralist**: Generalizing Action-Conditioned Latent World Models with Video Model Rewards | NeurIPS (2026-12) | 美国东北大学 / 加州大学圣迭戈分校 / 马里兰大学帕克分校 | 🎮 | [论文](https://arxiv.org/abs/2612.19163) \| [项目](https://www.zhanghaichao.xyz/GeneralistJEPA/) | 在相同动作下离线生成不同场景的视频，用帧间特征变化监督潜在动力学预测。在 EgoDex 的 111 项任务上，从预测特征还原动作轨迹时，平均位移误差从 V-JEPA2 AC 的 0.090111 降至 0.089947，关键点正确率几乎持平。未测试闭环控制。 |
 | **EgoExoWM**: Agent-Environment Factorization for World Models | arXiv (2026-12) | Advanced Machine Intelligence Labs / 纽约大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.13857) \| [项目](https://raktimgg.github.io/egoexowm-website/) | 用解析模型从候选动作推算机械臂的预期运动，再学习接触如何改变机器人和环境状态。OGBench 的 7 项任务采用开环执行，平均成功率为 55%，AD-WM 为 42%。真机按观测重新规划，抓取和提起各仅测试 10 次。 |
 | **DEWM**: Disentangling Physical Dynamics from Sensor Thresholds in Event-Based World Models for Robotic Manipulation | arXiv (2026-12) | 中国科学技术大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.09639) \| [项目](https://fateaxs.github.io/DEWM/) | 用配对事件流分离相机阈值与物体运动，预测不同动作的后果。未见阈值下的预测漂移从去除解耦时的 0.93 cm 降至 0.29 cm。仿真闭环推块成功率为 92.2%，保留配对训练并去掉计数解码器后为 96.1%。实拍数据仅验证观测扰动。 |
 | **DPC**: Denoising Predictive Coding: End-to-End Generative World Models | arXiv (2026-12) | KAIST / POSTECH / 纽约大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.07941) \| [项目](https://kdwonn.github.io/dpc/) \| [代码](https://github.com/kdwonn/DPC) | 只让去噪梯度通过历史帧更新编码器，学习动作条件下的多种可能未来。Franka 实机上，每种策略在 5 项任务中共测试 50 次，DPC-WAM 成功率为 82%，对照模型 Cosmos3-Edge 为 72%。每项仅 10 次，成功由人工判定。 |
@@ -320,6 +326,7 @@
 | **Q-Learning With World Models** | arXiv (2026-8) | Chelsea Finn / Dorsa Sadigh 团队 | 🎮 🔁 | [论文](https://arxiv.org/abs/2608.17163) | 把世界模型引入离策略 Q 学习——预测状态变化而非仅动作，突破此前世界模型局限于监督式策略学习的困境，提升 VLA 模型 RL 微调的样本效率。 |
 | **EgoExo-WM**: Unlocking Exo Video for Ego World Models | arXiv (2026-5) | 得克萨斯大学奥斯汀分校 | 🎮 | [论文](https://arxiv.org/abs/2605.15477) \| [项目](https://vision.cs.utexas.edu/projects/EgoExo-WM/) | 以人体姿态引导第三视角视频转为第一视角，按全身动作预测未来视觉特征。在相同的 200 小时训练预算下，用转换视频替换 10 小时数据后，从 16 条候选轨迹中选对真值的准确率在 Ego-Exo4D-Bike 上从 37.8% 升至 41.8%，HOMAGE 从 14.0% 降至 13.0%。仅评估 2 秒离线预测和选择。 |
 | **WM-DAgger**: Enabling Efficient Data Aggregation for Imitation Learning with World Models | RA-L (2026-4) | 北京大学 / 京东物流 / 南开大学 / 香港科技大学（广州） / 罗格斯大学 / 得克萨斯大学达拉斯分校 / 巴黎理工学院 | 🎮 | [论文](https://arxiv.org/abs/2604.11351) \| [代码](https://github.com/czs12354-xxdbd/WM-Dagger) | 用动作条件世界模型合成偏离示范及返回时的腕部视频，筛选后训练模仿策略。四项实机任务平均成功率为 75.0%，DART 为 61.7%，去掉一致性过滤后为 51.7%。每项另采集 5 分钟自由交互数据，主要覆盖平移偏差。 |
+| **MuscleMimic**: Towards Embodied AI with MuscleMimic: Unlocking full-body musculoskeletal motor learning at scale | arXiv (2026-3) | 洛桑联邦理工学院 / 麦吉尔大学 / Feil & Oberfeld CRIR-Jewish Rehabilitation Hospital Research Center | 🎮 🔁 | [论文](https://arxiv.org/abs/2603.25544) \| [项目](https://cnai.epfl.ch/mm-blog/) \| [代码](https://github.com/amathislab/musclemimic) | 采用 SuperMimic 的训练方法，学习肌肉激励下的骨骼动力学与足部接触，通过 16 步想象轨迹反向传播优化策略。固定参数量和训练预算，将训练时骨盆偏移阈值设为 0.5 米，残差架构在 2612 段留出动作上的模仿成功率为 95.25%，加宽的原架构为 91.08%。两组均用世界模型，各训练一次，在 MuJoCo 中评测。 |
 
 [↑ 返回研究问题](#按研究问题浏览)
 

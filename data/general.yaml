@@ -1677,3 +1677,18 @@ papers:
     tags: ["视觉解谜", "潜在状态预测", "计划蒸馏", "游戏决策"]
     note: "训练时用精确求解器的计划监督潜变量预测未来棋盘，测试时逐步看图决策。Qwen3-VL-4B 在 7 组较难谜题上使用相同的 10 个潜向量，平均成功率从仅监督当前棋盘的 51.3% 升至前瞻 4 步的 59.6%。预测沿内部计划展开，未测试外部指定的动作。"
     note_en: "Learns to forecast board states from exact solver plans during training and acts on fresh screenshots at test time. Qwen3-VL-4B was evaluated on 7 harder puzzle sets with a fixed budget of 10 latent vectors. Mean success was 51.3% with current-board supervision alone. A 4-step lookahead raised it to 59.6%. Forecasts follow the internal plan. Externally specified moves were not tested."
+
+  - title: "UniWorld: Stateful Depth-Conditioned Rendering and Synchronized Continuation for Visual World Models"
+    short: "UniWorld"
+    org: "复旦大学 / 中国电信人工智能研究院（TeleAI）"
+    org_en: "Fudan University / Institute of Artificial Intelligence (TeleAI), China Telecom"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2610.32381"
+      project: "https://zephipage.github.io/UniWorld/"
+    features: {longhorizon: true}
+    tags: ["深度条件渲染", "视频续写", "交互仿真", "时序一致性"]
+    note: "物理仿真器根据动作更新深度图，UniWorld 据此续写视频，切换轨迹时保留已生成的画面。在 8 段留出视频上，从只传递边界帧改为同步跨窗口状态并加入边界引导后，接缝处与窗口内的 DINOv2 特征变化之比从 4.311 降至 2.238。在另 17 段 60 秒留出视频上，外观仍会逐渐漂移。"
+    note_en: "A physics simulator updates depth from actions. UniWorld renders the continuation without rewriting past frames when trajectories branch. On 8 held-out videos, synchronizing state across windows and adding boundary guidance reduced the ratio of DINOv2 feature changes at seams to those within windows from 4.311 to 2.238 compared with passing only the boundary frame. Appearance still drifted over time on a separate set of 17 held-out 60-second videos."
