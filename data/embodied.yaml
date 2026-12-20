@@ -5509,3 +5509,60 @@ papers:
     tags: ["视频世界模型", "交互先验", "流匹配", "闭环操作"]
     note: "在任务开始时，将冻结视频模型根据首帧和指令预测的初始流匹配速度压缩为 8 个先验向量。策略复用这些向量，结合新图像和本体状态执行动作。在 PiPER 机械臂的 4 项任务上，加入先验后，π0 的成功次数从 32/80 增至 42/80，但将苹果放入篮子的成功次数从 13 降至 12。"
     note_en: "At episode start, LIP compresses a frozen video model’s initial flow-matching velocity prediction from the first frame and instruction into 8 prior tokens. The policy reuses them with fresh images and proprioception. Across 4 tasks on a PiPER arm, adding LIP to π0 increased successes from 32/80 to 42/80, though successes on placing an apple in a basket fell from 13 to 12."
+
+  - title: "World-Model-Based System Identification and Adaptive Humanoid Control"
+    short: "WMsysID"
+    org: "Foundation Future Industries, Inc."
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.25700"
+      project: "https://wenxichen2746.github.io/WMsysID/"
+    features: {action: true, closedloop: true}
+    tags: ["系统辨识", "可微世界模型", "人形机器人", "在线适应"]
+    note: "用可微世界模型回放真机动作，根据多步预测误差在线估计动力学参数并反馈给控制策略。人形机器人 MK1 搬箱时，在停步指令后的第 2–8 秒内，同一策略用固定参数中点时有 32.2% 的时间仍在迈步，改用在线估计值后降至 19.0%。负载估计需要 1–3 分钟才能收敛。"
+    note_en: "Replays real robot actions in a differentiable world model and uses multi-step prediction errors to estimate dynamics parameters online for the controller. On the MK1 humanoid carrying a crate, replacing fixed parameter midpoints with online estimates for the same policy reduced the fraction of time spent stepping 2–8 seconds after a stop command from 32.2% to 19.0%. Payload estimates took 1–3 minutes to converge."
+
+  - title: "TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning"
+    short: "TrustIntervene"
+    org: "中南大学 / 南洋理工大学 / 南京大学"
+    org_en: "Central South University / Nanyang Technological University / Nanjing University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.26920"
+      project: "https://liuzeyi25.github.io/TrustIntervene-website/"
+    features: {action: true, closedloop: true}
+    tags: ["真机强化学习", "人工干预", "动作筛选", "任务进度预测"]
+    note: "RoleWorld 预测纠偏动作能否推进任务或使夹爪与物体或物体与目标的相对位置更接近示范。在 6 项 Franka 真机任务上，相比 UniIntervene，平均成功率从 89.6% 提高到 93.8%，训练中由人接管的步数占比从 22.6% 降至 13.6%。模型只筛选第一级纠偏动作，按示范执行的备用动作未经筛选。"
+    note_en: "RoleWorld screens corrections for predicted task progress or a closer match to demonstrated gripper–object or object–target positions. Across 6 tasks on a real Franka arm, mean success rose from 89.6% with UniIntervene to 93.8%, while the share of training steps under human control fell from 22.6% to 13.6%. The model screens only first-stage corrections. Demonstration-based fallback actions bypass this check."
+
+  - title: "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators"
+    short: "TwinTrial"
+    org: "浙江大学 / 蚂蚁集团 / 上海交通大学 / 南京大学 / 香港大学"
+    org_en: "Zhejiang University / Ant Group / Shanghai Jiao Tong University / Nanjing University / The University of Hong Kong"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.26425"
+    features: {action: true, closedloop: true}
+    tags: ["策略评测", "成败判定", "真机对照", "闭环评测"]
+    note: "将 419 次 Franka 真机试验与从相同初始画面开始的 30 秒闭环模拟逐次配对，策略根据生成画面选择下一步动作。Ego-100k 正确排出了 3 个策略的总体名次，但逐次成败判定与真机仅有 52.3% 一致。同一摆放下重复真机试验的一致率为 71.4%。评测限于单一机器人平台。"
+    note_en: "Pairs 419 real Franka trials with 30-second closed-loop simulations starting from the same initial images. The policies choose actions from generated observations. Ego-100k ranked all 3 policies correctly overall, yet its success or failure verdicts matched the real outcomes on only 52.3% of trials. Repeated real trials with the same object placement agreed 71.4% of the time. Evaluation covered a single robot platform."
+
+  - title: "Sampling-based Model Predictive Control over Latent World Models for Interaction-Aware Planning"
+    short: "WM-MPPI"
+    org: "代尔夫特理工大学 / 萨拉戈萨大学"
+    org_en: "Delft University of Technology / University of Zaragoza"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.26579"
+    features: {action: true, closedloop: true}
+    tags: ["模型预测控制", "潜在动力学", "移动操作", "接触规划"]
+    note: "用同一个潜在世界模型预测候选动作下机器人和箱体的运动，按任务更换代价函数，每执行一步就根据观测重新规划。在仿真中，要求底盘与箱体保持间距时，机械臂到达目标的成功率为 68.3%，IQL 为 22.7%。推箱时，平均终点误差更小（0.225 米对 0.437 米），成功率略低（35.0% 对 35.7%）。"
+    note_en: "Reuses one latent world model to predict robot and box motion under candidate actions, changes the cost function by task and replans from observations after each step. In simulation, reaching the target while keeping the base clear of the box succeeded in 68.3% of trials versus 22.7% for IQL. For pushing, mean final box error was smaller (0.225 m vs. 0.437 m), but success was slightly lower (35.0% vs. 35.7%)."

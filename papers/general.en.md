@@ -4,14 +4,14 @@
 
 [Back to the guide](../README.en.md) · [简体中文](general.md)
 
-📊 **119** papers collected | Last updated: 2026-12-17
+📊 **120** papers collected | Last updated: 2026-12-19
 
 ## Browse by research question
 
 | Topic | Research question | Papers |
 | :--- | :--- | ---: |
 | [Games and multi-agent interaction](#games-and-multi-agent-interaction) | How can players and agents interact in a shared world? | 18 |
-| [Real-time generation and control](#real-time-generation-and-control) | How can a model respond to key presses, camera motion and other inputs with low latency? | 17 |
+| [Real-time generation and control](#real-time-generation-and-control) | How can a model respond to key presses, camera motion and other inputs with low latency? | 18 |
 | [Long rollouts and memory](#long-rollouts-and-memory) | How can models maintain a consistent scene and remember objects that leave the frame? | 20 |
 | [General representations and learning](#general-representations-and-learning) | How can world models transfer across tasks and environments? | 23 |
 | [Physics and causality](#physics-and-causality) | How can models predict motion and distinguish the effects of different interventions? | 16 |
@@ -48,6 +48,7 @@
 
 | Paper | Publication | Organization | Capabilities | Links | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Characterizing Responsiveness in Interactive World Model Serving** | arXiv (2026-12) | KAIST | 🎮 ⚡ | [Paper](https://arxiv.org/abs/2612.25931) | Measures 4 interactive world models, separating frame rate from action-to-frame latency. For LingBot-World 2.0 at 464×832, the targets were 16 FPS and a latency bound of 1 second from an applied input to its first available frame. Reducing latent frames per chunk from 4 to 2 cut the required H100 count from 4 to 2. Latency excludes encoding, transfer and display. Visual quality at nondefault chunk sizes was not evaluated. |
 | **Waypoint-2**: A Separable Causal Video World Model for Real-Time Streaming on Consumer Devices | arXiv (2026-12) | Overworld | 🎮 ⚡ | [Paper](https://arxiv.org/abs/2612.08135) \| [Project](https://over.world/waypoint-2) | Encodes history once per frame and iteratively denoises with a shallow decoder. On one RTX 5090, 720p generation reaches 74.62 FPS including decoding. Mouse input and estimated camera rotation correlate at 0.87 on held-out footage, versus Waypoint-1.5 at 0.64. Quantitative control evaluation is limited to 4-second clips. |
 | **ABot-World-0.5**: Reliable Physical Intelligence via Scaling | arXiv (2026-12) | Amap ABot-World Team | 🎮 ⚡ | [Paper](https://arxiv.org/abs/2612.05986) \| [Project](https://amap-cvlab.github.io/ABot-World/) \| [Code](https://github.com/amap-cvlab/ABot-World) \| [Demo](https://abot-world.amap.com/) | Generates future scenes from frame-level controls and time-localized event prompts. On one RTX 5090 at 1280×704, Iris with LightVAE reaches 21.05 FPS versus 15.60 FPS for the original model. Steady-state throughput excludes transmission and display. A vision-language model judges physical consistency. |
 | **ShowNow**: Fine-Grained Speculative Streaming for Responsive World Models | arXiv (2026-11) | Show Lab, National University of Singapore | 🎮 ⚡ | [Paper](https://arxiv.org/abs/2611.34693) \| [Code](https://github.com/showlab/ShowNow) | Uses single-latent commitment, shared-history trees and advance multi-future generation to reduce interaction latency. A 5B model sustains 16FPS at 864×480 on one H100 while preparing eight action futures. Complete ViZDoom deployment median input-to-display latency drops from 620 to 208ms, with block size and runtime also differing; matched-student restart empty-display ticks fall from 1.56% to 0.09%. One-minute rollouts exhibit drift; evaluation covers eight mutually exclusive discrete actions and scripted inputs. |

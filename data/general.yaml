@@ -1705,3 +1705,16 @@ papers:
     tags: ["物理仿真", "环境反作用力", "感觉反馈", "跨介质泛化"]
     note: "固定运动控制器，学习环境作用力和感觉反馈并接入物理仿真。在未见介质的 60 秒闭环运动测试中，训练介质从 3 种增至 7 种后，线虫速度相对原仿真器的误差从 18.40 降至 0.76 微米/秒。力的监督来自仿真，尚难处理持续尾流等依赖历史的效应。"
     note_en: "Learns environmental forces and sensory feedback for physics simulation with fixed motor controllers. In a 60-second closed-loop test on an unseen medium, expanding training from 3 to 7 media reduced worm speed error relative to the native simulator from 18.40 to 0.76 micrometers per second. Force supervision is synthetic, and history-dependent effects such as persistent wakes remain a challenge."
+
+  - title: "Characterizing Responsiveness in Interactive World Model Serving"
+    org: "韩国科学技术院"
+    org_en: "KAIST"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.25931"
+    features: {action: true, realtime: true}
+    tags: ["动作响应延迟", "分块生成", "推理吞吐量", "多卡推理"]
+    note: "实测 4 个交互世界模型，区分视频帧率与动作到首帧的延迟。以 LingBot-World 2.0（464×832）为例，目标是达到 16 FPS，并将有效输入到首帧可用的延迟上界控制在 1 秒内。每块潜帧数从 4 减至 2 后，所需 H100 从 4 张减至 2 张。延迟不含编码、传输和显示，未评估改变分块后的画质。"
+    note_en: "Measures 4 interactive world models, separating frame rate from action-to-frame latency. For LingBot-World 2.0 at 464×832, the targets were 16 FPS and a latency bound of 1 second from an applied input to its first available frame. Reducing latent frames per chunk from 4 to 2 cut the required H100 count from 4 to 2. Latency excludes encoding, transfer and display. Visual quality at nondefault chunk sizes was not evaluated."

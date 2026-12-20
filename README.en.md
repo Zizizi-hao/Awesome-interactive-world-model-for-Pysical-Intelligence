@@ -6,13 +6,13 @@
 
 > Interactive world models for autonomous driving and embodied AI
 
-📊 **670** papers collected | Last updated: 2026-12-17 · **[Search the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en)**
+📊 **675** papers collected | Last updated: 2026-12-19 · **[Search the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en)**
 
 | Reading guide | Full catalogue | Start here | Recent pick |
 | :--- | :--- | :--- | :--- |
 | [Autonomous Driving](#autonomous-driving) | [Browse all 165 papers](papers/driving.en.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
-| [Embodied AI](#embodied-ai) | [Browse all 386 papers](papers/embodied.en.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
-| [General / Game](#general--game) | [Browse all 119 papers](papers/general.en.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
+| [Embodied AI](#embodied-ai) | [Browse all 390 papers](papers/embodied.en.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
+| [General / Game](#general--game) | [Browse all 120 papers](papers/general.en.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
 
 ## Selected papers by year
 
@@ -64,7 +64,7 @@ World models learn dynamic representations of their environments to predict and 
 - **[CheckVLA](https://arxiv.org/abs/2607.26789)** (2026) · Compare predicted and observed states to decide when to revise pending commands.
 - **[LinearEWM](https://arxiv.org/abs/2612.10559)** (2026) · Predict three camera views from dual-arm actions and feed the observations back into policy training.
 
-**[Browse all 386 papers](papers/embodied.en.md)** · [World-action models](papers/embodied.en.md#world-action-models) · [Embodied simulation and video prediction](papers/embodied.en.md#embodied-simulation-and-video-prediction) · [Predictive control and planning](papers/embodied.en.md#predictive-control-and-planning) · [Latent dynamics and representations](papers/embodied.en.md#latent-dynamics-and-representations) · [Policy learning and transfer](papers/embodied.en.md#policy-learning-and-transfer) · [Contact and physical interaction](papers/embodied.en.md#contact-and-physical-interaction) · [Navigation and locomotion](papers/embodied.en.md#navigation-and-locomotion) · [Evaluation and surveys](papers/embodied.en.md#evaluation-and-surveys)
+**[Browse all 390 papers](papers/embodied.en.md)** · [World-action models](papers/embodied.en.md#world-action-models) · [Embodied simulation and video prediction](papers/embodied.en.md#embodied-simulation-and-video-prediction) · [Predictive control and planning](papers/embodied.en.md#predictive-control-and-planning) · [Latent dynamics and representations](papers/embodied.en.md#latent-dynamics-and-representations) · [Policy learning and transfer](papers/embodied.en.md#policy-learning-and-transfer) · [Contact and physical interaction](papers/embodied.en.md#contact-and-physical-interaction) · [Navigation and locomotion](papers/embodied.en.md#navigation-and-locomotion) · [Evaluation and surveys](papers/embodied.en.md#evaluation-and-surveys)
 
 ## General / Game
 
@@ -76,7 +76,7 @@ World models learn dynamic representations of their environments to predict and 
 - **[Beyond Pixels](https://arxiv.org/abs/2612.07837)** (2026) · With game state prediction separated from rendering, can a policy trained on predicted states touch the ball within 3 seconds in RocketSim?
 - **[Waypoint-2](https://arxiv.org/abs/2612.08135)** (2026) · Separate history encoding from frame denoising and compare throughput with mouse responsiveness.
 
-**[Browse all 119 papers](papers/general.en.md)** · [Games and multi-agent interaction](papers/general.en.md#games-and-multi-agent-interaction) · [Real-time generation and control](papers/general.en.md#real-time-generation-and-control) · [Long rollouts and memory](papers/general.en.md#long-rollouts-and-memory) · [General representations and learning](papers/general.en.md#general-representations-and-learning) · [Physics and causality](papers/general.en.md#physics-and-causality) · [Evaluation and diagnostics](papers/general.en.md#evaluation-and-diagnostics)
+**[Browse all 120 papers](papers/general.en.md)** · [Games and multi-agent interaction](papers/general.en.md#games-and-multi-agent-interaction) · [Real-time generation and control](papers/general.en.md#real-time-generation-and-control) · [Long rollouts and memory](papers/general.en.md#long-rollouts-and-memory) · [General representations and learning](papers/general.en.md#general-representations-and-learning) · [Physics and causality](papers/general.en.md#physics-and-causality) · [Evaluation and diagnostics](papers/general.en.md#evaluation-and-diagnostics)
 
 ## Offline search
 

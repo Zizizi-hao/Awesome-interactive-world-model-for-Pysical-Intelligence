@@ -4,14 +4,14 @@
 
 [返回首页](../README.md) · [English](general.en.md)
 
-📊 共收录 **119** 篇工作 ｜ 最后更新：2026-12-17
+📊 共收录 **120** 篇工作 ｜ 最后更新：2026-12-19
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
 | [游戏与多智能体](#游戏与多智能体) | 如何让玩家和多个智能体在同一世界中交互？ | 18 |
-| [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 17 |
+| [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 18 |
 | [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 20 |
 | [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 23 |
 | [物理与因果建模](#物理与因果建模) | 如何预测物体运动，并区分不同干预带来的物理后果？ | 16 |
@@ -48,6 +48,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Characterizing Responsiveness in Interactive World Model Serving** | arXiv (2026-12) | 韩国科学技术院 | 🎮 ⚡ | [论文](https://arxiv.org/abs/2612.25931) | 实测 4 个交互世界模型，区分视频帧率与动作到首帧的延迟。以 LingBot-World 2.0（464×832）为例，目标是达到 16 FPS，并将有效输入到首帧可用的延迟上界控制在 1 秒内。每块潜帧数从 4 减至 2 后，所需 H100 从 4 张减至 2 张。延迟不含编码、传输和显示，未评估改变分块后的画质。 |
 | **Waypoint-2**: A Separable Causal Video World Model for Real-Time Streaming on Consumer Devices | arXiv (2026-12) | Overworld | 🎮 ⚡ | [论文](https://arxiv.org/abs/2612.08135) \| [项目](https://over.world/waypoint-2) | 每帧编码一次历史并用浅层解码器迭代去噪。单 RTX 5090 生成 720p 视频含解码达到 74.62 FPS。留出录像的鼠标与估计相机旋转相关性为 0.87，Waypoint-1.5 为 0.64。量化控制限于 4 秒录像。 |
 | **ABot-World-0.5**: Reliable Physical Intelligence via Scaling | arXiv (2026-12) | 高德 ABot-World 团队 | 🎮 ⚡ | [论文](https://arxiv.org/abs/2612.05986) \| [项目](https://amap-cvlab.github.io/ABot-World/) \| [代码](https://github.com/amap-cvlab/ABot-World) \| [演示](https://abot-world.amap.com/) | 按逐帧控制和分时段事件提示生成后续场景。Iris 搭配 LightVAE 在单张 RTX 5090 上以 1280×704 达到 21.05 FPS，原版为 15.60 FPS。稳态吞吐量不含传输和显示，物理一致性由视觉语言模型评分。 |
 | **ShowNow**: Fine-Grained Speculative Streaming for Responsive World Models | arXiv (2026-11) | 新加坡国立大学 Show Lab | 🎮 ⚡ | [论文](https://arxiv.org/abs/2611.34693) \| [代码](https://github.com/showlab/ShowNow) | 以单潜帧提交、共享历史树和多未来预计算降低交互延迟；5B模型在单H100上以864×480持续16FPS并准备8种动作未来。ViZDoom完整部署中位输入至显示延迟620→208ms，但模型块长及运行时也不同；匹配学生的重启空显示tick为1.56%→0.09%。一分钟生成存在漂移，仅验证8种互斥离散动作和脚本输入。 |
