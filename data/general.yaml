@@ -1718,3 +1718,35 @@ papers:
     tags: ["动作响应延迟", "分块生成", "推理吞吐量", "多卡推理"]
     note: "实测 4 个交互世界模型，区分视频帧率与动作到首帧的延迟。以 LingBot-World 2.0（464×832）为例，目标是达到 16 FPS，并将有效输入到首帧可用的延迟上界控制在 1 秒内。每块潜帧数从 4 减至 2 后，所需 H100 从 4 张减至 2 张。延迟不含编码、传输和显示，未评估改变分块后的画质。"
     note_en: "Measures 4 interactive world models, separating frame rate from action-to-frame latency. For LingBot-World 2.0 at 464×832, the targets were 16 FPS and a latency bound of 1 second from an applied input to its first available frame. Reducing latent frames per chunk from 4 to 2 cut the required H100 count from 4 to 2. Latency excludes encoding, transfer and display. Visual quality at nondefault chunk sizes was not evaluated."
+
+  - title: "Control-Aware Tokenization for Video World Models of Physical Interaction"
+    short: "CAT"
+    org: "佐治亚理工学院"
+    org_en: "Georgia Institute of Technology"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.28335"
+      project: "https://xavihart.github.io/CAT/"
+      code: "https://github.com/xavihart/CAT"
+    features: {action: true}
+    tags: ["视频分词", "动作条件预测", "物理交互", "表征学习"]
+    note: "先结合重建损失与动作条件预测损失调整图像编解码器，再冻结编码器微调解码器，最后训练视频世界模型。与训练预算匹配的重建基线相比，3 个种子配对计算的平均预测 PSNR 在机械臂场景提高 1.30 dB，在推沙场景仅提高 0.01 dB。分布外优势不稳定，未验证闭环控制。"
+    note_en: "Trains the image autoencoder with reconstruction and action-conditioned prediction losses, then freezes the encoder and refines the decoder before training the video world model. Against a compute-matched reconstruction baseline, paired rollout PSNR gains over 3 seeds averaged 1.30 dB for robot arm motion and only 0.01 dB for sand pushing. Gains were inconsistent out of distribution. Closed-loop control was not tested."
+
+  - title: "LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models"
+    short: "LotusTea-Bench"
+    org: "EvoPhys AI / 中国人民大学 / 北京大学 / 清华大学 / 北京理工大学 / 电子科技大学 / 北京航空航天大学"
+    org_en: "EvoPhys AI / Renmin University of China / Peking University / Tsinghua University / Beijing Institute of Technology / University of Electronic Science and Technology of China / Beihang University"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.28941"
+      project: "https://evophys.com/lotustea/"
+      code: "https://github.com/EvoPhys-AI/LotusTea"
+    features: {action: true}
+    tags: ["交互记忆", "状态恢复", "视频评测", "遮挡"]
+    note: "在 53 类任务的 1,947 个样例上，先检查目标是否可见、交互是否符合物理规律，再评估物体数量、外观和空间关系能否恢复。按任务内历史时长分组，GE-SIM 在通过前置检查的样例上，记忆分从最短组的 73.54 降至最长组的 56.90。各组样例不同，无法单独归因于时长。"
+    note_en: "Across 53 task categories with 1,947 instances, the benchmark checks target visibility and interaction physics before scoring recovery of object counts, appearance and spatial relations. Grouping histories by duration within each task, GE-SIM scored 73.54 on the shortest histories and 56.90 on the longest among cases passing both checks. The groups contain different cases, so the effect of duration cannot be isolated."

@@ -2305,3 +2305,59 @@ papers:
     tags: ["多智能体交互", "多视角生成", "相机与激光雷达", "闭环仿真"]
     note: "交通智能体根据自车动作调整行为，模型联合生成 10 路相机画面和 4 路激光雷达数据，供 Apollo Go 自动驾驶系统做下一步决策。在常规仿真集上，用响应式智能体替代固定轨迹回放后，无碰撞完成的场景占比从 92.32% 升至 98.94%。这一对照仅反映仿真中交通参与者的响应对结果的影响，不能据此推断实车安全性提升。"
     note_en: "Traffic agents react to ego actions, and the model jointly generates 10 camera views and 4 LiDAR streams for the Apollo Go autonomy stack to make its next decision. On the nominal simulation set, replacing fixed trajectory replay with reactive agents raised the share of scenes completed without a collision from 92.32% to 98.94%. This comparison measures the effect of traffic responses in simulation and does not establish a real-world safety gain."
+
+  - title: "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies"
+    short: "DangerWorld for Safer Policy"
+    org: "NVIDIA / 多伦多大学 / Vector Institute / 哈佛大学 / 约翰斯·霍普金斯大学 / 斯坦福大学"
+    org_en: "NVIDIA / University of Toronto / Vector Institute / Harvard University / Johns Hopkins University / Stanford University"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.29367"
+      project: "https://zsh2000.github.io/dangerworld/"
+    features: {action: true, closedloop: true}
+    tags: ["危险场景生成", "反事实轨迹", "策略微调", "闭环评测"]
+    note: "按自车动作和安全标签生成险情视频，配上反事实避险轨迹微调驾驶策略。在 292 个 AlpaSim 闭环场景中，DriveVLA-W0 未发生责任碰撞且未驶离道路的有效场景占比从 60.3% 升至 72.3%，归一化行驶进度从 0.765 降至 0.751。尚未验证实车收益。"
+    note_en: "Generates hazardous driving videos conditioned on ego actions and safety labels, then pairs them with counterfactual avoidance trajectories for policy fine-tuning. Across 292 closed-loop AlpaSim scenes, the share of valid scenes in which DriveVLA-W0 avoided both at-fault collisions and road departures rose from 60.3% to 72.3%. Normalized progress fell from 0.765 to 0.751. On-road gains remain unverified."
+
+  - title: "UniPLM: Unified Physical Language Model for Autonomous Driving"
+    short: "UniPLM"
+    org: "浙江大学 / Udeer.AI"
+    org_en: "Zhejiang University / Udeer.AI"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.28074"
+    features: {}
+    tags: ["未来帧预测", "轨迹规划", "动力学先验", "多视角感知"]
+    note: "将未来帧预测学到的动态特征用于规划。NAVSIM 消融中，在已有几何交叉注意力的规划器上加入世界模型先验，PDMS 从 87.8 升至 89.2，进一步改进时空细节后达到 89.7。评测中的周车不响应自车，生成超过 4 秒时远景几何出现漂移。"
+    note_en: "Transfers features learned through future-frame prediction to planning. In a NAVSIM ablation, adding world model priors to a planner with geometry-aware cross-attention raised PDMS from 87.8 to 89.2. Further spatiotemporal refinement brought it to 89.7. Other vehicles did not react to the ego vehicle during evaluation, and distant geometry drifted in generations longer than 4 seconds."
+
+  - title: "End-to-End Driving via Decoupled Camera-LiDAR World Modeling"
+    short: "ClearDrive"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.28093"
+    features: {}
+    tags: ["动态占用预测", "相机与激光雷达", "轨迹评分", "辅助监督"]
+    note: "训练时用未来动态占用监督共享鸟瞰图特征，推理时移除预测头，由独立的激光雷达地图惩罚受阻轨迹。固定随机种子的 NAVSIM navtest 消融中，加入占用监督后 PDMS 从 89.44 升至 89.68，碰撞数从 146 降至 120。仅在非响应式仿真中验证。"
+    note_en: "Uses future dynamic occupancy to supervise shared bird’s-eye-view features during training. At inference, it removes the prediction head and penalizes obstructed trajectories using a separate LiDAR map. In a matched-seed NAVSIM navtest ablation, occupancy supervision raised PDMS from 89.44 to 89.68 and reduced collisions from 146 to 120. Evaluation used only non-reactive simulation."
+
+  - title: "Offline Abstract World Model for Autonomous Racing from LiDAR"
+    short: "OPOSM + CEM"
+    org: "阿尔及尔国立高等计算机学院（ESI）"
+    org_en: "École Nationale Supérieure d’Informatique (ESI), Algiers"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2612.27239"
+      code: "https://github.com/aymen-000/Dream2Drive"
+    features: {action: true, closedloop: true}
+    tags: ["自动驾驶赛车", "激光雷达", "技能规划", "交叉熵方法"]
+    note: "从离线驾驶数据学习执行不同技能后的激光雷达观测，用交叉熵方法选取技能，每执行一个技能就重新观测和规划。在 F1TENTH 仿真的 19 条未见赛道上，完赛率为 82.5%（47/57），离线 IQL 为 66.7%（38/57）。每种方法只测试了一个检查点，未做实车验证。"
+    note_en: "Learns to predict future LiDAR scans under different skills from offline driving data. The cross-entropy method selects a skill, then the planner observes and replans after execution. In F1TENTH simulation across 19 unseen tracks, lap completion was 82.5% (47/57) versus 66.7% (38/57) for offline IQL. Each method used a single checkpoint. No physical vehicle was tested."

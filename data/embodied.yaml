@@ -5566,3 +5566,152 @@ papers:
     tags: ["模型预测控制", "潜在动力学", "移动操作", "接触规划"]
     note: "用同一个潜在世界模型预测候选动作下机器人和箱体的运动，按任务更换代价函数，每执行一步就根据观测重新规划。在仿真中，要求底盘与箱体保持间距时，机械臂到达目标的成功率为 68.3%，IQL 为 22.7%。推箱时，平均终点误差更小（0.225 米对 0.437 米），成功率略低（35.0% 对 35.7%）。"
     note_en: "Reuses one latent world model to predict robot and box motion under candidate actions, changes the cost function by task and replans from observations after each step. In simulation, reaching the target while keeping the base clear of the box succeeded in 68.3% of trials versus 22.7% for IQL. For pushing, mean final box error was smaller (0.225 m vs. 0.437 m), but success was slightly lower (35.0% vs. 35.7%)."
+
+  - title: "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction"
+    short: "Pelican-Sim 2.0"
+    org: "北京人形机器人创新中心（X-Humanoid）WFM 系统组"
+    org_en: "WFM System Group, Beijing Innovation Center of Humanoid Robotics (X-Humanoid)"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.28983"
+      project: "https://zoushilong1024.github.io/Pelican-Sim2.0/"
+    features: {action: true, longhorizon: true}
+    tags: ["移动操作", "视频预测", "关键帧检索", "长时一致性"]
+    note: "分别建模底盘运动和局部操作，检索早期关键帧以恢复场景细节。在 WorldOracle 的 AgiBot G2 完整轨迹评测中，Long 赛道的单视角综合分为 69.74，GE-Sim 2.0 为 62.57。Policy 赛道回放预先记录的动作，未验证策略根据生成观测重新决策。"
+    note_en: "Models base motion and local manipulation separately and retrieves earlier keyframes to recover scene details. On full AgiBot G2 episodes in the WorldOracle Long track, the single-view score was 69.74 versus GE-Sim 2.0’s 62.57. The Policy track replays recorded actions and does not test policies making new decisions from generated observations."
+
+  - title: "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation"
+    short: "ToyBlocks"
+    org: "艾伦人工智能研究所 / 纽伦堡工业大学 / 斯坦福大学 / 加州大学圣迭戈分校 / 宾夕法尼亚大学 / 布朗大学 / 韩国科学技术院 / 新加坡国立大学 / 华盛顿大学 / 柏林工业大学 / 多伦多大学"
+    org_en: "Allen Institute for AI / Technische Universität Nürnberg / Stanford University / University of California San Diego / University of Pennsylvania / Brown University / KAIST / National University of Singapore / University of Washington / Technische Universität Berlin / University of Toronto"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.27334"
+      project: "https://allenai.github.io/ToyBlocks/"
+      code: "https://github.com/allenai/ToyBlocks"
+    features: {action: true}
+    tags: ["仿真评测", "动作条件预测", "积木操作", "数据增强"]
+    note: "从相同首帧和动作序列出发，用仿真真值检验世界模型能否预测积木操作的结果。在留出区域的 4 项任务中，Wan 2.2 对完整轨迹的平均成败判定准确率为 87%，LeWM 为 52%。加入该区域的 Wan 生成轨迹后，ManiFlow 在 3 项任务上的平均成功率从 19.3% 升至 74.0%。只用一个训练种子，评测起点包含在生成数据中。"
+    note_en: "Uses simulator ground truth to test world models on block manipulation given the same initial frames and actions. Across 4 tasks in the held-out region, Wan 2.2 predicted full trajectory outcomes with 87% mean accuracy versus 52% for LeWM. Adding Wan rollouts from that region raised mean ManiFlow success across 3 tasks from 19.3% to 74.0%. Policies used one training seed, and evaluation starts were included in the generated data."
+
+  - title: "Decoupled Latent Dynamics for Reconstruction-Free World Models"
+    short: "DeWM"
+    org: "中山大学 / 香港中文大学（深圳） / 西安电子科技大学广州研究院 / Sunnymist World"
+    org_en: "Sun Yat-sen University / The Chinese University of Hong Kong, Shenzhen / Guangzhou Institute of Technology, Xidian University / Sunnymist World"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.28582"
+    features: {action: true}
+    tags: ["潜在动力学", "表征解耦", "无重建学习", "目标条件规划"]
+    note: "分别预测任务进展和局部空间细节，前者更重视演化过程，后者更重视预测终点。使用相同的交叉熵规划器时，7 项仿真任务的平均成功率为 76.05%，Sub-JEPA 为 71.71%。在 Push-T 上互换两支的训练目标权重后，成功率从 93.67% 降至 45.67%。未验证真机控制。"
+    note_en: "Predicts task progress and local spatial detail separately, emphasizing the transition path for the former and the endpoint for the latter. With the same cross-entropy planner, mean success across 7 simulated tasks was 76.05% versus 71.71% for Sub-JEPA. Swapping the loss priorities of the branches reduced Push-T success from 93.67% to 45.67%. Hardware control was not tested."
+
+  - title: "RoboForcing: Streaming Action-Conditioned World Models across Embodiments"
+    short: "RoboForcing"
+    org: "Riemann Dynamics / NTU / 上海交通大学 / 中国科学技术大学 / 香港中文大学 / 清华大学"
+    org_en: "Riemann Dynamics / NTU / Shanghai Jiao Tong University / University of Science and Technology of China / The Chinese University of Hong Kong / Tsinghua University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.28590"
+      project: "https://unia0735.github.io/roboforcing/"
+      code: "https://github.com/UNIA0735/roboforcing-code"
+    features: {action: true}
+    tags: ["跨本体视频预测", "关键点轨迹", "因果生成", "蒸馏"]
+    note: "用手部和夹爪的二维关键点轨迹控制分块视频生成。在 99 个留出样例上，4 步蒸馏模型相对 40 步因果教师的逐例全帧 PSNR 增益中位数为 0.45 dB，其中 63 个样例改善。每段预测 80 帧，24 FPS 是视频采样率，未报告实测生成吞吐量。"
+    note_en: "Conditions chunked video generation on projected hand and gripper keypoint trajectories. Across 99 held-out cases, the 4-step distilled model outperformed its 40-step causal teacher by a median of 0.45 dB in full-frame PSNR, improving on 63 cases. Each rollout predicts 80 frames. The 24 FPS figure is the video sampling rate. Generation throughput was not reported."
+
+  - title: "PhyState: From RGB to Physics-Grounded 4D Latent World Models"
+    short: "PhyState"
+    org: "Stability AI / 伊利诺伊大学厄巴纳-香槟分校"
+    org_en: "Stability AI / University of Illinois Urbana-Champaign"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.28870"
+      project: "https://phystate.github.io/"
+      code: "https://github.com/yuqunw/PhyState"
+    features: {action: true, closedloop: true}
+    tags: ["三维点轨迹", "物理表征", "绳索操作", "模型预测控制"]
+    note: "从单帧 RGB 和候选夹爪轨迹预测物体三维点运动，用于真机摆绳时反复观测和规划。在筛选后的 PointWorld-DROID 上预测 10 帧，整体点误差与使用 RGB-D 的 PointWorld-L 同为 1.30 厘米，但运动点误差较大（1.91 对 1.71 厘米）。"
+    note_en: "Predicts the motion of object points in three dimensions from a single RGB image and candidate gripper trajectories, replanning from fresh observations for real-robot rope shaping. Over 10 frames on the filtered PointWorld-DROID set, overall point error matched RGB-D PointWorld-L at 1.30 cm, but error on moving points was higher (1.91 vs. 1.71 cm)."
+
+  - title: "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning"
+    short: "MEO-WM"
+    org: "Meta Reality Labs / 密歇根大学"
+    org_en: "Meta Reality Labs / University of Michigan"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.29441"
+    features: {action: true, closedloop: true}
+    tags: ["多视角预测", "视觉规划", "抓取", "动态视角加权"]
+    note: "预测候选动作下左右相机和腕部相机的未来特征，执行首步后根据新观测重规划。在 200 个随机仿真场景中，抓取成功率从单视角 V-JEPA-AC 的 13% 升至 61.5%。真机将六角销对准孔位后释放，两种方法分别成功 0/10 和 8/10 次。"
+    note_en: "Predicts future features for left, right and wrist cameras under candidate actions and replans after the first step. Across 200 randomized simulated scenes, grasp success rose from 13% with single-view V-JEPA-AC to 61.5% with MEO-WM. On a real robot aligning and releasing a hexagonal peg over a hole, the methods succeeded in 0/10 and 8/10 trials, respectively."
+
+  - title: "Imitative Autonomous Play for Robotic World Model Data Collection"
+    short: "IAP"
+    org: "伊利诺伊大学厄巴纳-香槟分校 / 斯坦福大学 / XDOF"
+    org_en: "University of Illinois Urbana-Champaign / Stanford University / XDOF"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.29261"
+      project: "https://ajzhai.github.io/imitative-auto-play/"
+      code: "https://github.com/ajzhai/imitative-auto-play"
+    features: {action: true}
+    tags: ["自主探索", "数据采集", "视觉预测", "遥操作"]
+    note: "用模仿人类探索行为的机器人收集数据，训练动作条件预测模型。在真机搅拌任务上，把 2 小时遥操作数据换成 1 小时遥操作和 1 小时自主探索数据，策略轨迹的预测 FVD 从 369.08 降至 338.23。规划收益因任务而异，仿真移瓶时混合数据组落后于等时长的纯人工组。"
+    note_en: "Collects data with a robot that imitates human play to train an action-conditioned predictor. On real stirring policy trajectories, replacing 2 hours of teleoperation with 1 hour of teleoperation and 1 hour of autonomous play reduced prediction FVD from 369.08 to 338.23. Planning gains varied by task. On simulated bottle manipulation, mixed data underperformed an equal duration of human data."
+
+  - title: "Multiple Shooting for Gradient-Based Planning with World Models"
+    short: "PALM"
+    org: "纽约大学 / AMI Labs"
+    org_en: "New York University / AMI Labs"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.27954"
+    features: {action: true}
+    tags: ["多重打靶法", "梯度规划", "潜在状态优化", "开环评测"]
+    note: "同时优化动作与中间潜在状态，用世界模型约束相邻轨迹段的衔接。在 Wall 穿门任务上，跨距离平均成功率为 85.6%，高于单次打靶梯度法的 61.7%，低于交叉熵方法的 97.4%。在 PushT 上为 37.6%，低于单次打靶的 40.3%。仿真中一次性开环执行。"
+    note_en: "Jointly optimizes actions and intermediate latent states, using the world model to enforce continuity between segments. Mean success across Wall crossing distances was 85.6%, above single-shooting gradient optimization at 61.7% and below the cross-entropy method at 97.4%. On PushT it reached 37.6% versus 40.3% for single shooting. Plans were executed open loop in simulation."
+
+  - title: "PianoDream: Sample-Efficient Dexterous Piano Playing through Differentiable World Models"
+    short: "PianoDream"
+    org: "清华大学 / Manifold AI"
+    org_en: "Tsinghua University / Manifold AI"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.28310"
+    features: {action: true, closedloop: true}
+    tags: ["灵巧操作", "双手控制", "可微世界模型", "策略梯度"]
+    note: "用与曲谱无关的可微世界模型预测手指和琴键的短期运动，通过预测奖励的梯度训练双手策略。预训练步数同为 3,072,000 步时，在 10 首留出曲目上的零样本平均逐帧 F1 为 0.516，DroQ 为 0.270。仅在 RoboPianist 仿真中验证，依赖模拟器提供的物理状态。"
+    note_en: "Trains a bimanual policy with reward gradients through short predictions of hand and key motion from a score-independent differentiable world model. After the same 3,072,000 pretraining steps, zero-shot performance on 10 held-out pieces averaged a frame F1 of 0.516 versus 0.270 for DroQ. Evaluation was confined to RoboPianist and relied on simulator state."
+
+  - title: "CoWM: Budget-Adaptive Latent Planning with Action-Coherent World Model"
+    short: "CoWM"
+    org: "中山大学 / Sunnymist World"
+    org_en: "Sun Yat-sen University / Sunnymist World"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.28519"
+    features: {action: true, closedloop: true}
+    tags: ["潜在空间规划", "候选动作筛选", "推理预算", "目标条件控制"]
+    note: "用同一扩散 Transformer 提出动作并预测后果，可按推理预算直接执行或并行筛选候选序列。在 4 项标准仿真任务上，筛选使平均成功率从 94.08% 升至 98.25%，在 4 项扩展任务上从 59.00% 升至 64.92%。每执行 25 步才更新计划，每回合最多规划两次。"
+    note_en: "Uses one diffusion Transformer to propose actions and predict outcomes, allowing direct execution or parallel candidate selection as compute permits. On 4 standard simulated tasks, selection raised mean success from 94.08% to 98.25%. On 4 extended tasks it rose from 59.00% to 64.92%. Plans refresh after 25 actions, with at most two planning calls per episode."

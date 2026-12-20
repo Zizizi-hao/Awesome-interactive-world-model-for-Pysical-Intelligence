@@ -4,7 +4,7 @@
 
 [返回首页](../README.md) · [English](driving.en.md)
 
-📊 共收录 **165** 篇工作 ｜ 最后更新：2026-12-19
+📊 共收录 **169** 篇工作 ｜ 最后更新：2026-12-20
 
 ## 按研究问题浏览
 
@@ -12,9 +12,9 @@
 | :--- | :--- | ---: |
 | [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 23 |
 | [闭环仿真](#闭环仿真) | 如何让仿真环境中的车辆和传感器响应驾驶策略？ | 21 |
-| [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 60 |
+| [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 63 |
 | [3D / 4D 场景建模](#3d--4d-场景建模) | 如何重建道路场景并预测物体将占据哪些空间？ | 21 |
-| [数据生成与增强](#数据生成与增强) | 如何合成罕见路况和多传感器数据，补充训练与测试样本？ | 23 |
+| [数据生成与增强](#数据生成与增强) | 如何合成罕见路况和多传感器数据，补充训练与测试样本？ | 24 |
 | [评测与安全验证](#评测与安全验证) | 如何检验驾驶预测的可靠性并找出策略失效的场景？ | 17 |
 
 **交互能力图例**  🎮 动作条件生成 · ⚡ 实时推理 · 🔁 闭环支持 · ⏳ 长时序一致性
@@ -81,6 +81,9 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **ClearDrive**: End-to-End Driving via Decoupled Camera-LiDAR World Modeling | arXiv (2026-12) | — | — | [论文](https://arxiv.org/abs/2612.28093) | 训练时用未来动态占用监督共享鸟瞰图特征，推理时移除预测头，由独立的激光雷达地图惩罚受阻轨迹。固定随机种子的 NAVSIM navtest 消融中，加入占用监督后 PDMS 从 89.44 升至 89.68，碰撞数从 146 降至 120。仅在非响应式仿真中验证。 |
+| **UniPLM**: Unified Physical Language Model for Autonomous Driving | arXiv (2026-12) | 浙江大学 / Udeer.AI | — | [论文](https://arxiv.org/abs/2612.28074) | 将未来帧预测学到的动态特征用于规划。NAVSIM 消融中，在已有几何交叉注意力的规划器上加入世界模型先验，PDMS 从 87.8 升至 89.2，进一步改进时空细节后达到 89.7。评测中的周车不响应自车，生成超过 4 秒时远景几何出现漂移。 |
+| **OPOSM + CEM**: Offline Abstract World Model for Autonomous Racing from LiDAR | arXiv (2026-12) | 阿尔及尔国立高等计算机学院（ESI） | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.27239) \| [代码](https://github.com/aymen-000/Dream2Drive) | 从离线驾驶数据学习执行不同技能后的激光雷达观测，用交叉熵方法选取技能，每执行一个技能就重新观测和规划。在 F1TENTH 仿真的 19 条未见赛道上，完赛率为 82.5%（47/57），离线 IQL 为 66.7%（38/57）。每种方法只测试了一个检查点，未做实车验证。 |
 | **ReWAM (Afari)**: ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling | arXiv (2026-12) | 西湖大学 / 千里智驾 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.22746) \| [项目](https://wswdx.github.io/ReWAM/) \| [代码](https://github.com/AFARI-Research/ReWAM) | 在同一架构下比较 9 种表征，用逆动力学检验预测场景是否遵循给定轨迹。在 300 段长达 60 秒的滚动预测中，最后 8 秒的动作恢复误差为 0.771 米（DINOv3）和 4.501 米（SD-VAE）。另在 HUGSIM 的 436 个闭环场景中，ReWAM 平均 HD-Score 为 42.46，DriveVA 为 38.44。未验证实车表现。 |
 | **MinSu-WAM**: Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching | arXiv (2026-12) | 哈尔滨工业大学及其重庆研究院 / 长安汽车 / 中国汽研 | 🔁 | [论文](https://arxiv.org/abs/2612.05187) \| [项目](https://cuijianxun.github.io/MinSu-WAM/) \| [代码](https://github.com/cuijianxun/MinSu-WAM) | 用动作敏感的双模拟度量削弱背景干扰，预测下一步潜状态来引导驾驶。MetaDrive 闭环平均路线完成率为 59.0%，高于 VIB-WAM（54.1%），低于不使用世界模型的 BC-Flow（62.3%）。真实驾驶数据仅用于离线表征评测。 |
 | **MOVER**: Planning Beyond Motion | arXiv (2026-11) | 得克萨斯大学奥斯汀分校 / 苏黎世联邦理工学院 | 🔁 | [论文](https://arxiv.org/abs/2611.30022) | 在残差 BEV 世界模型上，以历史遮蔽教师学习互补事件路由，同时修正未来场景和轨迹读出；nuScenes UniAD 协议平均 L2 从 ResWorld 的 0.65 降至 0.55 米。Bench2Drive 三种子相对均匀路由仅增 0.60 驾驶分，置信区间跨零。 |
@@ -176,6 +179,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **DangerWorld for Safer Policy**: Learning Safety-critical World Models for Safer Autonomous Driving Policies | arXiv (2026-12) | NVIDIA / 多伦多大学 / Vector Institute / 哈佛大学 / 约翰斯·霍普金斯大学 / 斯坦福大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.29367) \| [项目](https://zsh2000.github.io/dangerworld/) | 按自车动作和安全标签生成险情视频，配上反事实避险轨迹微调驾驶策略。在 292 个 AlpaSim 闭环场景中，DriveVLA-W0 未发生责任碰撞且未驶离道路的有效场景占比从 60.3% 升至 72.3%，归一化行驶进度从 0.765 降至 0.751。尚未验证实车收益。 |
 | **Breaking survivorship bias in driving world models** | arXiv (2026-11) | University of Wisconsin–Madison | 🎮 | [论文](https://arxiv.org/abs/2611.11516) \| [项目](https://zihaosheng.github.io/NWM/) | 混合日常与真实事故视频训练轨迹条件世界模型，以边界框损失约束控制；100 个事故场景中碰撞前 0.5 秒的碰撞召回为 86%，Vista 为 9%。200 个刻意筛选的 NAVSIM 策略分歧场景中，所选轨迹平均 PDMS 为 0.783，对照 0.637；实车数据仅离线候选比较，未验证闭环驾驶，也未单独隔离事故数据的因果收益。 |
 | **Self-Aware AL**: Self-Aware Active Learning Enables Continual Improvement in Autonomous Driving | arXiv (2026-8) | Dimitrios Kanoulas 团队 | — | [论文](https://arxiv.org/abs/2608.29772) | 指出驾驶系统多从被动经验学习、缺乏「知道自己不会」的机制，罕见分布偏移与长尾事件因此导致突发失效；提出自我感知的主动学习框架，让智能体估计自身能力不足、及时求助人类，并把安全关键的偶遇转化为可学习的训练信号，实现自动驾驶系统的持续改进。 |
 | **Threat-guided Policy-aware Scene Perturbation for Safe Autonomous Driving with Online Reinforcement Learning** | arXiv (2026-8) | Zongzhang Zhang 团队 | — | [论文](https://arxiv.org/abs/2608.10403) | 策略感知场景编码器选择关键物体扰动，威胁引导生成高训练价值安全场景。 |

@@ -4,7 +4,7 @@
 
 [返回首页](../README.md) · [English](general.en.md)
 
-📊 共收录 **120** 篇工作 ｜ 最后更新：2026-12-19
+📊 共收录 **122** 篇工作 ｜ 最后更新：2026-12-20
 
 ## 按研究问题浏览
 
@@ -13,9 +13,9 @@
 | [游戏与多智能体](#游戏与多智能体) | 如何让玩家和多个智能体在同一世界中交互？ | 18 |
 | [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 18 |
 | [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 20 |
-| [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 23 |
+| [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 24 |
 | [物理与因果建模](#物理与因果建模) | 如何预测物体运动，并区分不同干预带来的物理后果？ | 16 |
-| [评测与诊断](#评测与诊断) | 如何检验模型能否遵循动作、记住场景并保持物理一致性？ | 25 |
+| [评测与诊断](#评测与诊断) | 如何检验模型能否遵循动作、记住场景并保持物理一致性？ | 26 |
 
 **交互能力图例**  🎮 动作条件生成 · ⚡ 实时推理 · 🔁 闭环支持 · ⏳ 长时序一致性
 
@@ -100,6 +100,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **CAT**: Control-Aware Tokenization for Video World Models of Physical Interaction | arXiv (2026-12) | 佐治亚理工学院 | 🎮 | [论文](https://arxiv.org/abs/2612.28335) \| [项目](https://xavihart.github.io/CAT/) \| [代码](https://github.com/xavihart/CAT) | 先结合重建损失与动作条件预测损失调整图像编解码器，再冻结编码器微调解码器，最后训练视频世界模型。与训练预算匹配的重建基线相比，3 个种子配对计算的平均预测 PSNR 在机械臂场景提高 1.30 dB，在推沙场景仅提高 0.01 dB。分布外优势不稳定，未验证闭环控制。 |
 | **AMODE**: Action-Grounded Motion Decomposition for Efficient Visual World Models | AAAI (2026-12) | VinUniversity | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.15008) | 保留上一时刻的潜状态，预测动作引起的运动残差，用想象轨迹训练策略。在 Atari100K 上，TWISTER 加入 AMODE 并将隐藏维度从 512 缩至 384 后，平均人类归一化得分从 162% 升至 178%，每款游戏的训练显存从 8.4 GB 降至 6.1 GB。实验限于游戏和仿真控制。 |
 | **AwakenWM**: Scaling Video World Models by Eliciting Broad Visual Dynamics | arXiv (2026-12) | 北京大学 / 字节跳动 / 香港中文大学 MMLab | 🎮 | [论文](https://arxiv.org/abs/2612.05175) \| [项目](https://wwwsy03.github.io/AwakenWM/) | 先用覆盖不同场景和动作的合成视频学习动态，再用少量精确标注的动作片段对齐。分阶段训练的 WBench 导航综合分为 80.71，混用相同两套数据训练为 74.81。定量评估仅覆盖 81 帧的导航视频。 |
 | **NFWM**: Normalizing Flows are Capable World Models | arXiv (2026-11) | 宾夕法尼亚大学 / 纽约大学 | 🎮 ⚡ 🔁 | [论文](https://arxiv.org/abs/2611.33872) \| [项目](https://nfwm-project.github.io/) \| [代码](https://github.com/GMLR-Penn/nfwm) | 可逆图像流与动作条件概率预测器通过精确似然联合训练；LIBERO-PRO 定制单一放杯任务（50 场景×50 固定候选）中，三次训练的整段开环选择成功率为 46.0%，LeWM为23.3%、SMWM为32.7%；另验证Flappy Bird反馈MPC和Boxing想象策略学习。RTX PRO 6000上96×96图像对应潜状态单步预测1.19ms，Push-T完整CEM却需10.038秒；仅仿真且各任务单独训练。 |
@@ -153,6 +154,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **LotusTea-Bench**: Benchmarking Interaction-Induced State Memory in Video World Models | arXiv (2026-12) | EvoPhys AI / 中国人民大学 / 北京大学 / 清华大学 / 北京理工大学 / 电子科技大学 / 北京航空航天大学 | 🎮 | [论文](https://arxiv.org/abs/2612.28941) \| [项目](https://evophys.com/lotustea/) \| [代码](https://github.com/EvoPhys-AI/LotusTea) | 在 53 类任务的 1,947 个样例上，先检查目标是否可见、交互是否符合物理规律，再评估物体数量、外观和空间关系能否恢复。按任务内历史时长分组，GE-SIM 在通过前置检查的样例上，记忆分从最短组的 73.54 降至最长组的 56.90。各组样例不同，无法单独归因于时长。 |
 | **BHBench**: Behavioral Hijacking of World Models | arXiv (2026-12) | 密歇根大学 / 加州大学圣迭戈分校 / 伊利诺伊理工学院 / 麦吉尔大学 / 宾夕法尼亚大学 / 西北大学 / 香港理工大学 | — | [论文](https://arxiv.org/abs/2612.04135) | 在 78 个机器人操作和游戏场景中检验初始观测受扰后，视频世界模型是否仍遵循原指令或动作。对其中 39 个机器人场景，研究者用逆动力学模型从视频解码动作并在仿真中回放。有 8 例的目标达成判定与视频判定不同。尚无实机验证。 |
 | **WM-TRUST**: Beyond Perceptual Fidelity, Auditing World Model Trustworthiness and Causal Consistency | arXiv (2026-12) | 中东技术大学 / 比尔肯特大学 / 得克萨斯农工大学 / 麻省理工学院 / 哈佛大学 / 剑桥大学 | — | [论文](https://arxiv.org/abs/2612.00270) \| [项目](https://sudeonder.github.io/wm-trust/) \| [代码](https://github.com/yagmurtrkmn/WM-Trust) | 从运动保真度、误差累积和因果一致性等八个维度评测世界模型。在 150 段 nuScenes 视频上，调整 Vista 的激活使运动不足的片段从 14.7% 降至 0.7%，但跟踪目标异常消失的比例从 20.4% 升至 27.8%。 |
 | **SceneMemBench**: A Benchmark for Scene Memory in Interactive Video World Models | arXiv (2026-11) | 浙江大学 / 哈尔滨工业大学（深圳） / 理想汽车 / 中国海洋大学 | — | [论文](https://arxiv.org/abs/2611.31803) \| [项目](https://yuheng-si.github.io/SceneMemBench/) \| [代码](https://github.com/Yuheng-Si/SceneMemBench) | 以共同真值历史后的短续写和完整交互滚动，区分已见视角记忆与新视角恢复；全滚动外观裁判与人评的一致率为 77.1%，新视角子集为 70.0%。受控主数据是静态 UE 场景，不评物体动力学。 |
