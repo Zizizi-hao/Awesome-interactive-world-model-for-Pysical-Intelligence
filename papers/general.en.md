@@ -4,7 +4,7 @@
 
 [Back to the guide](../README.en.md) · [简体中文](general.md)
 
-📊 **122** papers collected | Last updated: 2026-12-20
+📊 **122** papers collected | Last updated: 2026-12-26
 
 ## Browse by research question
 

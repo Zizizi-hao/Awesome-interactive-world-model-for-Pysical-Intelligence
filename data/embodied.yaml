@@ -5715,3 +5715,122 @@ papers:
     tags: ["潜在空间规划", "候选动作筛选", "推理预算", "目标条件控制"]
     note: "用同一扩散 Transformer 提出动作并预测后果，可按推理预算直接执行或并行筛选候选序列。在 4 项标准仿真任务上，筛选使平均成功率从 94.08% 升至 98.25%，在 4 项扩展任务上从 59.00% 升至 64.92%。每执行 25 步才更新计划，每回合最多规划两次。"
     note_en: "Uses one diffusion Transformer to propose actions and predict outcomes, allowing direct execution or parallel candidate selection as compute permits. On 4 standard simulated tasks, selection raised mean success from 94.08% to 98.25%. On 4 extended tasks it rose from 59.00% to 64.92%. Plans refresh after 25 actions, with at most two planning calls per episode."
+
+  - title: "DiPA-WM: Diffusion Policy Adaptation with Continual World Modeling"
+    short: "DiPA-WM"
+    org: "加州大学戴维斯分校 / 丰田研究院"
+    org_en: "University of California, Davis / Toyota Research Institute"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.29789"
+    features: {action: true, closedloop: true}
+    tags: ["扩散策略", "在线适应", "潜在动力学", "想象训练"]
+    note: "第二阶段冻结上下文编码器，用当前策略采集的数据持续更新动作条件动力学，再用模型生成的轨迹训练扩散策略。相较于冻结世界模型的 DiWA，FrankaKitchen Complete 成功率从 71% 升至 85%，CARLA 驾驶得分从 0.62 升至 0.86。仅在仿真中验证。"
+    note_en: "In the second stage, DiPA-WM freezes the context encoder, updates action-conditioned dynamics with fresh policy data and trains the diffusion policy on imagined trajectories. Compared with DiWA’s frozen world model, success on FrankaKitchen Complete rose from 71% to 85% and the CARLA driving score from 0.62 to 0.86. All evaluations were in simulation."
+
+  - title: "Faster-WAM: Do World Action Models Need Deep Action Modules?"
+    short: "Faster-WAM"
+    org: "华为诺亚方舟实验室（蒙特利尔） / 麦吉尔大学 / Mila / 多伦多大学 / 华为 Celia 团队 / 华为 2012 实验室"
+    org_en: "Huawei Noah’s Ark Lab Montreal / McGill University / Mila / University of Toronto / Huawei Celia Team / Huawei 2012 Labs"
+    year: 2026
+    venue: "ICLR"
+    category: "embodied"
+    links:
+      arxiv: "2608.02365"
+      project: "https://teamfasterwam.github.io/Faster-WAM/"
+      code: "https://github.com/TeamFasterwam/FasterWAM"
+    features: {closedloop: true}
+    tags: ["世界动作模型", "视频表征", "特征融合", "动作解码"]
+    note: "用 Lite KV-Fusion 汇集视频骨干多层特征，交给单层动作模块解码。在 Franka 真机的 4 项任务上，相比 Fast-WAM，成功试次中每个动作块的平均推理延迟从 502 毫秒降至 129 毫秒，平均成功率从 80.0% 变为 81.3%。每项任务各测试 20 次。"
+    note_en: "Lite KV-Fusion combines features from multiple layers of the video backbone for a single-layer action decoder. Across 4 tasks on a physical Franka arm, mean inference latency per action chunk on successful trials fell from 502 ms for Fast-WAM to 129 ms. Mean success went from 80.0% to 81.3%, with 20 trials per task for each method."
+
+  - title: "PhysSelf: Robots Recursively Refine Their Physical Self-Knowledge Through Self-World Reasoning"
+    short: "PhysSelf"
+    org: "南京工业大学 / 浙江大学"
+    org_en: "Nanjing Tech University / Zhejiang University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.14455"
+    features: {action: true, closedloop: true}
+    tags: ["物理自模型", "关节动力学", "在线校准", "力矩反馈"]
+    note: "根据候选动作预测关节力矩，用电机反馈和学习到的惯量、摩擦修正量更新动力学模型。在 3 款留出的仿真机械臂上，与纯物理模型相比，学习校准在严重非线性失配时将跟踪 RMSE 从 31.06 毫米降至 25.70 毫米，在强失配时却从 20.74 毫米升至 23.60 毫米。"
+    note_en: "Predicts joint torques for candidate motions and updates the dynamics model using motor feedback and learned corrections to inertia and friction. Across 3 held-out simulated arms, adding learned calibration to the physics-only model reduced tracking RMSE from 31.06 mm to 25.70 mm under severe nonlinear mismatch but increased it from 20.74 mm to 23.60 mm under strong mismatch."
+
+  - title: "Res-JEPA: Residual Prediction for Latent World Modeling"
+    short: "Res-JEPA"
+    org: "南方科技大学 / 南洋理工大学 / 新加坡管理大学"
+    org_en: "Southern University of Science and Technology / Nanyang Technological University / Singapore Management University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.30832"
+    features: {action: true, closedloop: true}
+    tags: ["残差预测", "潜在动力学", "物理监督", "模型预测控制"]
+    note: "根据动作预测潜在状态的增量，用动作反推和物理状态变化监督预测结果。在 4 项仿真任务上，残差预测与直接预测的平均规划成功率分别为 92.20% 和 82.60%。去掉针对预测增量的两项辅助监督后，两者仅差 0.20 个百分点。"
+    note_en: "Predicts action-conditioned changes in latent state, supervising them with action recovery and physical state changes. Across 4 simulated tasks, mean planning success was 92.20% with residual prediction and 82.60% with direct prediction. Removing both auxiliary losses on predicted changes narrowed the gap to 0.20 percentage points."
+
+  - title: "STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models"
+    short: "STAGE-WAM"
+    org: "穆罕默德·本·扎耶德人工智能大学"
+    org_en: "Mohamed bin Zayed University of Artificial Intelligence"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.29539"
+      project: "https://youssef-ghallab.github.io/STAGE-WAM/"
+      code: "https://github.com/Youssef-Ghallab/STAGE-WAM"
+    features: {action: true, closedloop: true}
+    tags: ["持续学习", "生成式回放", "灾难性遗忘", "世界动作模型"]
+    note: "沿用 Cosmos Policy 架构，从不同任务阶段生成短轨迹回放，并优先重采样师生策略动作分歧大的阶段。LIBERO-Long 学完第 4 个新任务后，旧任务平均成功率为 70.4%，同等预算下整段回放的 REGEN† 为 8.9%。主实验仅用一个评测种子。"
+    note_en: "Uses the Cosmos Policy architecture to replay short rollouts from different task stages, prioritizing stages where teacher and student actions disagree. After learning the 4th new task on LIBERO-Long, mean success on earlier tasks was 70.4% versus 8.9% for full-episode replay with REGEN† at the same budget. The main evaluation used one seed."
+
+  - title: "ForceWorld: A Force World Simulator with Visual and Force Feedback"
+    short: "ForceWorld"
+    org: "Current Robotics / 华东师范大学 / 上海大学"
+    org_en: "Current Robotics / East China Normal University / Shanghai University"
+    year: 2026
+    venue: "ICLR"
+    category: "embodied"
+    links:
+      arxiv: "2612.30334"
+      project: "https://forceworldsimulator.github.io/"
+    features: {action: true, closedloop: true}
+    tags: ["接触建模", "力矩预测", "视觉反馈", "闭环策略评测"]
+    note: "根据动作联合预测视频和关节外力矩，把两种反馈送回策略重新规划。12 组策略与任务组合在模型和真机上各测试 20 次，两者成功率的 Pearson 相关系数为 0.956。仅验证了一款双臂平台，力矩标签由电机电流估算。"
+    note_en: "Jointly predicts video and external joint torques from actions and feeds both back to the policy for replanning. Across 12 policy–task pairs with 20 trials each in the model and on hardware, simulated and real success rates had a Pearson correlation of 0.956. Evaluation used one bimanual platform with torque labels estimated from motor currents."
+
+  - title: "Solis: Streaming Unified World Models for Robotic Interaction"
+    short: "Solis"
+    org: "西安交通大学 / 加州大学伯克利分校 / 中国科学院自动化研究所"
+    org_en: "Xi’an Jiaotong University / University of California, Berkeley / Institute of Automation, Chinese Academy of Sciences"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.30630"
+      project: "https://solis-robotics.github.io/"
+      code: "https://github.com/solis-robotics/Solis"
+    features: {action: true, closedloop: true}
+    tags: ["世界动作模型", "滚动去噪", "双臂操作", "视频预测"]
+    note: "联合生成动作、未来画面和任务进度，用新观测修正尚未执行的动作块。在双臂真机的 5 项任务中，每项测试 30 次，平均成功率为 74.0%，π0.5 为 61.3%。在 LIBERO 上给定已执行动作预测未来 16 帧时，画面 PSNR 从首段的 35.7 dB 降至末段的 32.3 dB。"
+    note_en: "Jointly generates actions, future frames and task progress, using fresh observations to revise pending action chunks. Over 5 tasks on a physical bimanual robot with 30 trials per task, mean success was 74.0%, compared with π0.5’s 61.3%. When predicting 16 future frames given executed actions on LIBERO, PSNR fell from 35.7 dB in the first chunk to 32.3 dB in the last."
+
+  - title: "GOLeWM: Learning Object-Centric World Models with Joint Global and Slot Prediction"
+    short: "GOLeWM"
+    org: "AREA Science Park"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2611.41536"
+      code: "https://github.com/JunkyByte/GOLeWM"
+    features: {action: true, closedloop: true}
+    tags: ["对象中心表征", "槽注意力", "联合预测", "潜在空间规划"]
+    note: "用共享编码器联合预测全局状态和各对象的槽表征。在 4 项仿真任务中，同一模型按对象槽规划的平均成功率为 93.2%，按全局表征规划为 84.1%。每项任务的槽数固定，目标图像取自训练轨迹。"
+    note_en: "Uses a shared encoder to jointly predict global and object-slot representations. Across 4 simulated tasks, planning with object slots averaged 93.2% success versus 84.1% using the same model’s global representation. The slot count was fixed per task and goal images came from training trajectories."
