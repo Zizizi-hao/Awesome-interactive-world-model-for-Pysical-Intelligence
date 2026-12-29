@@ -14,6 +14,9 @@ papers:
       arxiv: "2309.17080"
     features: {action: true}
     tags: [视频生成, 文本可控, 场景生成]
+    question_id: Q3
+    problem: "给定同一段驾驶视频，改变自车动作或文字指令，接下来的路况会怎样变化？"
+    problem_en: "Given the same driving footage, how does the road scene unfold under different ego actions or text prompts?"
     note: 驾驶世界模型的开山之作之一，以视频/文本/动作为输入生成真实驾驶场景，支持对自车行为与场景要素的细粒度控制。
     note_en: "One of the pioneering driving world models, it generates realistic driving scenes from video, text, and actions, supporting fine-grained control over ego behavior and scene elements."
 
@@ -27,6 +30,9 @@ papers:
       arxiv: "2503.20523"
     features: {action: true}
     tags: [多视角, 视频生成, 场景属性可控]
+    question_id: Q3
+    problem: "改变天气、地理环境或车流后，怎样让各车载相机画面一致地反映新条件？"
+    problem_en: "How can all onboard camera views consistently reflect changes in weather, geography or traffic?"
     note: 多视角可控驾驶世界模型，支持对天气、地理、交通流等场景属性的细粒度控制，为 AV 系统提供神经仿真环境。
     note_en: "A controllable multi-view driving world model that supports fine-grained control over scene attributes such as weather, geography, and traffic flow, providing a neural simulation environment for AV systems."
 
@@ -43,6 +49,9 @@ papers:
       code: "https://github.com/JeffWang98/DriveDreamer"
     features: {action: true}
     tags: [真实数据驱动, 结构化条件控制]
+    question_id: Q1
+    problem: "生成驾驶视频时，怎样用高精地图约束道路形状、用三维框指定车辆位置？"
+    problem_en: "When generating driving video, how can HD maps constrain road geometry and three-dimensional boxes specify vehicle positions?"
     note: 首个由真实驾驶数据驱动的世界模型，利用 HDMap、3D 框等结构化交通条件实现可控视频生成。
     note_en: "The first world model driven by real driving data, using structured traffic conditions such as HD maps and 3D boxes for controllable video generation."
 
@@ -58,6 +67,9 @@ papers:
       project: "https://drive-wm.github.io"
     features: {action: true, closedloop: true}
     tags: [多视角预测, 规划]
+    question_id: Q6
+    problem: "比较不同路线下各个相机可能拍到的未来画面，能否帮助自车选择行驶轨迹？"
+    problem_en: "Can comparing predicted camera views along different routes help the ego vehicle choose a trajectory?"
     note: 基于世界模型的多视角未来预测与规划框架，首次在 nuScenes 上实现基于生成式世界模型的闭环规划。
     note_en: "A world-model-based framework for multi-view future prediction and planning, achieving closed-loop planning with a generative world model on nuScenes for the first time."
 
@@ -72,6 +84,9 @@ papers:
       arxiv: "2405.17398"
     features: {action: true, longhorizon: true}
     tags: [高保真, 动作可控, 奖励预测]
+    question_id: Q4
+    problem: "分段生成驾驶视频时，只给出上一段的最后一帧，模型怎样知道车辆正在加速还是减速？"
+    problem_en: "When generating driving videos in segments, can the last frame alone tell the model whether a vehicle is speeding up or slowing down?"
     note: 高保真、可泛化的驾驶世界模型，同时支持动作级与高层语义级控制，并可直接预测奖励信号用于策略优化。
     note_en: "A high-fidelity, generalizable driving world model supporting both action-level and high-level semantic control, with direct reward prediction for policy optimization."
 
@@ -87,6 +102,9 @@ papers:
       code: "https://github.com/wzzheng/OccWorld"
     features: {}
     tags: [3D占用栅格, 联合预测]
+    question_id: Q1
+    problem: "能否用同一套占据栅格表征，同时预测周围空间的变化和自车未来轨迹？"
+    problem_en: "Can a shared occupancy grid representation predict both changes in the surrounding space and the ego vehicle’s future trajectory?"
     note: 基于 3D 占用栅格的世界模型，在统一框架内联合预测未来场景演化与自车轨迹，无需高精地图与人工标注。
     note_en: "A 3D occupancy-grid world model that jointly predicts future scene evolution and ego trajectories in a unified framework, without HD maps or manual annotations."
 
@@ -102,6 +120,9 @@ papers:
       code: "https://github.com/OpenDriveLab/GenAD"
     features: {}
     tags: [大规模视频预训练, 未来预测]
+    question_id: Q7
+    problem: "在大规模驾驶视频上学习预测后续画面，能让模型学到哪些交通场景知识？"
+    problem_en: "What can a model learn about traffic scenes by predicting future frames across a large collection of driving videos?"
     note: 面向自动驾驶的大规模视频预测模型，通过未来帧预测任务学习驾驶场景中的世界知识。
     note_en: "A large-scale video prediction model for autonomous driving that learns world knowledge in driving scenes through future-frame prediction."
 
@@ -116,6 +137,9 @@ papers:
       code: "https://github.com/cure-lab/MagicDrive"
     features: {}
     tags: [街景生成, 3D几何控制, 数据增强]
+    question_id: Q1
+    problem: "从鸟瞰地图和物体框生成街景时，怎样让同一物体在不同相机视角下都出现在正确位置？"
+    problem_en: "When generating street views from a bird’s-eye map and object boxes, how can the same object be placed correctly in every camera view?"
     note: 支持 BEV 地图、3D 框、相机位姿等多源几何控制的街景生成方法，可用于下游感知任务的 3D 数据增强。
     note_en: "A street-view generation method supporting multiple geometric controls, including BEV maps, 3D boxes, and camera poses, for 3D data augmentation in downstream perception tasks."
 
@@ -130,6 +154,9 @@ papers:
       arxiv: "2403.18031"
     features: {action: true, closedloop: true}
     tags: [生成式仿真, 闭环评测]
+    question_id: Q10
+    problem: "怎样在生成式仿真中持续接收驾驶策略的动作，评测它如何应对自己造成的新路况？"
+    problem_en: "How can a generative simulator continuously take a driving policy’s actions and test how it handles the resulting traffic conditions?"
     note: 全生成式闭环驾驶仿真平台，智能体可在完全由世界模型生成的环境中持续交互与评测。
     note_en: "A fully generative closed-loop driving simulation platform in which agents can continuously interact and be evaluated in environments generated entirely by a world model."
 
@@ -143,6 +170,9 @@ papers:
       arxiv: "2411.11252"
     features: {closedloop: true}
     tags: [4D世界, 闭环仿真, 多视角渲染]
+    question_id: Q1
+    problem: "静态道路和可移动的交通参与者该怎样分别建模，才能从自车不断变化的视角渲染街景？"
+    problem_en: "How should static roads and moving road users be modeled separately to render street scenes from the ego vehicle’s changing viewpoints?"
     note: 以 occupancy 表示静态环境、actor bank 表示动态参与者，渲染高保真多视角视频支持视觉端到端闭环评测。
     note_en: "Uses occupancy to represent static environments and an actor bank for dynamic participants, rendering high-fidelity multi-view videos for visual end-to-end closed-loop evaluation."
 
@@ -157,6 +187,9 @@ papers:
       arxiv: "2607.04770"
     features: {closedloop: true}
     tags: [场景重建, 高斯泼溅, 闭环仿真]
+    question_id: Q10
+    problem: "怎样把实车录像变成可供策略自由驾驶的 CARLA 测试场景，同时保留实拍街景的外观？"
+    problem_en: "How can real driving footage become a CARLA test scenario in which a policy can drive freely while preserving the look of the recorded streets?"
     note: 把真实驾驶录像重建为可闭环执行的 CARLA 场景，结合高斯泼溅渲染缩小仿真视觉差距。
     note_en: "Reconstructs real driving videos into CARLA scenarios that support closed-loop execution, using Gaussian splatting rendering to reduce the visual simulation gap."
 
@@ -171,6 +204,9 @@ papers:
       arxiv: "2608.01761"
     features: {realtime: true, closedloop: true}
     tags: [高斯泼溅, 传感器仿真, 闭环测试]
+    question_id: Q5
+    problem: "周车位置不断变化时，怎样避免反复重建静态背景，让闭环测试实时更新传感器画面？"
+    problem_en: "As nearby vehicles move, how can a closed-loop test update sensor views in real time without repeatedly rebuilding the static background?"
     note: 解耦动静高斯泼溅，为端到端自动驾驶提供高保真实时闭环传感器仿真平台。
     note_en: "Decouples static and dynamic Gaussian splatting to provide a high-fidelity, real-time closed-loop sensor simulation platform for end-to-end autonomous driving."
 
@@ -184,6 +220,9 @@ papers:
       arxiv: "2607.06516"
     features: {closedloop: true}
     tags: [点云条件, 扩散生成, 闭环仿真]
+    question_id: Q4
+    problem: "闭环驾驶每轮都会更新自车状态，累积点云能否帮助新生成的画面与此前的道路几何对齐？"
+    problem_en: "As the ego state changes in each closed-loop step, can accumulated point clouds keep new views aligned with previously observed road geometry?"
     note: 点云骨架条件 + Reset-and-Roll 扩散推理，实现状态更新式闭环驾驶视频生成。
     note_en: "Combines point-cloud skeleton conditioning with Reset-and-Roll diffusion inference for closed-loop driving video generation with state updates."
 
@@ -197,6 +236,9 @@ papers:
       arxiv: "2607.09772"
     features: {closedloop: true}
     tags: [数字孪生, 风险场, 安全验证]
+    question_id: Q6
+    problem: "怎样综合障碍物位置、车道偏离程度和预计碰撞时间，为驾驶策略提供风险反馈？"
+    problem_en: "How can obstacle positions, lane deviations and time to collision be combined into risk feedback for a driving policy?"
     note: 风险场驱动的闭环数字孪生框架，统一障碍、车道偏离、碰撞时间等风险用于策略训练。
     note_en: "A risk-field-driven closed-loop digital twin framework that unifies risks from obstacles, lane departure, and time to collision for policy training."
 
@@ -211,6 +253,9 @@ papers:
       arxiv: "2607.01382"
     features: {closedloop: true}
     tags: [人在回路, 仿真框架, 交互式场景生成]
+    question_id: Q10
+    problem: "人类驾驶员实时介入仿真时，怎样同步驾驶输入和规划器响应，测试双方的交互？"
+    problem_en: "When a human drives in a simulation, how can driver inputs and planner responses be synchronized to test their interaction?"
     note: 轻量级人机闭环驾驶仿真框架，多线程同步支持交互式场景生成与规划测试。
     note_en: "A lightweight human-in-the-loop driving simulation framework using multithreaded synchronization for interactive scenario generation and planning tests."
 
@@ -225,6 +270,9 @@ papers:
       arxiv: "2605.10904"
     features: {closedloop: true}
     tags: [多智能体, 协同驾驶, 基准测试]
+    question_id: Q10
+    problem: "多车闭环测试中，怎样区分共享感知信息与车辆间协商各自对协同驾驶的贡献？"
+    problem_en: "How can closed-loop tests isolate the contributions of shared perception and negotiation to cooperative driving?"
     note: 225 场景的闭环协同驾驶基准，揭示多智能体感知共享与协商的收益与局限。
     note_en: "A closed-loop cooperative driving benchmark with 225 scenarios that reveals the benefits and limitations of perception sharing and negotiation among multiple agents."
 
@@ -239,6 +287,9 @@ papers:
       arxiv: "2608.09098"
     features: {closedloop: true}
     tags: [非结构化场景, 端到端规划, 闭环仿真]
+    question_id: Q6
+    problem: "矿区道路缺少清晰边界时，规划器怎样区分可通行区域与尚未观测的空间来选择路线？"
+    problem_en: "When mining roads lack clear boundaries, how can a planner distinguish drivable areas from unobserved space when choosing a route?"
     note: 面向矿区非结构化场景的端到端规划器，含未知空间占据表示与 MineLoop 闭环仿真器。
     note_en: "An end-to-end planner for unstructured mining scenes, including an unknown-space occupancy representation and the MineLoop closed-loop simulator."
 
@@ -252,6 +303,9 @@ papers:
       arxiv: "2608.07621"
     features: {closedloop: true}
     tags: [车车协同, VLA, 基准测试]
+    question_id: Q10
+    problem: "多辆车边通信边驾驶时，怎样在闭环中同时考查协同推理与实际驾驶行为？"
+    problem_en: "As vehicles communicate while driving, how can a closed-loop test assess both cooperative reasoning and driving behavior?"
     note: 首个多车协同闭环端到端驾驶基准与 V2V-VLA 模型，联合生成动作、航点、推理与通信。
     note_en: "The first multi-vehicle cooperative closed-loop end-to-end driving benchmark and the V2V-VLA model, jointly generating actions, waypoints, reasoning, and communication."
 
@@ -266,6 +320,9 @@ papers:
       arxiv: "2606.21993"
     features: {}
     tags: [场景重建, VLM, 脚本生成]
+    question_id: Q1
+    problem: "怎样把驾驶视频中的道路、车辆与交互关系描述成仿真器能执行的场景脚本？"
+    problem_en: "How can roads, vehicles and interactions in a driving video be represented as a scenario script a simulator can run?"
     note: VLM 生成场景描述 + LLM 转可执行脚本，实现 90% 语义元素覆盖的视频到可仿真场景转换。
     note_en: "Combines VLM-generated scene descriptions with LLM conversion to executable scripts, converting videos into simulatable scenarios with 90% semantic-element coverage."
 
@@ -279,6 +336,9 @@ papers:
       arxiv: "2606.15341"
     features: {action: true, realtime: true}
     tags: [因果世界模型, 实时生成, NPC行为建模]
+    question_id: Q3
+    problem: "不给出周车的未来轨迹，模型能否根据初始画面、交通行为提示和自车路线推演周车反应？"
+    problem_en: "Without future trajectories for nearby vehicles, can a model predict their reactions from an initial view, traffic behavior cues and the ego vehicle’s path?"
     note: 仅用初始图像、自车轨迹和宏观社会学提示让模型自主生成周车反应的实时因果视频世界模型。
     note_en: "A real-time causal video world model that autonomously generates surrounding vehicles' responses using only an initial image, ego trajectories, and macrosociological prompts."
 
@@ -291,6 +351,9 @@ papers:
       arxiv: "2605.18137"
     features: {closedloop: true}
     tags: [重建+生成, 联合世界模型, 闭环仿真]
+    question_id: Q3
+    problem: "闭环驾驶中，自车偏离实拍路线后，怎样结合场景重建与视频生成来预测接下来的画面？"
+    problem_en: "When the ego vehicle leaves the recorded route in closed-loop driving, how can scene reconstruction and video generation work together to predict subsequent views?"
     note: 整合 WorldRec 前馈重建与 WorldGen 因果视频生成，构建联合世界模型支撑闭环仿真。
     note_en: "Integrates WorldRec feed-forward reconstruction and WorldGen causal video generation into a joint world model supporting closed-loop simulation."
 
@@ -305,6 +368,9 @@ papers:
       arxiv: "2509.16500"
     features: {}
     tags: [强化学习, 几何反馈, 视频生成]
+    question_id: Q9
+    problem: "感知模型给出的几何反馈，能否减少生成驾驶视频中物体位置和形状的错误？"
+    problem_en: "Can geometric feedback from perception models reduce errors in object positions and shapes in generated driving videos?"
     note: 感知模型产生层级几何反馈对视频扩散模型进行强化学习优化，并提出 GeoScores 评价体系。
     note_en: "Uses hierarchical geometric feedback from perception models to optimize video diffusion models with reinforcement learning, and introduces the GeoScores evaluation framework."
 
@@ -319,6 +385,9 @@ papers:
       arxiv: "2605.26113"
     features: {}
     tags: [占据生成, BEV布局, 多视角视频]
+    question_id: Q1
+    problem: "从鸟瞰布局生成多视角视频时，能否用随时间变化的占据网格统一描述各相机看到的场景？"
+    problem_en: "When generating multi-view video from a bird’s-eye layout, can an evolving occupancy grid describe the scene shared by all cameras?"
     note: 以占据为中心的统一框架，从 BEV 布局自回归生成占据序列与多视角驾驶视频。
     note_en: "An occupancy-centric unified framework that autoregressively generates occupancy sequences and multi-view driving videos from BEV layouts."
 
@@ -333,6 +402,9 @@ papers:
       arxiv: "2608.04412"
     features: {}
     tags: [物理同步, 天气特效, 视频合成]
+    question_id: Q2
+    problem: "降雨改变轮胎抓地力、路面起伏影响车身运动时，怎样让合成视频与车辆动力学同步？"
+    problem_en: "As rain changes tire grip and road elevation affects vehicle motion, how can synthesized video stay in sync with vehicle dynamics?"
     note: 将降水、轮胎摩擦、路面高程与车辆动力学耦合，实现物理同步的驾驶视频合成。
     note_en: "Couples precipitation, tire friction, road elevation, and vehicle dynamics for physically synchronized driving video synthesis."
 
@@ -347,6 +419,9 @@ papers:
       arxiv: "2608.02953"
     features: {}
     tags: [天气迁移, 强化学习, 世界模型]
+    question_id: Q9
+    problem: "把晴天行车视频改成恶劣天气或反向转换时，怎样避免连道路和车辆也一起改变？"
+    problem_en: "When translating driving videos between clear and adverse weather in either direction, how can the roads and vehicles be kept intact?"
     note: 渐进真实度自举 + 场景保真强化学习优化，实现驾驶世界模型的双向天气迁移。
     note_en: "Combines progressive realism bootstrapping and scene-faithful reinforcement learning optimization for bidirectional weather translation with driving world models."
 
@@ -361,6 +436,9 @@ papers:
       arxiv: "2606.20110"
     features: {}
     tags: [文本引导, 冻结扩散, 多视角一致]
+    question_id: Q8
+    problem: "不针对恶劣天气微调模型，能否按文字提示生成各相机视角相互吻合的雨天街景？"
+    problem_en: "Without fine-tuning for adverse weather, can a model follow text prompts to generate rainy street scenes that agree across camera views?"
     note: 冻结扩散骨干 + 知识保持时空注意力，零样本生成多视角一致驾驶场景。
     note_en: "Combines a frozen diffusion backbone with knowledge-preserving spatiotemporal attention for zero-shot generation of multi-view-consistent driving scenes."
 
@@ -375,6 +453,9 @@ papers:
       arxiv: "2604.28196"
     features: {}
     tags: [场景理解, 几何预测, BEV]
+    question_id: Q1
+    problem: "理解当前街景和预测未来的三维几何，能否共用一组融合鸟瞰特征与语言知识的查询向量？"
+    problem_en: "Can a shared set of queries combining bird’s-eye features and language knowledge support both scene understanding and prediction of future spatial geometry?"
     note: 统一 3D 场景理解与未来几何预测的驾驶世界模型，采用 BEV + LLM 增强世界查询。
     note_en: "A driving world model unifying 3D scene understanding and future geometry prediction, using BEV and LLM-enhanced world queries."
 
@@ -389,6 +470,9 @@ papers:
       arxiv: "2606.09273"
     features: {}
     tags: [语义占据, 场景编辑, 扩散模型]
+    question_id: Q1
+    problem: "怎样把三维语义占据表示成鸟瞰图，让现有图像扩散模型也能编辑立体场景？"
+    problem_en: "How can volumetric semantic occupancy be represented in bird’s-eye images so existing image diffusion models can edit three-dimensional scenes?"
     note: 将 3D 语义占据重整为 BEV 图像，用现成潜扩散网络实现可编辑占据场景生成。
     note_en: "Reorganizes 3D semantic occupancy as BEV images and uses an off-the-shelf latent diffusion network to generate editable occupancy scenes."
 
@@ -403,6 +487,9 @@ papers:
       arxiv: "2602.22549"
     features: {}
     tags: [场景生成, 渐进学习, 多视角描述]
+    question_id: Q7
+    problem: "怎样安排驾驶场景生成的训练顺序，让模型学会遵循几何约束，又不过度依赖这些条件？"
+    problem_en: "How should training for driving scene generation be staged so the model learns to follow geometric constraints without relying on them too heavily?"
     note: 渐进学习解耦几何条件依赖，VLM 多视角描述 + 频率结构损失提升场景生成保真度。
     note_en: "Uses progressive learning to decouple dependencies on geometric conditions, with VLM multi-view descriptions and a frequency-structure loss improving scene-generation fidelity."
 
@@ -416,6 +503,9 @@ papers:
       arxiv: "2607.27036"
     features: {longhorizon: true}
     tags: [误差累积, 表示正则化, 长程生成]
+    question_id: Q4
+    problem: "自回归视频越生成越失真，是否与模型表征逐渐丢失有效维度有关？"
+    problem_en: "Does the growing distortion in autoregressive video generation stem from a loss of effective dimensions in the model’s representations?"
     note: 揭示自回归视频世界模型误差累积与表示维度坍塌的关联，提出表示正则化稳定长程生成。
     note_en: "Reveals a link between error accumulation and representation dimensional collapse in autoregressive video world models, and introduces representation regularization to stabilize long-horizon generation."
 
@@ -430,6 +520,9 @@ papers:
       arxiv: "2606.31918"
     features: {}
     tags: [视频修复, 车辆插入, 3DGS]
+    question_id: Q3
+    problem: "在驾驶视频中插入一辆车后，怎样利用点云让它在每一帧都出现在指定位置？"
+    problem_en: "When inserting a vehicle into driving footage, how can point clouds keep it at the intended location in each frame?"
     note: 点云条件视频修复实现可控车辆插入，并提取 3DGS 支持实时渲染。
     note_en: "Uses point-cloud-conditioned video inpainting for controllable vehicle insertion, and extracts 3DGS for real-time rendering."
 
@@ -443,6 +536,9 @@ papers:
       arxiv: "2608.03330"
     features: {longhorizon: true}
     tags: [长期预测, 多项式表示, 扩散生成]
+    question_id: Q4
+    problem: "向远期推演车流时，用多项式描述道路和轨迹能否让车辆运动持续符合运动学约束？"
+    problem_en: "Can polynomial descriptions of roads and trajectories keep vehicle motion kinematically plausible over long traffic forecasts?"
     note: 多项式轨迹与地图表示 + 扩散生成，提升长期交通场景预测的泛化与运动学合理性。
     note_en: "Combines polynomial trajectory and map representations with diffusion generation to improve generalization and kinematic plausibility in long-term traffic-scene prediction."
 
@@ -457,6 +553,9 @@ papers:
       arxiv: "2607.18637"
     features: {action: true}
     tags: [条件扩散, 交互场景生成, 碰撞引导]
+    question_id: Q3
+    problem: "从同一前视画面出发，怎样联合生成车辆运动和底层控制，让车辆避开或发生碰撞？"
+    problem_en: "Starting from the same forward view, how can vehicle motion and low-level controls be generated together to avoid or induce a collision?"
     note: 前视条件联合去噪运动状态与低层控制，支持碰撞规避/碰撞引导的交互场景生成。
     note_en: "Jointly denoises motion states and low-level controls under forward-view conditioning, supporting interactive scenario generation for collision avoidance or collision guidance."
 
@@ -471,6 +570,9 @@ papers:
       arxiv: "2412.17226"
     features: {}
     tags: [LiDAR生成, 对象感知, 扩散模型]
+    question_id: Q1
+    problem: "合成激光雷达点云时，单独刻画物体并兼顾周围场景，能否保留检测器需要的形状细节？"
+    problem_en: "Can modeling individual objects alongside the surrounding scene preserve the shape details detectors need in synthetic LiDAR point clouds?"
     note: 从场景级生成下沉到对象-场景联合生成，验证生成 LiDAR 对 3D 检测等下游任务的增益。
     note_en: "Moves from scene-level generation to joint object-scene generation, demonstrating benefits of generated LiDAR for downstream tasks such as 3D detection."
 
@@ -484,6 +586,9 @@ papers:
       arxiv: "2607.14203"
     features: {closedloop: true}
     tags: [3DGS重建, 前馈, 场景仿真]
+    question_id: Q5
+    problem: "能否省去逐场景优化，直接从多视角行车记录重建可用于仿真的高斯场景？"
+    problem_en: "Can multi-view driving logs be turned directly into a Gaussian scene for simulation without per-scene optimization?"
     note: 单次前馈将多视角驾驶日志转为可仿真 3DGS 世界，1.5 秒重建且兼容闭环。
     note_en: "Converts multi-view driving logs into a simulatable 3DGS world in a single feed-forward pass, with reconstruction in 1.5 seconds and closed-loop compatibility."
 
@@ -498,6 +603,9 @@ papers:
       arxiv: "2605.13591"
     features: {}
     tags: [4DGS, 物理仿真, 场景编辑]
+    question_id: Q2
+    problem: "在重建的街景中移动某辆车后，怎样根据碰撞时的物理作用重新推演车辆轨迹？"
+    problem_en: "After a vehicle is repositioned in a reconstructed street scene, how can collision physics determine its subsequent trajectory?"
     note: 4DGS + 可微物质点法，支持实例级编辑与碰撞后轨迹的物理感知驾驶场景合成。
     note_en: "Combines 4DGS with a differentiable material point method for physics-aware driving-scene synthesis, supporting instance-level editing and post-collision trajectories."
 
@@ -512,6 +620,9 @@ papers:
       arxiv: "2606.16278"
     features: {}
     tags: [3DGS, 视频基础模型, 真实感增强]
+    question_id: Q9
+    problem: "修改高斯场景后，怎样修复渲染中的视觉瑕疵，同时保留用户指定的改动？"
+    problem_en: "After editing a Gaussian scene, how can visual artifacts in the rendering be corrected while preserving the requested changes?"
     note: 视频基础模型 + GateNet 自适应注入，将编辑后的 3DGS 渲染还原为真实驾驶视频。
     note_en: "Combines a video foundation model with adaptive GateNet injection to turn edited 3DGS renderings into realistic driving videos."
 
@@ -525,6 +636,9 @@ papers:
       arxiv: "2605.21032"
     features: {closedloop: true}
     tags: [4D重建, 物理一致性, 闭环仿真]
+    question_id: Q2
+    problem: "重建动态街景时，怎样区分背景建模误差和车辆运动误差，避免静止的道路看起来也在移动？"
+    problem_en: "How can background modeling errors be distinguished from vehicle motion errors so stationary roads stay still in reconstructed scenes?"
     note: 正交投影梯度 + 时间正则化解决静态-动态参数信用分配，实现物理一致 4D 重建。
     note_en: "Uses orthogonal projected gradients and temporal regularization to address credit assignment between static and dynamic parameters, enabling physically consistent 4D reconstruction."
 
@@ -539,6 +653,9 @@ papers:
       arxiv: "2605.17682"
     features: {}
     tags: [高斯占据, 连续4D, 运动规划]
+    question_id: Q1
+    problem: "能否连续地表示空间占据随时间的变化，让规划器直接查询任意未来时刻的路况？"
+    problem_en: "Can a continuous representation of changing occupancy let a planner query traffic conditions at any future instant?"
     note: 非自回归连续 4D 高斯占据世界模型，支持任意时刻查询与运动规划。
     note_en: "A non-autoregressive continuous 4D Gaussian occupancy world model supporting queries at arbitrary times and motion planning."
 
@@ -553,6 +670,9 @@ papers:
       arxiv: "2605.22809"
     features: {}
     tags: [传感器转换, 跨具身, 多模态生成]
+    question_id: Q8
+    problem: "网络上的单目行车视频能否转换成另一辆车的多相机和激光雷达会采集到的数据？"
+    problem_en: "Can monocular driving videos from the web be converted into the camera array and LiDAR observations of a different vehicle?"
     note: 生成式范式将网络单目行车视频转换为多视角相机 + 激光雷达多模态传感器数据。
     note_en: "A generative approach that converts monocular driving videos from the web into multimodal sensor data comprising multi-view cameras and LiDAR."
 
@@ -567,6 +687,9 @@ papers:
       arxiv: "2604.28111"
     features: {closedloop: true}
     tags: [3DGS环境, 强化学习, 轨迹探测]
+    question_id: Q6
+    problem: "在重建场景中试走多条候选轨迹，怎样把每条路线的总回报转成逐步指导驾驶策略的奖励？"
+    problem_en: "After trying several trajectories in a reconstructed scene, how can each total return become a step-by-step reward for the driving policy?"
     note: 3DGS 可微环境中多模态轨迹探测，将仿真回报转为密集奖励塑造端到端策略。
     note_en: "Probes multimodal trajectories in a differentiable 3DGS environment, converting simulation returns into dense rewards to shape end-to-end policies."
 
@@ -581,6 +704,9 @@ papers:
       arxiv: "2604.00969"
     features: {}
     tags: [双潜世界模型, 高斯表示, 预训练]
+    question_id: Q7
+    problem: "以高斯表示为基础的驾驶预训练，能否同时从空间占据变化和自车规划中学习？"
+    problem_en: "Can driving models built on Gaussian representations learn from both occupancy changes and ego planning during pretraining?"
     note: 双潜世界模型（占据流 + 规划流）实现高斯中心式自动驾驶预训练。
     note_en: "Uses dual latent world models, with occupancy and planning streams, for Gaussian-centric autonomous-driving pre-training."
 
@@ -595,6 +721,9 @@ papers:
       arxiv: "2606.30421"
     features: {}
     tags: [占据世界模型, 因果建模, 扩散规划]
+    question_id: Q6
+    problem: "未来各时刻哪些位置会被占用，扩散规划器怎样利用这些预测之间的时空依赖来选路？"
+    problem_en: "How can a diffusion planner use spatial and temporal dependencies between forecasts of which locations will be occupied to choose a route?"
     note: 占据世界模型多步预测作为扩散规划先验，显式建模时空因果依赖。
     note_en: "Uses multi-step occupancy-world-model predictions as priors for diffusion planning, explicitly modeling spatiotemporal causal dependencies."
 
@@ -609,6 +738,9 @@ papers:
       arxiv: "2603.08254"
     features: {}
     tags: [4D重建, 点图, 动态场景]
+    question_id: Q1
+    problem: "场景中车辆在移动时，怎样用点图同时重建当前几何并预测物体未来的位置？"
+    problem_en: "As vehicles move, how can point maps capture the current scene geometry and predict future object positions?"
     note: 扩展 VGGT 至动态 4D，联合预测当前与未来点图并引入运动感知注意力。
     note_en: "Extends VGGT to dynamic 4D, jointly predicting current and future point maps and introducing motion-aware attention."
 
@@ -623,6 +755,9 @@ papers:
       arxiv: "2603.16306"
     features: {}
     tags: [场景修复, 时空一致, 扩散Transformer]
+    question_id: Q4
+    problem: "修复行车视频时，怎样让同一物体在相邻帧和不同相机的画面中都保持一致？"
+    problem_en: "When restoring driving videos, how can the same object stay consistent across successive frames and different cameras?"
     note: 交错扩散 Transformer 建模时序依赖与跨相机一致性，实现 4D 驾驶场景修复。
     note_en: "Uses an interleaved diffusion Transformer to model temporal dependencies and cross-camera consistency for 4D driving-scene restoration."
 
@@ -637,6 +772,9 @@ papers:
       arxiv: "2606.29374"
     features: {}
     tags: [动态高斯, 前馈重建, 增密策略]
+    question_id: Q5
+    problem: "前馈重建动态街景时，模型能否自行学会哪些位置值得增加高斯点？"
+    problem_en: "Can a feed-forward model learn where to add Gaussian primitives when reconstructing dynamic streets?"
     note: 自监督增密策略 + 几何正则化，实现高效前馈动态城市高斯重建。
     note_en: "Combines self-supervised densification with geometric regularization for efficient feed-forward dynamic urban Gaussian reconstruction."
 
@@ -650,6 +788,9 @@ papers:
       arxiv: "2605.25373"
     features: {}
     tags: [3DGS编辑, 物理感知, 道路几何插入]
+    question_id: Q2
+    problem: "从单张图像向街景中加入路面起伏后，怎样让车辆运动随新路面几何一起变化？"
+    problem_en: "After adding road surface irregularities from a single image, how can vehicle motion adapt to the new road geometry?"
     note: 单图驱动道路几何插入并耦合车辆动力学，实现物理感知的 3DGS 编辑。
     note_en: "Uses a single image to drive road-geometry insertion and couples it with vehicle dynamics for physics-aware 3DGS editing."
 
@@ -664,6 +805,9 @@ papers:
       arxiv: "2605.23406"
     features: {}
     tags: [LiDAR生成, 路侧感知, 跨视角]
+    question_id: Q8
+    problem: "路侧传感器观测到的车流，能否转成车载激光雷达视角下可用于端到端驾驶的数据？"
+    problem_en: "Can roadside observations of traffic be converted into onboard LiDAR data suitable for end-to-end driving?"
     note: 从路侧传感器观测生成端到端自动驾驶可用 LiDAR 数据。
     note_en: "Generates LiDAR data usable for end-to-end autonomous driving from roadside sensor observations."
 
@@ -678,6 +822,9 @@ papers:
       arxiv: "2608.16354"
     features: {action: true}
     tags: [推理加速, 动作感知缓存, 扩散驾驶生成]
+    question_id: Q5
+    problem: "自车动作变化时，扩散模型在多轮去噪之间还能复用哪些空间特征？"
+    problem_en: "As ego actions change, which spatial features can a diffusion model reuse across denoising steps?"
     note: 针对扩散驾驶世界模型的动作感知 KV 缓存策略，在多步去噪中复用空间不变特征，显著提升生成吞吐量。
     note_en: "An action-aware KV caching strategy for diffusion driving world models that reuses spatially invariant features across multi-step denoising, substantially improving generation throughput."
 
@@ -692,6 +839,9 @@ papers:
       arxiv: "2608.16234"
     features: {action: true}
     tags: [3DGS驾驶世界模型, 语言接地, 4D编辑, 场景理解]
+    question_id: Q1
+    problem: "怎样把语言中的对象和位置对应到同一高斯场景，让模型既能回答问题又能按指令编辑场景？"
+    problem_en: "How can references to objects and locations be grounded in a shared Gaussian scene so a model can answer questions and carry out edits?"
     note: 语言接地的 3D 高斯驾驶世界模型，统一场景理解、语言推理、可控 4D 编辑与多模态生成，弥补现有方法缺乏显式 3D 表示的不足。
     note_en: "A language-grounded 3D Gaussian driving world model unifying scene understanding, language reasoning, controllable 4D editing, and multimodal generation, addressing the lack of explicit 3D representations in existing methods."
 
@@ -706,6 +856,9 @@ papers:
       arxiv: "2504.10485"
     features: {}
     tags: [解耦扩散, 自适应场景生成, 行为建模]
+    question_id: Q3
+    problem: "生成车流时，怎样让周车及时响应自车动作，又能在稍后达到预设的目标状态？"
+    problem_en: "How can simulated traffic respond promptly to ego actions while still reaching a specified target state later?"
     note: 解耦扩散实现自适应场景生成，用于行为层面的交互式场景建模。
     note_en: "Uses decoupled diffusion for adaptive scene generation and interactive scene modeling at the behavioral level."
 
@@ -720,6 +873,9 @@ papers:
       arxiv: "2512.07661"
     features: {}
     tags: [优化引导, 扩散模型, 交互场景生成]
+    question_id: Q2
+    problem: "刻意生成险些相撞的场景时，怎样让各车轨迹仍符合物理约束和驾驶习惯？"
+    problem_en: "When deliberately generating near collisions, how can each vehicle’s trajectory still respect physical constraints and typical driving behavior?"
     note: 用优化引导扩散生成可交互场景，强化交互约束下的场景生成质量。
     note_en: "Uses optimization-guided diffusion to generate interactive scenes, improving generation quality under interaction constraints."
 
@@ -734,6 +890,9 @@ papers:
       arxiv: "2604.22240"
     features: {longhorizon: true}
     tags: [语言引导, 占据空间, 多车行为生成]
+    question_id: Q4
+    problem: "按文字脚本分段生成多车交互时，怎样让下一段占据序列接续各车此前的运动？"
+    problem_en: "When generating multi-vehicle interactions from a script in segments, how can each new occupancy sequence continue every vehicle’s previous motion?"
     note: 由自然语言脚本生成 4D occupancy 中的连续多车行为，history-prefix anchoring 保持长时序一致性。
     note_en: "Generates continuous multi-vehicle behaviors in 4D occupancy from natural-language scripts, using history-prefix anchoring to maintain long-term temporal consistency."
 
@@ -748,6 +907,9 @@ papers:
       arxiv: "2606.19836"
     features: {closedloop: true}
     tags: [环境重建, 安全关键场景, 后训练]
+    question_id: Q6
+    problem: "从实车日志重建的交互场景中，怎样构造少见的危险变体来继续训练驾驶策略？"
+    problem_en: "How can interactive scenes reconstructed from driving logs be varied to create rare hazards for further policy training?"
     note: 从真实日志重建高保真交互环境并外推安全关键变体，驱动策略后训练。
     note_en: "Reconstructs high-fidelity interactive environments from real logs and extrapolates safety-critical variants to drive policy post-training."
 
@@ -761,6 +923,9 @@ papers:
       arxiv: "2607.10630"
     features: {}
     tags: [对抗世界模型, 自博弈, 运动规划]
+    question_id: Q6
+    problem: "怎样找出最能暴露规划器弱点的周车组合，让它们协同充当训练对手？"
+    problem_en: "How can we identify the combination of nearby vehicles that best exposes a planner’s weaknesses and train against their coordinated maneuvers?"
     note: 将预测世界模型转化为角色化对手，通过反事实信用分配学习稀疏对抗联盟。
     note_en: "Turns predictive world models into role-based adversaries, using counterfactual credit assignment to learn sparse adversarial coalitions."
 
@@ -775,6 +940,9 @@ papers:
       arxiv: "2604.16406"
     features: {}
     tags: [自博弈, 高速交通, 行为仿真]
+    question_id: Q8
+    problem: "只在合成场景中自博弈，能否模拟未见过的高速公路行车记录中的车辆互动？"
+    problem_en: "Can self-play in synthetic scenes alone reproduce interactions in unseen highway driving logs?"
     note: 上下文感知的异构自博弈策略，零样本迁移至 512 个真实高速交互场景。
     note_en: "Context-aware heterogeneous self-play policies with zero-shot transfer to 512 real highway interaction scenarios."
 
@@ -788,6 +956,9 @@ papers:
       arxiv: "2606.19641"
     features: {closedloop: true}
     tags: [自博弈, 像素级仿真, 端到端驾驶]
+    question_id: Q7
+    problem: "没有人类轨迹示范，只看图像的驾驶模型怎样向大规模自博弈中掌握完整场景状态的教师学习？"
+    problem_en: "Without human demonstrations, how can a vision-only driving model learn from a teacher with privileged scene information in large-scale self-play?"
     note: 高吞吐像素级自博弈仿真器 + DAgger 蒸馏特权教师，无需人类轨迹监督。
     note_en: "Combines a high-throughput pixel-level self-play simulator with DAgger distillation of privileged teachers, without human trajectory supervision."
 
@@ -802,6 +973,9 @@ papers:
       arxiv: "2607.00545"
     features: {}
     tags: [交通仿真, 轻量微调, 可控生成]
+    question_id: Q7
+    problem: "只有少量配对样本时，怎样让预训练交通模型学会按草图、行为编码或文字控制车流？"
+    problem_en: "With few paired examples, how can pretrained traffic models learn to control traffic from sketches, behavior codes or text?"
     note: FiLM 层轻量适配预训练交通模型，<1% 数据实现多模态可控仿真。
     note_en: "Uses FiLM layers to lightly adapt pre-trained traffic models, achieving multimodal controllable simulation with <1% of the data."
 
@@ -815,6 +989,9 @@ papers:
       arxiv: "2606.27123"
     features: {closedloop: true}
     tags: [条件扩散, 场景生成, 安全关键行为]
+    question_id: Q3
+    problem: "周车有多种可能走法时，怎样在闭环仿真中引导它们做出会威胁自车安全的动作？"
+    problem_en: "When nearby vehicles have several plausible maneuvers, how can a closed-loop simulation steer them toward actions that put the ego vehicle at risk?"
     note: 实例中心上下文 + 多模态提案先验的条件扩散，测试时引导塑造安全关键行为。
     note_en: "Conditional diffusion with instance-centric context and multimodal proposal priors, using test-time guidance to shape safety-critical behaviors."
 
@@ -829,6 +1006,9 @@ papers:
       arxiv: "2608.11407"
     features: {}
     tags: [场景生成, 轨迹填充, 扩散模型]
+    question_id: Q1
+    problem: "能否先用各车的起点和目标状态描述整个交通场景，再补全中间的行驶轨迹？"
+    problem_en: "Can a traffic scene be specified by each vehicle’s initial and goal states before filling in the trajectories between them?"
     note: 联合建模初始-目标状态对的高层场景生成，将轨迹生成降维为填充问题。
     note_en: "High-level scenario generation that jointly models initial-goal state pairs, reducing trajectory generation to an infilling problem."
 
@@ -843,6 +1023,9 @@ papers:
       arxiv: "2511.20325"
     features: {closedloop: true}
     tags: [闭环强化学习, 反事实合成, 世界模型Critic]
+    question_id: Q6
+    problem: "真实日志很少记录危险后果，世界模型能否模拟其他动作可能引发的险情，指导策略继续学习？"
+    problem_en: "When driving logs rarely show hazardous outcomes, can a world model simulate the risks of alternative actions to guide further policy training?"
     note: 通过反事实合成构造危险结果，将世界模型作为内部 critic 进行策略闭环后训练。
     note_en: "Constructs hazardous outcomes through counterfactual synthesis, using the world model as an internal critic for closed-loop policy post-training."
 
@@ -857,6 +1040,9 @@ papers:
       arxiv: "2608.12854"
     features: {}
     tags: [WAM, 语义推理, 预测动力学]
+    question_id: Q6
+    problem: "语义推理和对未来动态的预测分别给出驾驶建议时，怎样在同一个动作空间里协调两者？"
+    problem_en: "When semantic reasoning and predicted dynamics suggest driving maneuvers, how can they be reconciled in a shared action space?"
     note: 结构化动作空间协调语义推理与预测世界建模两条专门化通路，取得 NAVSIM SOTA。
     note_en: "Uses a structured action space to coordinate specialized pathways for semantic reasoning and predictive world modeling, achieving state-of-the-art results on NAVSIM."
 
@@ -871,6 +1057,9 @@ papers:
       arxiv: "2608.07468"
     features: {}
     tags: [WAM, 视频监督, 端到端驾驶]
+    question_id: Q6
+    problem: "训练时学习预测未来视频，能否让驾驶策略在推理时省去视频生成？"
+    problem_en: "Can a policy learn from future video prediction during training without having to generate video when making driving decisions?"
     note: 训练时未来视频监督 + 隔离注意力掩码，推理无需生成视频，达 91.5 PDMS。
     note_en: "Combines future-video supervision during training with isolating attention masks; inference requires no video generation and achieves 91.5 PDMS."
 
@@ -885,6 +1074,9 @@ papers:
       arxiv: "2608.10107"
     features: {}
     tags: [WAM, 4D一致性, 规划]
+    question_id: Q6
+    problem: "在去噪早期就约束预测画面的几何和运动一致性，能否减少不合理的未来画面对规划的误导？"
+    problem_en: "Can enforcing consistent geometry and motion early in denoising keep implausible future views from misleading a planner?"
     note: 几何基础模型提供 4D 一致性监督，决策导向时间步采样强化规划。
     note_en: "Uses a geometry foundation model to provide 4D-consistency supervision, with decision-oriented timestep sampling strengthening planning."
 
@@ -899,6 +1091,9 @@ papers:
       arxiv: "2605.28544"
     features: {action: true}
     tags: [WAM, 视频扩散, 自回归策略]
+    question_id: Q7
+    problem: "预训练视频模型已经学会场景如何变化，怎样让它进一步学会随画面演变连续输出驾驶动作？"
+    problem_en: "How can a pretrained video model use its knowledge of scene evolution to produce a sequence of driving actions as the scene unfolds?"
     note: 预训练视频扩散 Transformer 适配为自回归视频-动作策略，场景演化语义引导。
     note_en: "Adapts a pre-trained video diffusion Transformer into an autoregressive video-action policy, guided by scene-evolution semantics."
 
@@ -913,6 +1108,9 @@ papers:
       arxiv: "2607.02841"
     features: {closedloop: true}
     tags: [闭环强化学习, 残差策略, 大规模训练]
+    question_id: Q7
+    problem: "怎样分配算力，让驾驶策略在大批并行仿真中用闭环反馈学习修正航点？"
+    problem_en: "How can compute be allocated so a driving policy can learn waypoint corrections from closed-loop feedback in many parallel simulations?"
     note: 残差航点策略 + 异构仿真流水线，取得 Bench2Drive 与 CARLA longest6 SOTA。
     note_en: "Combines a residual waypoint policy with a heterogeneous simulation pipeline, achieving state-of-the-art results on Bench2Drive and CARLA longest6."
 
@@ -927,6 +1125,9 @@ papers:
       arxiv: "2606.16274"
     features: {longhorizon: true}
     tags: [交互图, 长程规划, 世界模型]
+    question_id: Q6
+    problem: "远期规划时，围绕自车建立的交互图能否帮助规划器预判周车之间的影响并避开碰撞？"
+    problem_en: "Can an ego-centric interaction graph help a long-range planner anticipate how nearby vehicles affect one another and avoid collisions?"
     note: 自车中心交互图 + 世界状态条件规划，降低碰撞率提升长程规划。
     note_en: "Combines ego-centric interaction graphs with world-state-conditioned planning to reduce collisions and improve long-horizon planning."
 
@@ -941,6 +1142,9 @@ papers:
       arxiv: "2605.31476"
     features: {}
     tags: [逆动力学, 未来预测, 轨迹优化]
+    question_id: Q6
+    problem: "模型预测出街景将怎样变化后，能否反推出自车每一步应当怎样移动来修正轨迹？"
+    problem_en: "Given a forecast of how the street scene will change, can a planner infer the ego motion needed at each step to refine its trajectory?"
     note: 逆动力学桥接未来预测与轨迹优化，将场景演化转为可执行运动增量。
     note_en: "Uses inverse dynamics to bridge future prediction and trajectory optimization, translating scene evolution into executable motion increments."
 
@@ -955,6 +1159,9 @@ papers:
       arxiv: "2608.10386"
     features: {action: true}
     tags: [潜世界模型, SAC, 样本效率]
+    question_id: Q6
+    problem: "在潜空间中模拟驾驶时，怎样让策略重复利用过去的行驶经验，减少采集新轨迹的需要？"
+    problem_en: "When simulating driving in latent space, how can a policy reuse past experience to reduce the need to collect new trajectories?"
     note: 循环状态空间世界模型 + 离策略 SAC + n 步估计，提升自动驾驶样本效率。
     note_en: "Combines a recurrent state-space world model, off-policy SAC, and n-step estimation to improve sample efficiency in autonomous driving."
 
@@ -968,6 +1175,9 @@ papers:
       arxiv: "2607.13410"
     features: {}
     tags: [动力学先验, 跨底盘迁移, BEV世界模型]
+    question_id: Q8
+    problem: "换用动力学特性不同的底盘后，能否只替换自车运动模型就沿用原有的路况预测能力？"
+    problem_en: "After switching to a chassis with different dynamics, can the original traffic predictor be reused by changing only the ego motion model?"
     note: 显式自车动力学先验解耦 BEV 世界模型，支持零样本跨底盘迁移。
     note_en: "Uses explicit ego-dynamics priors to decouple a BEV world model, supporting zero-shot transfer across chassis."
 
@@ -982,6 +1192,9 @@ papers:
       arxiv: "2605.10426"
     features: {}
     tags: [VLA, 专家Token, 扩散规划]
+    question_id: Q6
+    problem: "扩散规划器怎样综合道路几何、参与者交互、场景演化和候选轨迹等不同专家的判断？"
+    problem_en: "How can a diffusion planner combine expert predictions about road geometry, road user interactions, scene evolution and candidate trajectories?"
     note: 四类专家 token（交互/几何/演化/轨迹）+ 扩散层级融合规划器。
     note_en: "Combines four types of expert tokens, for interaction, geometry, evolution, and trajectories, with a diffusion-based hierarchical-fusion planner."
 
@@ -996,6 +1209,9 @@ papers:
       arxiv: "2607.08375"
     features: {}
     tags: [VLA, 世界认知, 博弈推理]
+    question_id: Q6
+    problem: "推理其他司机会怎样回应自车时，怎样把对各方意图的判断转成相互协调的多车轨迹？"
+    problem_en: "When reasoning about how other drivers will respond, how can estimates of everyone’s intentions be translated into coordinated vehicle trajectories?"
     note: 语义级世界认知 + 生成级世界演化双层级，博弈链式推理与多智能体轨迹生成。
     note_en: "Combines semantic-level world cognition and generative-level world evolution, with game-theoretic chain reasoning and multi-agent trajectory generation."
 
@@ -1010,6 +1226,9 @@ papers:
       arxiv: "2607.20988"
     features: {}
     tags: [VLA, 混合世界模型, 噪声鲁棒性]
+    question_id: Q9
+    problem: "预训练时兼顾画面重建和潜在特征预测，能否让驾驶模型在输入带噪声时仍选对动作？"
+    problem_en: "Can pretraining on both frame reconstruction and latent feature prediction help a driving model choose the right actions under noisy inputs?"
     note: 像素级监督与潜表征学习统一的混合世界 VLA，首个噪声鲁棒性分析。
     note_en: "A hybrid world VLA unifying pixel-level supervision and latent representation learning, with the first noise-robustness analysis."
 
@@ -1024,6 +1243,9 @@ papers:
       arxiv: "2606.06014"
     features: {}
     tags: [风格动力学, 语义代价图, 规划]
+    question_id: Q6
+    problem: "如何把世界模型的潜在状态转成规划代价图，让同一路况下的路线选择体现不同驾驶风格？"
+    problem_en: "How can latent world states become planning cost maps that reflect different driving styles when choosing routes in the same traffic conditions?"
     note: 从潜表示解码风格条件四通道语义代价图，桥接潜世界模型与规划。
     note_en: "Decodes style-conditioned four-channel semantic cost maps from latent representations, bridging latent world models and planning."
 
@@ -1038,6 +1260,9 @@ papers:
       arxiv: "2603.14948"
     features: {}
     tags: [轨迹感知, 视觉-运动表征, 规划]
+    question_id: Q6
+    problem: "把候选轨迹与沿途可能看到的画面一起评分，能否帮助规划器选出更合适的路线？"
+    problem_en: "Can scoring candidate trajectories alongside the views expected along them help a planner choose a better route?"
     note: 轨迹感知驾驶世界模型统一视觉与运动表征，未来感知奖励器选优轨迹。
     note_en: "A trajectory-aware driving world model unifying visual and motion representations, with a future-aware reward model selecting trajectories."
 
@@ -1052,6 +1277,9 @@ papers:
       arxiv: "2606.29879"
     features: {}
     tags: [VLM规划, 层级精修, 未来帧监督]
+    question_id: Q6
+    problem: "视觉语言模型给出粗略路线后，怎样利用未来帧监督学到的隐特征逐层修正航点？"
+    problem_en: "After a vision-language model proposes a rough route, how can latent features learned with future-frame supervision refine its waypoints layer by layer?"
     note: VLM 粗规划 + 前瞻级联规划器逐层精修，注入未来帧生成监督。
     note_en: "Combines VLM coarse planning with a foresight-based cascaded planner for layer-wise refinement, incorporating future-frame generation supervision."
 
@@ -1066,6 +1294,9 @@ papers:
       arxiv: "2608.12932"
     features: {realtime: true}
     tags: [VLA, 推理加速, 算法-系统协同]
+    question_id: Q5
+    problem: "从编码连续车载画面到语言推理和轨迹生成，哪些计算可以复用或并行以缩短驾驶决策延迟？"
+    problem_en: "From encoding successive camera frames to reasoning and trajectory generation, which computations can be reused or parallelized to reduce driving latency?"
     note: 算法-系统协同压缩 VLA 四级瓶颈，10B 模型从 1.4Hz 提升至 6.6Hz。
     note_en: "Uses algorithm-system co-design to compress four levels of VLA bottlenecks, increasing the inference speed of a 10B model from 1.4 Hz to 6.6 Hz."
 
@@ -1080,6 +1311,9 @@ papers:
       arxiv: "2606.17386"
     features: {closedloop: true}
     tags: [自博弈预训练, 无示教, 策略学习]
+    question_id: Q8
+    problem: "没有专家示范，怎样把在矢量仿真中通过自博弈学到的驾驶策略迁移到相机图像上？"
+    problem_en: "Without expert demonstrations, how can a driving policy learned through self-play in a vector simulator transfer to camera inputs?"
     note: 矢量仿真自博弈预训练 + 视觉骨干潜空间对齐，无需专家示教即可学习驾驶。
     note_en: "Combines self-play pre-training in vector simulation with latent-space alignment of a visual backbone, learning driving policies without expert demonstrations."
 
@@ -1094,6 +1328,9 @@ papers:
       arxiv: "2607.09138"
     features: {}
     tags: [物体恒存性, 遮挡, 预测规划]
+    question_id: Q4
+    problem: "周车暂时被遮挡时，怎样让驾驶模型记住它还在场，并继续预测它的位置？"
+    problem_en: "When a nearby vehicle is briefly occluded, how can a driving model remember it is still present and keep predicting its position?"
     note: 解耦存在性与可观测性，时序传播 actor 查询实现遮挡下的感知预测规划。
     note_en: "Decouples existence from observability, using temporal propagation of actor queries for perception, prediction, and planning under occlusion."
 
@@ -1107,6 +1344,9 @@ papers:
       arxiv: "2608.10618"
     features: {closedloop: true}
     tags: [竞速, 认知-物理边界, 闭环精修]
+    question_id: Q6
+    problem: "赛车逼近操控极限时，能否从此前成功和失控的经历中预测哪些动作仍然可行？"
+    problem_en: "As a race car approaches its handling limits, can past successes and losses of control help predict which maneuvers remain feasible?"
     note: 从极限成败学习预测世界模型，256.3km/h 下闭环精修认知-物理边界。
     note_en: "Learns a predictive world model from successes and failures at the limits, refining cognitive-physical boundaries in closed loop at 256.3 km/h."
 
@@ -1121,6 +1361,9 @@ papers:
       arxiv: "2509.20102"
     features: {}
     tags: [对抗生成, 偏好对齐, 测试时调节]
+    question_id: Q10
+    problem: "测试时，能否无需重训就灵活调节周车的对抗强度，并兼顾行为真实性？"
+    problem_en: "Can tests adjust how aggressively nearby vehicles challenge a driving system while retaining realistic behavior, without retraining?"
     note: 将对抗性与真实性作为可权衡软偏好，测试时模型权重插值连续调节攻击强度。
     note_en: "Treats adversariality and realism as soft preferences that can be traded off, continuously adjusting attack strength through test-time model-weight interpolation."
 
@@ -1135,6 +1378,9 @@ papers:
       arxiv: "2603.15221"
     features: {closedloop: true}
     tags: [对抗训练, 零和博弈, 长尾鲁棒性]
+    question_id: Q6
+    problem: "驾驶策略逐渐学会应对罕见险情后，怎样让对手随之调整行为，继续暴露策略的薄弱环节？"
+    problem_en: "As a driving policy learns to handle rare hazards, how can opponents adapt their behavior to keep exposing its weaknesses?"
     note: 零和马尔可夫博弈 + 迭代偏好学习逼近最优对手分布，attacker-defender 共演化。
     note_en: "Combines a zero-sum Markov game with iterative preference learning to approximate the optimal adversary distribution, with attacker-defender co-evolution."
 
@@ -1149,6 +1395,9 @@ papers:
       arxiv: "2606.14032"
     features: {}
     tags: [对抗训练, 偏好对齐, 课程学习]
+    question_id: Q6
+    problem: "怎样根据驾驶策略当前的表现，挑出有挑战但仍有机会成功应对的对抗场景来训练它？"
+    problem_en: "How can a driving policy’s current performance guide the choice of adversarial training scenarios that are challenging yet solvable?"
     note: 偏好对齐生成可解决场景 + 行为指纹能力预测，动态课程采样降低 40.6% 训练步。
     note_en: "Combines preference-aligned generation of solvable scenarios with capability prediction from behavioral fingerprints, reducing training steps by 40.6% through dynamic curriculum sampling."
 
@@ -1163,6 +1412,9 @@ papers:
       arxiv: "2606.03678"
     features: {}
     tags: [帕累托演化, LLM智能体, 安全关键场景]
+    question_id: Q10
+    problem: "语言模型反复修改测试场景时，如何筛选既能暴露驾驶缺陷又符合真实交通规律的案例？"
+    problem_en: "As a language model revises test scenarios, how can we select cases that expose driving failures while remaining true to real traffic?"
     note: 仿真锚定 actor-critic + 自演化评估器路由，帕累托档案保持攻击-真实权衡。
     note_en: "Combines a simulation-anchored actor-critic with self-evolving evaluator routing, using a Pareto archive to preserve the attack-realism trade-off."
 
@@ -1177,6 +1429,9 @@ papers:
       arxiv: "2501.15850"
     features: {}
     tags: [LLM, 对抗测试, 攻击者选择]
+    question_id: Q10
+    problem: "在已有交通场景中，先改变哪辆车的轨迹最有可能暴露被测自动驾驶系统的弱点？"
+    problem_en: "In an existing traffic scene, which vehicle’s trajectory should be changed first to expose weaknesses in the driving system under test?"
     note: 多个 LLM agent 识别最适合作为攻击者的交通参与者，再优化其轨迹形成迭代反馈。
     note_en: "Uses multiple LLM agents to identify traffic participants most suitable as attackers, then optimizes their trajectories to form iterative feedback."
 
@@ -1190,6 +1445,9 @@ papers:
       arxiv: "2505.00972"
     features: {}
     tags: [对抗轨迹, 意图推断, 在线检索]
+    question_id: Q10
+    problem: "测试中车流不断变化，怎样在线检索既有碰撞风险又切实可行的周车行驶方案？"
+    problem_en: "As traffic evolves during a test, how can a simulator retrieve feasible maneuvers for nearby vehicles that pose a collision risk?"
     note: 根据当前状态推断危险意图，生成可行的对抗轨迹，以 intent-planner memory 支持在线检索。
     note_en: "Infers hazardous intentions from the current state and generates feasible adversarial trajectories, with intent-planner memory supporting online retrieval."
 
@@ -1204,6 +1462,9 @@ papers:
       arxiv: "2607.04451"
     features: {}
     tags: [流匹配, 碰撞约束, 场景生成]
+    question_id: Q10
+    problem: "要专门测试追尾或侧撞，怎样让生成的轨迹满足指定的接触位置、车头朝向和碰撞严重程度？"
+    problem_en: "For rear-end or side-impact tests, how can generated trajectories meet specified contact points, vehicle headings and impact severity?"
     note: 硬约束定义四类碰撞，流匹配 + 高斯-牛顿投影保证碰撞类型可控。
     note_en: "Defines four collision types with hard constraints, combining flow matching and Gauss-Newton projection to ensure controllable collision types."
 
@@ -1218,6 +1479,9 @@ papers:
       arxiv: "2606.06423"
     features: {}
     tags: [流匹配, 安全关键, 快速生成]
+    question_id: Q5
+    problem: "能否只做一次前向计算就生成可信的车流，并引导关键车辆做出高风险动作？"
+    problem_en: "Can a single forward pass generate realistic traffic while steering key vehicles toward risky maneuvers?"
     note: 动作空间传输 + JVP 目标单次前向生成，输出空间引导关键智能体冒险。
     note_en: "Uses action-space transport and a JVP objective for single-forward-pass generation, with output-space guidance encouraging risk-taking by critical agents."
 
@@ -1232,6 +1496,9 @@ papers:
       arxiv: "2605.15654"
     features: {closedloop: true}
     tags: [闭环对抗, LLM, 强化学习]
+    question_id: Q6
+    problem: "驾驶策略逐渐适应城市险情时，能否用文字指令引导仿真器生成新的挑战，让策略继续学习？"
+    problem_en: "As a driving policy adapts to urban hazards, can text prompts guide a simulator to generate new challenges for further training?"
     note: LLM 整合知识/数据/对抗驱动 + RL 训练安全智能体，对抗场景与策略协同进化。
     note_en: "An LLM integrates knowledge-, data-, and adversarial-driven approaches, while RL trains safety agents, enabling adversarial scenarios and policies to co-evolve."
 
@@ -1246,6 +1513,9 @@ papers:
       arxiv: "2605.18895"
     features: {closedloop: true}
     tags: [碰撞知识库, 对抗场景生成, 闭环]
+    question_id: Q10
+    problem: "构造多车险情时，怎样从碰撞知识中推断哪辆车直接威胁自车、哪些车在配合它？"
+    problem_en: "When designing a multi-vehicle hazard, how can collision knowledge identify the vehicle posing the direct threat and the others supporting it?"
     note: 碰撞知识库 + 碰撞专家推断主辅对手角色，主-支撑单碰撞体推理。
     note_en: "Combines a collision knowledge base with a collision expert to infer primary and supporting adversary roles, using primary-support single-collider reasoning."
 
@@ -1260,6 +1530,9 @@ papers:
       arxiv: "2605.21168"
     features: {}
     tags: [约束优化, 关键场景, RSS]
+    question_id: Q10
+    problem: "怎样找到物理上仍有办法避险、现有驾驶系统却应对不了的临界场景？"
+    problem_en: "How can tests find borderline scenarios where evasive action is physically possible but the current driving system still fails?"
     note: RSS 物理可行性 + 在线风险预测器的约束多目标强化学习，生成边界带场景。
     note_en: "Uses constrained multi-objective reinforcement learning with RSS physical feasibility and an online risk predictor to generate scenarios in a boundary band."
 
@@ -1274,6 +1547,9 @@ papers:
       arxiv: "2605.13751"
     features: {}
     tags: [责任归因, 对抗场景, 法规对齐]
+    question_id: Q10
+    problem: "怎样生成符合物理约束的碰撞测试场景，让事故责任能够依据交通规则判定？"
+    problem_en: "How can collision tests be generated that respect physical constraints and allow responsibility to be assigned under traffic rules?"
     note: 上下文感知对手选择 + 生成对抗策略，碰撞场景可归责且法规对齐。
     note_en: "Combines context-aware adversary selection with adversarial policy generation, producing collision scenarios with responsibility attribution and regulatory alignment."
 
@@ -1287,6 +1563,9 @@ papers:
       arxiv: "2605.04366"
     features: {}
     tags: [流匹配, VAE, 安全关键场景]
+    question_id: Q7
+    problem: "危险驾驶样本稀少时，怎样结合实车与仿真数据，把普通路况批量转成多样而可信的险情？"
+    problem_en: "When hazardous driving examples are scarce, how can real and simulated data turn ordinary traffic into a diverse set of realistic hazards at scale?"
     note: 条件潜流匹配将名义场景分布匹配为安全关键 rollout。
     note_en: "Uses conditional latent flow matching to transform nominal scenario distributions into safety-critical rollouts."
 
@@ -1301,6 +1580,9 @@ papers:
       arxiv: "2606.29097"
     features: {}
     tags: [LLM对齐, 场景生成, 视频合成]
+    question_id: Q7
+    problem: "能否利用从实拍视频中提取并核验的场景，教语言模型生成符合当地交通分布的测试案例？"
+    problem_en: "Can verified scenarios extracted from driving footage teach a language model to generate test cases that match local traffic distributions?"
     note: 基于真实视频合成场景并验证对齐 LLM，生成场景使三模型碰撞率提升 10.8%。
     note_en: "Synthesizes scenarios from real videos and uses validation to align an LLM; the generated scenarios increase collision rates for three models by 10.8%."
 
@@ -1314,6 +1596,9 @@ papers:
       arxiv: "2606.31131"
     features: {}
     tags: [真实事故, LLM, 测试场景]
+    question_id: Q10
+    problem: "怎样将真实事故记录中的碰撞类别和事发环境转成仿真器可执行的驾驶测试？"
+    problem_en: "How can crash types and circumstances from real incident reports be turned into driving tests a simulator can execute?"
     note: 从 NHTSA 真实事故记录的类别与上下文信息出发，用 LLM 生成可执行测试场景。
     note_en: "Uses categories and contextual information from NHTSA real-world crash records as inputs to an LLM that generates executable test scenarios."
 
@@ -1328,6 +1613,9 @@ papers:
       arxiv: "2603.02542"
     features: {}
     tags: [LLM推演, 锚点引导, 扩散再生成]
+    question_id: Q3
+    problem: "语言模型只给出司机交互时的关键位置，怎样补全既符合驾驶意图又自然连贯的轨迹？"
+    problem_en: "Given only key positions from language models simulating interacting drivers, how can complete trajectories preserve driver intent and natural motion?"
     note: LLM 闭环驾驶员智能体生成锚点 + 扩散再生成完整轨迹，兼顾可控与真实。
     note_en: "Uses LLM closed-loop driver agents to generate anchors, followed by diffusion regeneration of complete trajectories, balancing controllability and realism."
 
@@ -1342,6 +1630,9 @@ papers:
       arxiv: "2603.04071"
     features: {}
     tags: [Token重采样, 可行性约束, 对抗场景]
+    question_id: Q10
+    problem: "逐步采样周车动作来制造险情时，怎样排除那些无论自车做什么都必然碰撞的情况？"
+    problem_en: "When sampling nearby vehicles’ actions step by step to create hazards, how can tests rule out collisions that no ego action could prevent?"
     note: 离散下一 token 预测 + 差分注意力 + 最大可行域约束的重采样生成对抗场景。
     note_en: "Generates adversarial scenarios through discrete next-token prediction, differential attention, and resampling constrained by a maximal feasible region."
 
@@ -1355,6 +1646,9 @@ papers:
       arxiv: "2603.03978"
     features: {}
     tags: [树搜索, 地图无关, 交互场景]
+    question_id: Q8
+    problem: "换到不同城市路网后，同一套搜索方法还能否从车流互动中找出多种符合实际的碰撞场景？"
+    problem_en: "On different urban road networks, can the same search method still uncover diverse, realistic collisions arising from traffic interactions?"
     note: MCTS + UCB/LCB 混合策略，地图无关 SUMO 微观模型生成交互场景。
     note_en: "Combines MCTS with a hybrid UCB/LCB strategy, using a map-agnostic SUMO microscopic model to generate interactive scenarios."
 
@@ -1368,6 +1662,9 @@ papers:
       arxiv: "2603.03574"
     features: {}
     tags: [HARA, ISO 26262, 参数化场景]
+    question_id: Q10
+    problem: "怎样把危害分析得出的汽车功能安全目标转成参数可调、能反复执行的驾驶测试场景？"
+    problem_en: "How can automotive functional safety goals from hazard analysis be translated into repeatable driving tests with adjustable scenario parameters?"
     note: HARA 驱动的参数化安全场景框架，映射 ISO 26262 安全目标。
     note_en: "A HARA-driven parameterized safety-scenario framework that maps ISO 26262 safety goals."
 
@@ -1382,6 +1679,9 @@ papers:
       arxiv: "2603.21427"
     features: {}
     tags: [参数优化, RL对手, 有效性校验]
+    question_id: Q10
+    problem: "同时搜索初始路况和周车后续动作时，怎样剔除因场景本身不合规而产生的失败案例？"
+    problem_en: "When searching over initial traffic conditions and subsequent maneuvers, how can tests filter out failures caused by invalid scenarios?"
     note: RL 对手 + 时序逻辑有效性 + 遗传算法搜索初始条件，有效失败率提升 60-70%。
     note_en: "Combines RL adversaries, temporal-logic validity, and genetic-algorithm search for initial conditions, increasing the valid failure rate by 60-70%."
 
@@ -1396,6 +1696,9 @@ papers:
       arxiv: "2603.10940"
     features: {}
     tags: [形式规范, 场景生成, 覆盖率]
+    question_id: Q10
+    problem: "给定一条时序逻辑安全规范，怎样系统覆盖它允许的初始路况及后续变化？"
+    problem_en: "Given a safety requirement in temporal logic, how can a test suite systematically cover the initial traffic scenes and continuations it permits?"
     note: 从 LTLf 形式规范系统生成所有初始场景与续延，覆盖率为最佳基线 2 倍。
     note_en: "Systematically generates all initial scenarios and continuations from LTLf formal specifications, with twice the coverage of the best baseline."
 
@@ -1409,6 +1712,9 @@ papers:
       arxiv: "2603.11534"
     features: {}
     tags: [风险可控, 多视角扩散, DPO]
+    question_id: Q3
+    problem: "调高指定的风险等级后，怎样让多视角视频中的车辆互动体现相应的危险程度？"
+    problem_en: "When the requested risk level rises, how can vehicle interactions in multi-view video reflect the corresponding increase in danger?"
     note: 风险等级 + 物理风险建模驱动多视角扩散，区域感知 DPO 聚焦动态区。
     note_en: "Uses risk levels and physical risk modeling to drive multi-view diffusion, with region-aware DPO focusing on dynamic regions."
 
@@ -1422,6 +1728,9 @@ papers:
       arxiv: "2608.10403"
     features: {}
     tags: [威胁引导, 场景扰动, 在线强化学习]
+    question_id: Q6
+    problem: "在线训练驾驶策略时，改变场景中哪些物体最能让当前策略学会应对威胁？"
+    problem_en: "During online training, which objects in a scene should be perturbed to help the current driving policy learn to handle threats?"
     note: 策略感知场景编码器选择关键物体扰动，威胁引导生成高训练价值安全场景。
     note_en: "A policy-aware scene encoder selects critical objects to perturb, with threat-guided generation producing safety scenarios of high training value."
 
@@ -1436,6 +1745,9 @@ papers:
       arxiv: "2606.17482"
     features: {}
     tags: [可解释AI, 对抗场景, 失败分析]
+    question_id: Q6
+    problem: "知道驾驶策略为什么在某处失误后，能否针对这个原因生成新的训练场景？"
+    problem_en: "Once a driving policy’s failure has been explained, can new training scenarios target the specific cause?"
     note: 先用可解释 AI 分析策略失败再定向生成对抗场景，提升鲁棒性。
     note_en: "First uses explainable AI to analyze policy failures, then generates targeted adversarial scenarios to improve robustness."
 
@@ -1450,6 +1762,9 @@ papers:
       arxiv: "2512.10958"
     features: {}
     tags: [世界模型评价, 多维基准, 人类偏好]
+    question_id: Q10
+    problem: "驾驶视频看起来逼真时，怎样进一步检验模型能否重现实景、遵循动作并支持下游任务？"
+    problem_en: "When driving videos look realistic, how can we also test whether the model reconstructs real scenes, follows actions and supports downstream tasks?"
     note: 从生成、重建、动作跟随、下游任务和人类偏好五个方面评价驾驶世界模型。
     note_en: "Evaluates driving world models along five dimensions: generation, reconstruction, action following, downstream tasks, and human preferences."
 
@@ -1464,6 +1779,9 @@ papers:
       arxiv: "2603.01637"
     features: {}
     tags: [交通规则推理, 基准测试, 组合泛化]
+    question_id: Q10
+    problem: "多条交通规则同时适用时，怎样测试驾驶系统能否把它们结合起来作出正确判断？"
+    problem_en: "When several traffic rules apply at once, how can a test tell whether a driving system combines them correctly?"
     note: 组合式交通规则推理基准，评估驾驶系统对复杂规则的理解能力。
     note_en: "A compositional traffic-rule reasoning benchmark evaluating driving systems' understanding of complex rules."
 
@@ -1478,6 +1796,9 @@ papers:
       arxiv: "2608.11174"
     features: {}
     tags: [潜世界模型, 规划质量, 评价]
+    question_id: Q10
+    problem: "评估潜空间世界模型时，怎样把模型预测能力和规划器误选不可行路径的风险都计入评分？"
+    problem_en: "How can a score for latent world models reflect both predictive ability and the risk that a planner selects an infeasible path?"
     note: 诊断潜世界模型中与规划相关的质量问题的评价分数。
     note_en: "An evaluation score diagnosing planning-relevant quality issues in latent world models."
 
@@ -1491,6 +1812,9 @@ papers:
       arxiv: "2608.11601"
     features: {}
     tags: [反事实预测, 因果可识别性, 分析]
+    question_id: Q2
+    problem: "日志只记录了司机实际采取的动作，满足什么条件才能推断换个动作会发生什么？"
+    problem_en: "If a log records only the action a driver took, under what conditions can we infer what would have happened under a different action?"
     note: 形式化驾驶世界模型作为反事实仿真器的条件，分析因果可识别性与估计偏差。
     note_en: "Formalizes the conditions under which driving world models can serve as counterfactual simulators, analyzing causal identifiability and estimation bias."
   
@@ -1504,6 +1828,9 @@ papers:
       arxiv: "2608.19085"
     features: {action: true}
     tags: [JEPA, 对齐轨迹与未来表征，世界动作模型]
+    question_id: Q6
+    problem: "候选轨迹在几何上很相似却可能带来不同风险，怎样让预测的未来特征体现这种差别？"
+    problem_en: "When geometrically similar trajectories carry different risks, how can predicted future features capture that difference?"
     note: 通过将轨迹与未来表征对齐，从而提高驾驶世界模型的性能。
     note_en: "Improves driving-world-model performance by aligning trajectories with future representations."
 
@@ -1518,6 +1845,9 @@ papers:
       project: "https://yiren-lu.com/project_pages/geowam/"
     features: {action: true, closedloop: true}
     tags: [几何世界模型, 未来点云预测, 世界动作模型]
+    question_id: Q1
+    problem: "用点云几何代替像素来描述未来街景，能否为自车轨迹预测保留更有用的空间信息？"
+    problem_en: "Does representing future street scenes with point cloud geometry instead of pixels preserve more useful spatial information for ego trajectory prediction?"
     note: 主张以点云几何而非像素作为驾驶世界模型的状态空间，通过预训练预测未来场景几何、再由几何条件动作头预测自车轨迹，开环与闭环评测均显著优于基于图像的 WAM。
     note_en: "Advocates using point-cloud geometry as the state space of driving world models rather than pixels. Pre-training predicts future scene geometry, and a geometry-conditioned action head then predicts ego trajectories; both open-loop and closed-loop evaluations significantly outperform image-based WAMs."
 
@@ -1532,6 +1862,9 @@ papers:
       arxiv: "2608.29772"
     features: {}
     tags: [主动学习, 自我感知, 长尾事件, 持续改进, 数据引擎]
+    question_id: Q9
+    problem: "遇到罕见路况时，驾驶系统能否察觉自己应付不了、及时求助，并从接管经历中学习？"
+    problem_en: "In rare traffic situations, can a driving system recognize its limits, seek help in time and learn from the intervention?"
     note: 指出驾驶系统多从被动经验学习、缺乏「知道自己不会」的机制，罕见分布偏移与长尾事件因此导致突发失效；提出自我感知的主动学习框架，让智能体估计自身能力不足、及时求助人类，并把安全关键的偶遇转化为可学习的训练信号，实现自动驾驶系统的持续改进。
     note_en: "Observes that driving systems mostly learn from passive experience and lack a mechanism for recognizing what they cannot do, leading to abrupt failures under rare distribution shifts and long-tail events. Proposes a self-aware active-learning framework that lets agents estimate their own capability gaps, seek timely human assistance, and turn incidental safety-critical encounters into learnable training signals for continual improvement."
 
@@ -1547,6 +1880,9 @@ papers:
       project: "https://zyt-aim.github.io/ZYT-World/"
     features: {action: true, closedloop: true, longhorizon: true}
     tags: [鱼眼针孔, 一步生成, 闭环仿真, 重访记忆]
+    question_id: Q5
+    problem: "闭环驾驶中，怎样实时生成鱼眼和针孔相机的多路画面，同时保留各自的原始分辨率？"
+    problem_en: "How can a closed-loop driving simulator stream fisheye and pinhole views in real time while preserving each camera’s native resolution?"
     note: 按实车混合相机组原生生成四路超过 180° 的鱼眼和三路针孔，各自保持分辨率；自车运动、相机几何和交通参与者的框、朝向、灯色一起作为条件。40 步双向老师蒸馏成每帧只去噪一次的因果生成器，两张 GPU 上七路 720p 以 4 FPS 流式输出。可插拔记忆让车沿另一条轨迹回到同一地点时场景身份仍在；内部测试集上一步模型保住老师 90% 以上的 PSNR 和 SSIM，生成器快 107.7 倍。
     note_en: "Natively generates the vehicle's mixed camera rig: four fisheye views each exceeding 180 degrees and three pinhole views, preserving each camera's resolution. Conditioning combines ego motion, camera geometry, and traffic participants' boxes, headings, and traffic-light colors. A 40-step bidirectional teacher is distilled into a causal generator with one denoising step per frame, streaming seven 720p views at 4 FPS on two GPUs. Plug-and-play memory preserves scene identity when the vehicle returns to the same location along a different trajectory. On an internal test set, the one-step model retains more than 90% of the teacher's PSNR and SSIM, and the generator is 107.7 times faster."
 
@@ -1561,6 +1897,9 @@ papers:
       arxiv: "2609.22317"
     features: {action: true}
     tags: [事件分解, 增量修正, 轨迹打分, NAVSIM]
+    question_id: Q6
+    problem: "突发事件打乱常规车流时，怎样只修正受影响的未来特征，用它们重新评估候选轨迹？"
+    problem_en: "When an event disrupts routine traffic, how can a planner correct only the affected future features and use them to reassess candidate trajectories?"
     note: 先预测平时的场景演化并冻住该预测器，再对事件造成的偏差做有门控、有幅度限制的修正，修正后的特征给候选轨迹打分。全部 12,146 个 NAVSIM navtest 场景上，专家轨迹条件下的未来特征误差比只做常规预测低 5.35%，83.54% 的场景有改进，规划得分 91.05 EPDMS。
     note_en: "First predicts routine scene evolution and freezes the predictor, then applies gated, magnitude-limited corrections to event-induced deviations; the corrected features score candidate trajectories. Across all 12,146 NAVSIM navtest scenarios, future-feature error under expert-trajectory conditioning is 5.35% lower than with routine prediction alone, 83.54% of scenarios improve, and the planning score is 91.05 EPDMS."
 
@@ -1574,6 +1913,9 @@ papers:
       arxiv: "2609.24626"
     features: {action: true}
     tags: [场景图, 特权监督, 潜空间对齐, nuScenes]
+    question_id: Q1
+    problem: "只在训练时提供交通参与者的关系图，能否让视觉模型保留有助于规划的交互信息？"
+    problem_en: "Can providing graphs of relationships among road users only during training help visual representations retain interactions relevant to planning?"
     note: 在 LAW 上用 nuScenes 三维标注做成以交通参与者为中心的场景图，只在训练时把视觉潜状态对齐这张图的关系嵌入。推理时场景图和三维标注都丢掉。相对重训的 LAW，轨迹 L2 从 0.661 降到 0.622，碰撞率从 0.456 降到 0.217；结构化场景图优于无结构的文字描述。
     note_en: "Builds traffic-participant-centric scene graphs from nuScenes 3D annotations on top of LAW, aligning visual latent states with the graphs' relational embeddings only during training. Scene graphs and 3D annotations are discarded at inference. Relative to retrained LAW, trajectory L2 decreases from 0.661 to 0.622 and the collision rate from 0.456 to 0.217; structured scene graphs outperform unstructured text descriptions."
 
@@ -1588,6 +1930,9 @@ papers:
       arxiv: "2609.26299"
     features: {action: true}
     tags: [规划相关潜空间, 非对称耦合, 扩散规划, NAVSIM]
+    question_id: Q6
+    problem: "推理时只看当前前视图，怎样预测接下来几步的视觉和自车状态，供扩散规划器选择轨迹？"
+    problem_en: "Given only the current front view at inference, how can future visual and ego states be forecast several steps ahead to guide a diffusion planner?"
     note: JEPA 式潜世界模型预测多步视觉和自车状态，这些未来直接作为扩散规划器的条件。规划梯度只更新共享编码器，预测器被截断梯度，只用预测损失训练。推理只看当前前视图，纯模仿学习，没有强化学习和外部分数器。NAVSIM v1 为 89.9 PDMS，更大的 ViT-L 为 90.4；v2 单阶段 90.0 EPDMS。
     note_en: "A JEPA-style latent world model predicts multi-step visual and ego states, which directly condition a diffusion planner. Planning gradients update only the shared encoder; gradients to the predictor are stopped, and the predictor is trained only with the prediction loss. Inference uses only the current front view, with pure imitation learning, no reinforcement learning, and no external scorer. NAVSIM v1 results are 89.9 PDMS, or 90.4 with the larger ViT-L; single-stage v2 achieves 90.0 EPDMS."
 
@@ -1603,6 +1948,9 @@ papers:
       code: "https://github.com/nv-tlabs/omni-dreams"
     features: {action: true, realtime: true, closedloop: true, longhorizon: true}
     tags: [闭环仿真, 动作条件视频, 实时生成, Cosmos]
+    question_id: Q5
+    problem: "驾驶策略需要看完新画面才能再次决策，生成模型怎样及时把仿真状态和最新动作转成多路相机视频？"
+    problem_en: "When a driving policy needs fresh views to act again, how can a generator turn simulator state and the latest action into multi-camera video in time?"
     note: 从 Cosmos 中训、后训成动作条件的自回归驾驶视频世界模型，约 2.1 万小时。生成条件是过去画面、仿真器状态和当前驾驶动作，并与 Alpamayo 1、AlpaSim 闭环。2B 单相机在一张 GB300 上以 720p 达到 68 FPS；四相机版本用 16 张卡达到 105 FPS。由此后训的约 2B 世界–动作模型，在 Physical AI NuRec 上把碰撞率从 Alpamayo 1.5（约 10B）的 6.9% 降到 4.2%。
     note_en: "Uses mid-training and post-training of Cosmos over approximately 21,000 hours to produce an action-conditioned autoregressive driving-video world model. Generation is conditioned on past images, simulator states, and current driving actions, and runs in closed loop with Alpamayo 1 and AlpaSim. The 2B single-camera model reaches 68 FPS at 720p on one GB300; the four-camera version reaches 105 FPS on 16 GPUs. An approximately 2B world-action model post-trained with it reduces the collision rate on Physical AI NuRec from 6.9% for Alpamayo 1.5 (approximately 10B) to 4.2%."
 
@@ -1618,6 +1966,9 @@ papers:
       code: "https://github.com/HaoranZhuExplorer/AD-E2E-JEPA"
     features: {action: true}
     tags: [JEPA, 零样本规划, 目标图像, NAVSIM]
+    question_id: Q6
+    problem: "给定一张目标画面，能否直接比较不同轨迹预测出的视觉特征来选路，省去单独训练驾驶策略？"
+    problem_en: "Given a goal image, can a route be chosen by comparing predicted visual features across trajectories without training a separate driving policy?"
     note: 动作条件的 JEPA 不训练驾驶策略，用未来图像当目标，在轨迹词表里零样本选轨迹。可学习投影把规划用的 patch 减到 1/16、维度减到 1/4，推理约快 100 倍，8 帧展开、256 条候选大约 0.8 秒。平均 20 米外的目标，256 条候选时位移误差 4.0 米，8192 条时 2.8 米。NAVSIM v2 在 100 个场景上的零样本规划为 67.3/72.9 EPDMS（带安全乘积项）和 84.1/86.5 EPDMS†；自监督投影再用于模仿学习，EPDMS 从 80.2 到 85.4。
     note_en: "An action-conditioned JEPA uses future images as targets and selects trajectories zero-shot from a trajectory vocabulary, without training a driving policy. A learnable projection reduces planning patches to 1/16 and their dimensions to 1/4, making inference approximately 100 times faster; an 8-frame rollout with 256 candidates takes approximately 0.8 seconds. For goals averaging over 20 meters away, displacement error is 4.0 meters with 256 candidates and 2.8 meters with 8192. On 100 NAVSIM v2 scenarios, zero-shot planning achieves 67.3/72.9 EPDMS (with the safety product term) and 84.1/86.5 EPDMS†; reusing the self-supervised projection for imitation learning increases EPDMS from 80.2 to 85.4."
 
@@ -1633,6 +1984,9 @@ papers:
       code: "https://github.com/modaxiansheng/MomWorld"
     features: {action: true, longhorizon: true}
     tags: [场景动量, 长时程规划, 流匹配, nuScenes]
+    question_id: Q4
+    problem: "连续推演路况时，模型怎样保留稳定的运动趋势，又能在车流突变时及时舍弃过时的趋势？"
+    problem_en: "During a long traffic forecast, how can a model preserve stable motion trends yet discard them promptly when traffic changes abruptly?"
     note: 把场景动量和位形一起往未来滚：可学习的持续性留下稳定趋势，场景条件更新未来动力学，突变时用门控清掉旧动量。动量条件的流匹配再把基准轨迹对齐到预测的场景演化。nuScenes 上相对 MomAD，1–6 秒平均碰撞率降 12.2%；6 秒处 L2 从 2.45 米到 2.31 米，碰撞率从 2.13% 到 1.97%。
     note_en: "Rolls scene momentum and configuration forward together: learnable persistence retains stable trends, scene-conditioned updates adjust future dynamics, and gates clear old momentum at abrupt changes. Momentum-conditioned flow matching then aligns reference trajectories with predicted scene evolution. On nuScenes, average collision rate over 1-6 seconds decreases by 12.2% relative to MomAD; at 6 seconds, L2 decreases from 2.45 meters to 2.31 meters and collision rate from 2.13% to 1.97%."
 
@@ -1647,6 +2001,9 @@ papers:
       arxiv: "2609.33264"
     features: {}
     tags: [车辆动力学, 基准, CarSim, 视频世界模型]
+    question_id: Q10
+    problem: "视频中的车走对了路线，怎样进一步检验它的速度、姿态和动力学响应是否也正确？"
+    problem_en: "When a vehicle in a generated video follows the right path, how can we check whether its speed, pose and dynamic response are also correct?"
     note: 用 CARLA 画面配 CarSim 多体动力学，10080 组全因子配置，同步记录位置、速度和姿态，评 12 个驾驶视频世界模型的轨迹、运动学和动力学一致性。10/12 的轨迹指标已在真值 20% 以内，动力学一致性没有模型达到真值的 92%，画质和动力学得分只弱相关。DrivingWorld 最高，其后是 Cosmos 3 Nano 和 LTX-Video 2.5。数据和指标在接收后放出。
     note_en: "Pairs CARLA images with CarSim multibody dynamics in 10080 full-factorial configurations, synchronously recording position, velocity, and pose, and evaluates trajectory, kinematic, and dynamics consistency for 12 driving-video world models. Trajectory metrics for 10/12 models are already within 20% of ground truth, but no model reaches 92% of ground-truth dynamics consistency; visual quality and dynamics scores are only weakly correlated. DrivingWorld ranks highest, followed by Cosmos 3 Nano and LTX-Video 2.5. Data and metrics will be released after acceptance."
 
@@ -1663,6 +2020,9 @@ papers:
       code: "https://github.com/GuobaPei/World4Scorer"
     features: {action: true, closedloop: true}
     tags: [轨迹条件JEPA, 结果监督, 候选打分, NAVSIM]
+    question_id: Q6
+    problem: "真实日志只展示了实际行驶的路线，怎样用仿真补充其他候选路线的结果，教模型逐条打分？"
+    problem_en: "When logs show only the route actually driven, how can simulated outcomes for the alternatives teach a model to score each candidate?"
     note: 打分器是轨迹条件的 JEPA：每条候选轨迹预测一个状态，分数从该状态读出。仿真给所有候选标结果，真实日志里的未来只在训练时锚定已执行的那一条。全部 12,146 个 NAVSIM 测试场景上，v2 为 93.0 EPDMS，v1 为 94.0 PDMS。去掉惯性重排后是 91.4 EPDMS，同一评测下 DrivoR 为 90.7。把候选状态随机对调，PDMS 从 94.19 降到 79.73。Bench2Drive 上改过输入的系统为 73.27 Driving Score、成功率 46.36%，对照方法的训练数据和接口并不对齐。LeWM 和规划预算固定时，OGBench-Cube 成功率从 68.91% 到 73.64%。
     note_en: "The scorer is a trajectory-conditioned JEPA: it predicts a state for each candidate trajectory and reads the score from that state. Simulation labels outcomes for all candidates, while the future from real logs anchors only the executed trajectory during training. Across all 12,146 NAVSIM test scenarios, it achieves 93.0 EPDMS on v2 and 94.0 PDMS on v1. Without inertia reranking, it achieves 91.4 EPDMS, compared with 90.7 for DrivoR under the same evaluation. Randomly swapping candidate states reduces PDMS from 94.19 to 79.73. On Bench2Drive, the system with modified inputs achieves a 73.27 Driving Score and a 46.36% success rate; the compared methods' training data and interfaces are not aligned. With LeWM and the planning budget fixed, OGBench-Cube success rate increases from 68.91% to 73.64%."
 
@@ -1678,6 +2038,9 @@ papers:
       code: "https://github.com/LeapWM/rewam"
     features: {action: true}
     tags: [互惠响应, Level-k, 世界动作模型, NAVSIM]
+    question_id: Q3
+    problem: "自车改变计划后周车会回应，周车的回应又会影响自车，怎样预测这种往复调整？"
+    problem_en: "When a change in the ego plan prompts nearby drivers to react and the ego vehicle adjusts in turn, how can these mutual responses be predicted?"
     note: 自车和其他交通参与者互相作为条件响应者，Level-k 的动作 DiT 交换策略 token，并共用未来驾驶世界的表示。NAVSIM navtest 共 12,146 个场景，PDMS 90.6，比骨干 DriveLaW 高 1.5，比 ReWorld 高 0.2。推理深度从 Level-1 到 Level-4，PDMS 从 90.03 到 90.64。按交互强度分组后，相对 DriveLaW 的优势从无交互的 1.52 增到关键交互的 4.59。
     note_en: "The ego vehicle and other traffic participants act as mutually conditioned responders. Level-k action DiTs exchange policy tokens and share representations of the future driving world. Across 12,146 NAVSIM navtest scenarios, PDMS is 90.6, exceeding the DriveLaW backbone by 1.5 and ReWorld by 0.2. Increasing inference depth from Level-1 to Level-4 raises PDMS from 90.03 to 90.64. When grouped by interaction intensity, the advantage over DriveLaW increases from 1.52 for no interaction to 4.59 for critical interactions."
 
@@ -1692,6 +2055,9 @@ papers:
       arxiv: "2610.02726"
     features: {}
     tags: [对称正则, 连续视角, 多视角, 流匹配]
+    question_id: Q8
+    problem: "训练时没有新机位的真实画面，怎样利用已有相机之间的几何关系生成未见视角的视频？"
+    problem_en: "Without training footage from a new camera pose, how can geometric relationships between existing cameras guide video generation from that unseen view?"
     note: 微调多视角驾驶视频世界模型。几何扭曲得到噪声锚，再用跨锚去噪一致性做对称正则，训练时没有新视角真值画面。nuScenes 30 个验证场景的中点视角上，联合生成 FVD 为 158.62，对照里最低的 DiST-4D 为 231.95。源条件推理的 FID 为 19.22，FreeVS 为 20.60。条件是相机位姿。
     note_en: "Fine-tunes a multi-view driving-video world model. Geometric warping produces noise anchors, and cross-anchor denoising consistency provides symmetry regularization, without ground-truth novel-view images during training. At midpoint views in 30 nuScenes validation scenes, joint generation achieves 158.62 FVD, compared with 231.95 for DiST-4D, the lowest among the compared baselines. Source-conditioned inference achieves 19.22 FID, compared with 20.60 for FreeVS. Conditioning uses camera poses."
 
@@ -1706,6 +2072,9 @@ papers:
       arxiv: "2610.07381"
     features: {longhorizon: true}
     tags: [显式几何, 直接时程, 深度预测, 相机运动]
+    question_id: Q5
+    problem: "已预测相机运动后，能否跳过中间画面，直接推算指定未来时刻的深度与场景几何？"
+    problem_en: "Given predicted camera motion, can depth and scene geometry at a chosen future time be estimated directly without generating intermediate frames?"
     note: 直接预测指定时程的深度和三维几何，不递归滚画面。KITTI 长时程 AbsRel 从 Cosmos-3 的 21.2 到 17.4。DOMINO 全时程从 20.5 到 9.6，同数据训练的 VGGT-World 为 24.6。任意时程推理都是 0.11 秒。条件是预测出的相机运动，机器人动作条件留作后续。
     note_en: "Directly predicts depth and 3D geometry at a specified horizon, without recursively rolling out images. Long-horizon AbsRel on KITTI decreases from 21.2 for Cosmos-3 to 17.4. Across all horizons on DOMINO, it decreases from 20.5 to 9.6, compared with 24.6 for VGGT-World trained on the same data. Inference takes 0.11 seconds at any horizon. Conditioning uses predicted camera motion; robot-action conditioning is left for future work."
 
@@ -1721,6 +2090,9 @@ papers:
       code: https://github.com/jinchan9/PlanWAM
     features: {closedloop: true}
     tags: [规划潜变量, 未来蒸馏, 历史压缩, 闭环驾驶]
+    question_id: Q6
+    problem: "怎样把实拍后续画面中有助于选路的信息，教给部署时只能读取历史的预测器？"
+    problem_en: "How can route selection cues from recorded future frames be transferred to a predictor that sees only past observations at deployment?"
     note: 用规划损失塑造读取真实未来的训练期后验，再蒸馏给仅依赖历史的未来潜变量预测器，用于轨迹生成与筛选。零样本 HUGSIM 闭环 HD-Score 为 38.7；预测器不以候选动作作为条件，不能据此视为动作可控仿真器。
     note_en: Shapes a training-only posterior that observes the real future with planning losses, then distills it into a history-only future-latent predictor for trajectory generation and selection. Zero-shot closed-loop HUGSIM HD-Score is 38.7. The predictor is not conditioned on candidate actions, so this does not establish an action-controllable simulator.
 
@@ -1735,6 +2107,9 @@ papers:
       project: https://afforddrive3d.github.io/
     features: {}
     tags: [未来可供性, RGB深度联合预测, 规划辅助监督, VLA]
+    question_id: Q6
+    problem: "训练驾驶策略时，同时预测未来哪些区域可以通行、哪些地方容易碰撞，能否帮助它学会选路？"
+    problem_en: "Can predicting future drivable areas and collision-prone regions during training help a driving policy learn to choose a route?"
     note: 共享 VLM 联合预测未来 RGB、深度、可行驶区与碰撞关键区以辅助轨迹学习；不加 RL 的 NAVSIM 消融中，PDMS 从仅动作的 88.1 升至 89.6。未来预测分支仅在训练期使用，未验证动作条件反事实预测或完整闭环驾驶。
     note_en: A shared VLM jointly predicts future RGB, depth, drivable regions, and collision-critical regions to support trajectory learning. In NAVSIM ablations without RL, PDMS rises from the action-only model's 88.1 to 89.6. Future-prediction branches are used only during training; action-conditioned counterfactual prediction and full closed-loop driving are not validated.
 
@@ -1750,6 +2125,9 @@ papers:
       code: https://github.com/wyh-autonomy/maneuverflow
     features: {closedloop: true}
     tags: [共享未来BEV, 机动候选, 轨迹打分, Frenet修正]
+    question_id: Q6
+    problem: "所有候选路线共用同一张未来鸟瞰图时，怎样沿各条路线读取线索来评分和修正轨迹？"
+    problem_en: "When all candidates share one future bird’s-eye map, how can evidence along each route be used to score and refine its trajectory?"
     note: 一次预测所有候选共用的未来 BEV，再沿轨迹读取当前与未来证据，为机动候选打分并作 Frenet 修正。NAVSIM v1 匹配完整流程消融中，加入未来分支使 PDMS 从 90.03 升至 90.58；另有 WorldEngine 闭环评测。未来场不随候选动作变化，未建模不同自车计划引起的交互响应。
     note_en: Predicts one future BEV field shared by all candidates, queries current and future evidence along each trajectory, and uses it to score maneuver candidates and apply Frenet refinement. In a matched full-pipeline NAVSIM v1 ablation, adding the future branch raises PDMS from 90.03 to 90.58; WorldEngine also provides closed-loop evaluation. The future field is candidate-independent and does not model interactive responses to alternative ego plans.
 
@@ -1763,6 +2141,9 @@ papers:
       arxiv: '2610.17903'
     features: {closedloop: true}
     tags: [三专家, 未来表征, 跨专家注意力, 闭环驾驶]
+    question_id: Q6
+    problem: "驾驶模型已能理解当前场景的语义，让专门预测场景变化的模块参与决策还能带来什么帮助？"
+    problem_en: "Once a driving model understands the current scene, what can a dedicated predictor of scene changes add to its decisions?"
     note: 以世界、语言和动作三专家联合学习未来特征与轨迹；强化学习前的同协议消融中，加入世界专家使 NAVSIM v1 PDMS 从 86.2 升至 90.8，并有 HUGSIM 闭环评测。未来分支不读取候选动作，Bench2Drive 转移结果仅为日志开环指标。
     note_en: Jointly learns future features and trajectories with world, language, and action experts. Before RL, same-protocol ablations raise NAVSIM v1 PDMS from 86.2 to 90.8 by adding the world expert, with additional HUGSIM closed-loop evaluation. The future branch does not read candidate actions; transfer results on Bench2Drive use log-based open-loop metrics.
 
@@ -1776,6 +2157,9 @@ papers:
       arxiv: '2610.17688'
     features: {closedloop: true}
     tags: [占据预测, 联合流匹配, 自车坐标, 世界动作耦合]
+    question_id: Q1
+    problem: "同时预测未来占据和行驶轨迹时，从场景坐标切换到预测的自车坐标能否让两者更吻合？"
+    problem_en: "When predicting future occupancy and motion together, can switching from scene coordinates to the predicted ego frame make the two forecasts agree better?"
     note: 两阶段联合生成未来占据与自车轨迹，先在场景坐标预测，再转到预测自车坐标共同细化。Bench2Drive 的阶段对照中，Driving Score 从 88.21 升至 90.45；nuScenes 占据指标使用历史三维占据输入，规划指标使用相机，不能视为同一视觉端到端设置。
     note_en: 'Jointly generates future occupancy and ego trajectories in two stages: scene-coordinate prediction followed by joint refinement in predicted ego coordinates. On Bench2Drive, the stage comparison raises Driving Score from 88.21 to 90.45. nuScenes occupancy metrics use historical 3D occupancy while planning metrics use cameras, so they do not establish a single vision-only end-to-end setting.'
 
@@ -1790,6 +2174,9 @@ papers:
       arxiv: '2610.14871'
     features: {closedloop: true}
     tags: [运动寄存器, JEPA, 未来潜状态, 规划记忆]
+    question_id: Q1
+    problem: "少量记录运动信息的向量，能否从驾驶视频中保留预测未来和规划路线都需要的细节？"
+    problem_en: "Can a small set of motion-aware vectors retain the details from driving videos needed for both forecasting and planning?"
     note: 在视频预训练中让运动条件寄存器承担密集预测，再将同一紧凑状态用于未来预测与规划。前相机匹配消融中，加入未来寄存器预测使 EPDMS 从 91.1 升至 91.8；未来动作只用于训练目标，推理仅读历史运动，并有 HUGSIM 闭环验证。
     note_en: Makes motion-conditioned registers carry dense prediction during video pretraining, then uses the same compact state for future prediction and planning. In matched front-camera ablations, adding future-register prediction raises EPDMS from 91.1 to 91.8. Future actions are used only for training targets; inference reads historical motion, with additional HUGSIM closed-loop validation.
 
@@ -1805,6 +2192,9 @@ papers:
       code: https://github.com/ASGuard-UCI/safedrive-vla
     features: {action: true, closedloop: true}
     tags: [导航条件想象, 冲突感知, 潜空间世界模型, 闭环驾驶]
+    question_id: Q6
+    problem: "导航指令可能引发冲突时，怎样预演执行后果，决定照常行驶、谨慎执行还是启用后备方案？"
+    problem_en: "When a navigation command may create a conflict, how can simulating its consequences guide the choice to proceed, act cautiously or fall back?"
     note: 按导航命令的假设动作锚展开潜未来，再预测严格、谨慎或回退模式辅助驾驶。在已带模式预测的匹配消融中，加入世界模型使 CARLA-F 指令遵从率从 59.8% 升至 83.0%，但 B2D-C Driving Score 从 87.3 降至 85.9；动作锚尚未编码速度，想象结果也不提供形式安全保证。
     note_en: Rolls out latent futures under hypothetical action anchors for navigation commands, then predicts strict, cautious, or fallback modes for driving. In a matched ablation that already predicts modes, adding the world model raises CARLA-F navigation compliance from 59.8% to 83.0%, while B2D-C Driving Score falls from 87.3 to 85.9. Action anchors do not yet encode speed, and imagined outcomes provide no formal safety guarantee.
 
@@ -1818,6 +2208,9 @@ papers:
       arxiv: '2610.22041'
     features: {action: true}
     tags: [冻结世界模型, 控制器偏移, 潜变量修正, NAVSIM]
+    question_id: Q8
+    problem: "换用陌生的控制器后，能否依据计划与实际轨迹的偏差修正未来预测，而无需重训规划器？"
+    problem_en: "After switching to an unfamiliar controller, can discrepancies between planned and executed trajectories correct forecasts without retraining the planner?"
     note: 保持规划器、世界模型和奖励头冻结，用计划–执行轨迹对推断控制器特性并修正自车潜在展开。十个未见控制器上，NAVSIM PDMS 从 87.98 升至 88.59；冻结 WoTE 低于 80 的困难子集从 32.04 升至 46.13。直接替换成预测执行轨迹只提高 0.048，标准 NAVSIM 上 WoTE 从 88.2 到 88.8，评测仍是日志开环。
     note_en: Keeps the planner, world model, and reward head frozen, infers controller characteristics from planned–executed pairs, and corrects the ego latent rollout. Across ten unseen controllers, NAVSIM PDMS rises from 87.98 to 88.59; on the subset where frozen WoTE is below 80, it rises from 32.04 to 46.13. Substituting predicted execution trajectories improves PDMS by only 0.048. On standard NAVSIM, WoTE rises from 88.2 to 88.8, and evaluation remains log-based and open-loop.
 
@@ -1831,6 +2224,9 @@ papers:
       arxiv: '2610.22825'
     features: {action: true}
     tags: [候选轨迹, 未来潜状态, 评论监督, NAVSIM]
+    question_id: Q6
+    problem: "让轨迹评分误差反过来指导未来状态预测，能否帮助模型判断候选驾驶动作的优劣？"
+    problem_en: "Can feedback from trajectory scoring errors shape future-state predictions to help a model judge candidate driving actions?"
     note: 用候选轨迹条件化未来潜状态，并用评论损失把预测特征拉向动作评价。仅前相机的 NAVSIM-v1 PDMS 为 93.4。去掉 focal 后，完整模型为 93.3，去掉未来监督降到 93.0，阻断评论梯度降到 92.3。评测是日志开环，没有闭环驾驶。
     note_en: Conditions future latent states on candidate trajectories and uses critic losses to shape predictive features for action evaluation. Front-camera NAVSIM-v1 PDMS is 93.4. Without focal weighting, the full model scores 93.3, removing future supervision lowers it to 93.0, and blocking critic gradients lowers it to 92.3. Evaluation is log-based and open-loop, with no closed-loop driving.
 
@@ -1845,6 +2241,9 @@ papers:
       project: https://dream2assist.github.io/extended/
     features: {action: true, closedloop: true}
     tags: [共享驾驶控制, 人类意图, RSSM, 模型强化学习]
+    question_id: Q6
+    problem: "人与辅助系统共同控制车辆时，先推断驾驶员的意图能否帮助系统选择合适的辅助动作？"
+    problem_en: "When a human and an assistance system share vehicle control, can inferring the driver’s intent help the system choose how to assist?"
     note: 扩展带意图推断的 RSSM 及虚拟共同训练，用于人与辅助策略共享驾驶控制；城市双盲研究的完整记录会话中，意图条件策略碰撞率为 2.7%，无意图策略为 7.7%，但无辅助为 1.7%，主观评分无显著改善。三人实车平台测试仅支持迁移可行性。
     note_en: Extends an intent-aware RSSM and fictitious co-play for shared driving control. In fully logged sessions of the double-blind urban study, collision rates are 2.7% with intent conditioning, 7.7% without it, and 1.7% unassisted, with no significant subjective-rating improvement. A three-person vehicle-platform test supports transfer feasibility only.
 
@@ -1858,6 +2257,9 @@ papers:
       arxiv: '2610.40935'
     features: {action: true}
     tags: [几何引导稀疏编码, 候选轨迹条件预测, 潜空间动力学, LiDAR]
+    question_id: Q5
+    problem: "在编码图像前，能否根据激光雷达几何筛掉部分图像块，同时保留预测车辆运动所需的信息？"
+    problem_en: "Before encoding images, can LiDAR geometry filter out patches while preserving the information needed to forecast vehicle motion?"
     note: 以 LiDAR 几何在视觉编码前筛选 token，并按候选自车轨迹预测未来特征与位移；保留 25% token 时，nuScenes 三秒平均 L2 从 0.573 m 降至 0.520 m，总计算量从 433 降至 66 GFLOPs。依赖 LiDAR，尚无实时或闭环验证。
     note_en: Uses LiDAR geometry to select tokens before visual encoding and predicts future features and displacements conditioned on candidate ego trajectories; retaining 25% of tokens reduces nuScenes 3-second mean L2 from 0.573 m to 0.520 m and total compute from 433 to 66 GFLOPs. Requires LiDAR, with no real-time or closed-loop validation.
 
@@ -1871,6 +2273,9 @@ papers:
       arxiv: '2611.02526'
     features: {}
     tags: [槽位动力学, 潜在自车动作, 自监督驾驶视频, 两阶段伪仿真]
+    question_id: Q7
+    problem: "从无标注行车视频中，能否同时推断自车动作并学会追踪交通参与者之间的交互？"
+    problem_en: "Can a model infer ego actions and learn to track interactions among road users from unlabeled driving footage?"
     note: 从无标注驾驶视频学习槽位和潜在自车动作条件动态，并将未来槽位监督迁移到轨迹规划；同设定消融的 NAVSIM PDMS 从 90.9 提升至 92.2。潜动作未验证外部指定控制接口，NAVSIM-v2 两阶段伪仿真也不建立观测反馈闭环驾驶。
     note_en: Learns slots and latent ego-action-conditioned dynamics from unlabeled driving videos, transferring future-slot supervision to trajectory planning; matched ablations raise NAVSIM PDMS from 90.9 to 92.2. Latent actions lack a validated externally specified control interface, and NAVSIM-v2 two-stage pseudo-simulation does not establish observation-feedback closed-loop driving.
 
@@ -1885,6 +2290,9 @@ papers:
       project: https://xworld16.github.io/
     features: {action: true, closedloop: true}
     tags: [七视角驾驶仿真, 参考场景控制, 交通信号条件, Connected Self Forcing]
+    question_id: Q9
+    problem: "在给定参考街景和信号灯状态的闭环仿真中，驾驶策略会重现原来的失误吗？"
+    problem_en: "In closed-loop simulation with a reference street scene and traffic light states, will a driving policy repeat its original mistakes?"
     note: 通过参考场景控制、交通信号条件和 Connected Self Forcing 改进七视角动作条件驾驶仿真，支持策略反馈闭环；配对测试中 19% 的失败行为复现得到改善、3.6% 退步，长遮挡后的场景记忆仍有限。不同参考模态采用分别训练的变体。
     note_en: Improves seven-view action-conditioned driving simulation with reference-scene control, traffic-signal conditioning, and Connected Self Forcing, supporting policy-feedback loops; paired tests improve failure-behavior reproduction in 19% of cases and regress in 3.6%, while scene memory after prolonged occlusion remains limited. Different reference modalities use separately trained variants.
 
@@ -1899,6 +2307,9 @@ papers:
       project: https://xiaomiautoworldmodel.github.io/CausalWorldModel/
     features: {action: true, closedloop: true, longhorizon: true}
     tags: [多视角时序生成, WorldRec场景先验, 因果流式生成, PPO策略训练]
+    question_id: Q4
+    problem: "连续生成多路车载视频时，重建得到的场景信息能否让较远未来的画面仍与周围环境吻合？"
+    problem_en: "When generating multiple camera streams, can reconstructed scene information keep distant future views consistent with the surroundings?"
     note: 结合多视角时序生成与 WorldRec 2.0 场景先验，量化评估 211 帧未来生成，另支持动作条件预测和 PPO 闭环训练；1,000 个模拟场景中，E2E-WM-RL 碰撞率为 0.4%，ST-JEPA-E2E 为 1.2%。对照未隔离世界模型收益，潜帧计时也不等于完整视频实时吞吐。
     note_en: Combines multi-view temporal generation with WorldRec 2.0 scene priors, quantitatively evaluating 211-frame future generation and separately supporting action-conditioned prediction and PPO closed-loop training; across 1,000 simulated scenarios, E2E-WM-RL has a 0.4% collision rate versus 1.2% for ST-JEPA-E2E. The comparison does not isolate world-model gains, and latent-frame timing does not establish full-video real-time throughput.
 
@@ -1912,6 +2323,9 @@ papers:
       arxiv: '2611.05072'
     features: {closedloop: true}
     tags: [未来BEV监督, 共享世界记忆, 无展开轨迹评分, 闭环驾驶]
+    question_id: Q6
+    problem: "训练时让模型记住未来鸟瞰图中的语义信息，部署时能否直接给候选轨迹打分，省去逐步推演？"
+    problem_en: "Can training a model to encode future bird’s-eye semantics let it score trajectories directly at deployment without simulating each step?"
     note: 训练期以未来 BEV 语义预测塑造共享记忆，部署时直接评分轨迹而不展开未来；同设定组合消融的 NAVSIM PDMS 从 88.9 升至 90.5，并在 Bench2Drive 用 PID 闭环评估。预测分支不以候选动作作条件且依赖语义监督，评分延迟不等于世界模型预测吞吐。
     note_en: Shapes shared memory through future BEV semantic prediction during training, then scores trajectories without future rollout; matched combined ablations raise NAVSIM PDMS from 88.9 to 90.5, with PID closed-loop evaluation on Bench2Drive. The prediction branch is not candidate-action-conditioned and requires semantic supervision; scoring latency does not establish world-model prediction throughput.
 
@@ -1926,6 +2340,9 @@ papers:
       project: https://ys-qu.github.io/jev-ad-website/
     features: {action: true, closedloop: true}
     tags: [语言条件决策, 动作条件动力学, 车辆轨迹预测, 交互回放]
+    question_id: Q6
+    problem: "车辆合流时，语言模型根据候选动作预测周车轨迹，比假设周车匀速行驶更有助于决策吗？"
+    problem_en: "When merging, does a language model’s forecast of nearby trajectories under candidate actions guide decisions better than a constant-velocity forecast?"
     note: 动作条件语言动力学预测 2 秒车辆轨迹并反馈决策；500 个合流 car-episodes 的碰撞率为 2.4%，无前瞻为 26.0%、恒速前瞻为 2.8%。NGSIM 交互回放中恒速为 1.8%，学习模型为 2.8%；仅真值状态仿真，无实车或安全保证。
     note_en: Uses action-conditioned language dynamics to forecast 2-second vehicle trajectories for feedback decisions; across 500 merge car-episodes, collision rates are 2.4%, versus 26.0% without foresight and 2.8% with constant-velocity foresight. In interactive NGSIM replay, constant velocity reaches 1.8% versus 2.8% for the learned model; evidence is limited to ground-truth-state simulation, without vehicle tests or safety guarantees.
 
@@ -1939,6 +2356,9 @@ papers:
       arxiv: '2611.07912'
     features: {}
     tags: [冻结世界动作模型, 采样时能量引导, 可行驶区域约束, 开放环伪仿真]
+    question_id: Q6
+    problem: "不重训世界动作模型，怎样在采样轨迹的过程中引导车辆留在可行驶区域内？"
+    problem_en: "Without retraining a world action model, how can trajectory sampling be guided to keep the vehicle in drivable areas?"
     note: 在冻结 WAM 的动作采样器中加入解析能量引导；NAVSIM v2 hard-split 上，SimWAM EPDMS 从 37.8 升至 39.6（引导为三采样种子均值）。属于既有世界模型的规划应用；仅开放环伪仿真，碰撞分数无一致改善，也不提供安全保证。
     note_en: Adds analytic energy guidance to frozen WAM action samplers; SimWAM EPDMS rises from 37.8 to 39.6 on NAVSIM v2 hard-split, with guided results averaged over three sampler seeds. This is a planning application of existing world models; evaluation is limited to open-loop pseudo-simulation, collision scores show no consistent improvement, and safety is not guaranteed.
 
@@ -1952,6 +2372,9 @@ papers:
       project: https://zihaosheng.github.io/NWM/
     features: {action: true}
     tags: [幸存者偏差, 事故视频训练, 轨迹条件生成, 安全关键预测]
+    question_id: Q9
+    problem: "混合日常行车与真实事故视频训练的模型，能否在碰撞发生前识别危险轨迹？"
+    problem_en: "Can a model trained on a mix of routine driving and real crash footage identify dangerous trajectories before impact?"
     note: 混合日常与真实事故视频训练轨迹条件世界模型，以边界框损失约束控制；100 个事故场景中碰撞前 0.5 秒的碰撞召回为 86%，Vista 为 9%。200 个刻意筛选的 NAVSIM 策略分歧场景中，所选轨迹平均 PDMS 为 0.783，对照 0.637；实车数据仅离线候选比较，未验证闭环驾驶，也未单独隔离事故数据的因果收益。
     note_en: Trains a trajectory-conditioned world model on routine and real accident videos with a bounding-box control loss; collision recall 0.5 seconds before impact across 100 accident scenes is 86%, versus 9% for Vista. Across 200 deliberately selected NAVSIM policy-disagreement scenes, selected trajectories average 0.783 PDMS versus 0.637; vehicle data support only offline candidate comparisons, with no closed-loop driving or isolated causal benefit from accident data.
 
@@ -1967,6 +2390,9 @@ papers:
       project: https://wuyang98.github.io/CoPhy/
     features: {action: true}
     tags: [认知蒸馏, 轨迹条件BEV预测, 双奖励强化学习, 开环驾驶评估]
+    question_id: Q6
+    problem: "面对多条候选轨迹，怎样结合对路况的语义理解和预测出的物理后果来训练驾驶策略？"
+    problem_en: "Given several candidate trajectories, how can semantic understanding of traffic and predicted physical consequences jointly guide policy training?"
     note: 将 VLM 认知先验蒸馏到 BEV 编码器，以候选轨迹条件预测未来语义地图，并用物理与认知双奖励优化策略；NAVSIM v1 消融中 PDMS 从仅模仿学习的 88.9 升至 91.4。尚无反馈驾驶或实车验证，世界预测缺少量化指标，不能视为安全保证。
     note_en: Distills VLM cognitive priors into a BEV encoder, predicts future semantic maps conditioned on candidate trajectories, and optimizes the policy with physical and cognitive rewards; NAVSIM v1 ablations raise PDMS from 88.9 with imitation learning alone to 91.4. Feedback-based driving and real-vehicle tests are unverified, world prediction lacks quantitative metrics, and the results do not establish safety guarantees.
 
@@ -1981,6 +2407,9 @@ papers:
       project: https://ys-qu.github.io/safer-website/
     features: {action: true, closedloop: true}
     tags: [动作条件潜动力学, 风险感知规划, 在线适配, CARLA]
+    question_id: Q6
+    problem: "在线规划时，怎样根据执行反馈更新动力学模型，在尝试新动作与利用已知低风险动作之间取舍？"
+    problem_en: "How can an online planner update its dynamics model from execution feedback and balance trying new actions against reusing known low-risk ones?"
     note: 按加速度和转向预测 1.6 秒潜状态，将碰撞风险纳入 MPPI 代价，并根据仿真执行反馈重规划和适配模型。76 条 CARLA 路线、3 个种子下，驾驶分数从行为克隆的 0.647 升至完整在线适配的 0.768。CARLA 使用特权 BEV，证据限于仿真。
     note_en: Predicts 1.6 seconds of latent dynamics from acceleration and steering, penalizes collision risk in MPPI, and replans and adapts the model from simulator feedback. Across 76 CARLA routes and 3 seeds, driving score rises from 0.647 for behavior cloning to 0.768 with full online adaptation. CARLA uses privileged BEV inputs, and evidence is limited to simulation.
 
@@ -1994,6 +2423,9 @@ papers:
       arxiv: '2606.14879'
     features: {action: true, realtime: true, closedloop: true}
     tags: [视觉探索, 路点条件预测, 扩散引导, CARLA]
+    question_id: Q6
+    problem: "在没有地图的陌生城镇，能否根据各候选路点的预期景象有多新颖来选择探索方向？"
+    problem_en: "In an unfamiliar town without a map, can the visual novelty expected at candidate waypoints guide where to explore next?"
     note: 微调 NWM，按候选相对路点预测终态，以视觉新颖度引导扩散策略，约每 2 秒用新观测重规划。五个未见 CARLA 城镇的平均道路覆盖率为 61.0%，NoMaD 为 53.7%。RTX 4070 上以 320×240 图像输入预测六个候选终态用时 0.84 秒。实验使用仿真定位和碰撞后重生。
     note_en: Fine-tunes NWM to predict terminal states from candidate relative waypoints, guides a diffusion policy with visual novelty, and replans from fresh observations roughly every 2 seconds. Average road coverage across five unseen CARLA towns is 61.0%, versus 53.7% for NoMaD. Six candidate terminal-state predictions take 0.84 seconds on an RTX 4070 with 320×240 images. Evaluation uses simulator localization and respawns after collisions.
 
@@ -2007,6 +2439,9 @@ papers:
       arxiv: '2611.22691'
     features: {action: true, closedloop: true}
     tags: [反应式交通仿真, 渲染闭环, 车辆资产修复, 长尾场景]
+    question_id: Q3
+    problem: "自车根据渲染画面调整驾驶动作后，怎样让周车的运动与车灯信号一起反映它们的应对意图？"
+    problem_en: "After the ego vehicle acts on rendered views, how can nearby vehicles express their intended responses through both motion and signal lights?"
     note: 在渲染闭环中微调背景车辆策略，并修复 3D 高斯车辆资产、按意图渲染车灯。288 个 NAVSIM 长尾场景的 6 秒回放中，平均交互特征 JS 散度比 World Engine 低 85%，背景车碰撞重叠率仍高于日志参考（9.74% 对 3.50%）。
     note_en: Fine-tunes background-vehicle policies with rendering in the loop, repairs 3D Gaussian vehicle assets, and renders signal lights from vehicle intent. Across 288 long-tail NAVSIM scenes with 6-second rollouts, mean interaction-feature JS divergence is 85% lower than for World Engine, while background-vehicle collision overlap remains above the log reference (9.74% versus 3.50%).
 
@@ -2022,6 +2457,9 @@ papers:
       project: https://agentworld-ad.github.io/
     features: {closedloop: true}
     tags: [交通参与者表征, 短时轨迹预测, 交互奖励, CARLA]
+    question_id: Q1
+    problem: "怎样把每位交通参与者的空间位置和短期运动编码到各自的特征中，让驾驶模型据此判断交互？"
+    problem_en: "How can each road user’s position and short-term motion be encoded in an individual representation so a driving model can reason about interactions?"
     note: 用 3D 几何和短时轨迹监督交通参与者 token，并由辅助预测头提供训练时的交互奖励。VLA 规划器在推理时保留 token、移除预测头。Bench2Drive 的 CARLA 闭环驾驶得分为 81.17，成功率为 61.36%。
     note_en: Supervises traffic-agent tokens with 3D geometry and short-horizon trajectories and uses an auxiliary predictor for interaction rewards during training. At inference, the VLA planner keeps the tokens and drops the prediction head. Closed-loop Bench2Drive evaluation in CARLA yields a driving score of 81.17 and a 61.36% success rate.
 
@@ -2036,6 +2474,9 @@ papers:
       arxiv: '2611.24171'
     features: {action: true}
     tags: [轨迹条件潜特征, 冻结世界模型, 搜索蒸馏, 轨迹修复]
+    question_id: Q5
+    problem: "能否让模型学会搜索与障碍物间距更大的路线，用更少的仿真验证修正候选轨迹？"
+    problem_en: "Can a model learn to search for routes with greater obstacle clearance and repair candidate trajectories with fewer simulation checks?"
     note: 复用冻结 WorldDrive 奖励器的轨迹条件未来特征，用地图与车辆跟踪仿真筛选候选并蒸馏净空优先的搜索，每次触发只验证一条修复轨迹。NAVSIM v1 的 PDMS 为 90.97，v2 navhard 的伪仿真 EPDMS 为 38.96。HUGSIM 证据为定性快照。
     note_en: Reuses trajectory-conditioned future features from the frozen WorldDrive rewarder, using maps and simulated vehicle tracking to screen candidates and distill clearance-aware search. Each trigger verifies one repaired trajectory. NAVSIM v1 PDMS is 90.97 and v2 navhard pseudo-simulation EPDMS is 38.96. HUGSIM evidence consists of qualitative snapshots.
 
@@ -2049,6 +2490,9 @@ papers:
       code: https://github.com/binayksingh/does-action-matter
     features: {action: true, realtime: true}
     tags: [动作干预, 语义分割预测, 自车速度, Cityscapes]
+    question_id: Q3
+    problem: "比较真实和打乱的车速、横摆角速度输入，能否判断未来语义分割在多大程度上依赖自车动作？"
+    problem_en: "Can comparing actual and shuffled speed and yaw rate inputs reveal how much semantic forecasts depend on ego actions?"
     note: 按给定自车速度和横摆角速度预测语义分割。Cityscapes 的 0.54 秒预测中，FiLM 使用实际动作比无动作基线高 2.46 个 mIoU 点，打乱动作后比实际动作低 23.17 点。V100 上用 256×512 输入单步预测耗时 20.5 ms。干预衡量动作敏感性，真实替代动作的结果仍待验证。
     note_en: Forecasts semantic segmentation conditioned on ego speed and yaw rate. On Cityscapes at 0.54 s, FiLM gains 2.46 mIoU points over the no-action baseline with executed actions and loses 23.17 points relative to executed actions when actions are shuffled. A prediction step takes 20.5 ms at 256×512 on a V100. The interventions measure action sensitivity, with real outcomes under alternative actions unverified.
 
@@ -2063,6 +2507,9 @@ papers:
       project: https://reactdrive.github.io/
     features: {action: true}
     tags: [自车动作条件, 周车响应, 联合动态生成, 驾驶数据增强]
+    question_id: Q3
+    problem: "只指定自车轨迹，怎样让生成视频中周车的运动与模型预测的交互反应相吻合？"
+    problem_en: "Given only the ego trajectory as a motion constraint, how can nearby vehicles in generated video move consistently with their predicted reactions?"
     note: 自车轨迹条件下联合学习周车动态与视频生成，无需指定周车未来轨迹；用等量 500 段生成视频增强 TransFuser 时，NAVSIM PDMS 从真实数据或 Cosmos3 增强的 83.8 升至 85.1。反事实周车响应依赖人评，未验证反馈驾驶。
     note_en: 'Jointly learns agent dynamics and video generation conditioned on ego trajectories, without prescribed future agent tracks. Augmenting TransFuser with 500 generated videos raises NAVSIM PDMS from 83.8 for real data or equal-size Cosmos3 augmentation to 85.1. Counterfactual agent responses rely on human evaluation; feedback driving is untested.'
 
@@ -2078,6 +2525,9 @@ papers:
       code: "https://github.com/MoyangSensei/FastWorld"
     features: {action: true, realtime: true}
     tags: ["潜世界模型", "候选轨迹验证", "未来效用", "高效推理"]
+    question_id: Q5
+    problem: "把多路相机画面压缩成小规模潜在状态后，能否快速预测各条轨迹的短期后果并给出评分？"
+    problem_en: "After compressing camera views into a compact latent state, can a model quickly predict and score the near-term consequences of each trajectory?"
     note: "以紧凑状态的一秒动作条件预测评估候选轨迹；NAVSIM 消融中，用预测未来替代随机张量使 PDMS 从 91.8 升至 92.2。RTX 4090 上完整前向为 132 FPS，16×64 潜状态的预测及效用读出耗时 0.05 毫秒；尚无反馈驾驶评测。"
     note_en: "Evaluates candidate trajectories with compact one-second action-conditioned prediction. In a NAVSIM ablation, replacing random future tensors with predicted states raises PDMS from 91.8 to 92.2. Full forward throughput is 132 FPS on an RTX 4090; prediction and utility readout over a 16-by-64 latent state take 0.05 ms. Feedback driving is untested."
 
@@ -2092,6 +2542,9 @@ papers:
       arxiv: "2611.30022"
     features: {closedloop: true}
     tags: ["残差世界模型", "事件路由", "历史敏感性", "预测规划"]
+    question_id: Q6
+    problem: "遇到仅靠运动历史难以预见的事件，模型怎样同时修正未来鸟瞰图和自车轨迹？"
+    problem_en: "When an event is hard to anticipate from motion history alone, how can a model revise both the future bird’s-eye map and the ego trajectory?"
     note: "在残差 BEV 世界模型上，以历史遮蔽教师学习互补事件路由，同时修正未来场景和轨迹读出；nuScenes UniAD 协议平均 L2 从 ResWorld 的 0.65 降至 0.55 米。Bench2Drive 三种子相对均匀路由仅增 0.60 驾驶分，置信区间跨零。"
     note_en: "Adds complementary event routing to a residual BEV world model using a history-occlusion teacher, updating future scenes and trajectory readout. Under the nuScenes UniAD protocol, average L2 falls from ResWorld's 0.65 to 0.55 m. The three-seed Bench2Drive gain over uniform routing is only 0.60 driving-score points, with a confidence interval crossing zero."
 
@@ -2108,6 +2561,9 @@ papers:
       code: "https://github.com/wangzian828/PersistWorld"
     features: {action: true, realtime: true, longhorizon: true}
     tags: ["4D占用预测", "持久世界状态", "流式记忆", "轨迹条件"]
+    question_id: Q4
+    problem: "车载相机不断传回新画面，怎样让固定大小的空间记忆随自车移动而更新，持续预测周围的占用变化？"
+    problem_en: "As camera views stream in, how can fixed-size spatial memory evolve with ego motion to keep forecasting changes in surrounding occupancy?"
     note: "将多相机观测写入固定三维状态，并按自车轨迹演化；Occ3D-nuScenes 的 1–8 秒平均 mIoU 为 23.86，SparseWorld-TC 为 19.65。单 A800、256×704 输入下当前及1/2/3秒占用输出为 23.15 FPS；主评测用真值未来姿态，改用规划轨迹仍领先，但无反馈控制验证。"
     note_en: "Writes multi-camera observations into a fixed 3D state and evolves it under ego trajectories. On Occ3D-nuScenes, mean 1–8-second mIoU is 23.86 versus 19.65 for SparseWorld-TC. Current and 1/2/3-second occupancy outputs run at 23.15 FPS on one A800 with 256-by-704 inputs. Main evaluation uses ground-truth future poses; the lead persists with planned trajectories, but feedback control is untested."
 
@@ -2121,6 +2577,9 @@ papers:
       arxiv: "2611.28387"
     features: {action: true}
     tags: ["液体载荷", "隐状态估计", "物理残差模型", "候选轨迹安全"]
+    question_id: Q2
+    problem: "液罐车沿不同轨迹行驶时，怎样根据此前的车辆运动预测罐内液体晃动会如何改变车轮载荷？"
+    problem_en: "For different tanker trajectories, how can previous vehicle motion help predict how liquid sloshing will change wheel loads?"
     note: "结合液体模态先验、载车历史估计和学习残差预测候选轨迹的载荷响应；标准液罐 60 组单次选轨中，可避免的不安全选择为 0，低阶晃动模型为 14。证据限一辆车的仿真，产生成绩的实现每次决策耗时 404 毫秒。"
     note_en: "Combines a modal-liquid prior, carrier-history estimation, and learned residuals to predict candidate-plan load responses. Across 60 standard-tank single-selection groups, avoidable unsafe choices fall from 14 for a low-order slosh model to 0. Evidence is limited to one simulated vehicle; the scored implementation takes 404 ms per decision."
 
@@ -2136,6 +2595,9 @@ papers:
       project: "https://www.taekyung.me/jepa-shield"
     features: {action: true, closedloop: true}
     tags: ["冻结世界模型", "保形校准", "安全屏蔽", "视觉泊车"]
+    question_id: Q9
+    problem: "潜空间的运动预测有误差，能否用校准后的不确定性范围判断何时该切换到后备策略？"
+    problem_en: "Given errors in latent motion forecasts, can calibrated uncertainty bounds indicate when to switch to a backup policy?"
     note: "复用冻结 Le-WM，把潜空间预测读成物理运动，以保形不确定性管和备份策略约束候选计划；96 个牵引挂车仿真回合中成功率为 82.3%，去掉屏蔽为 60.4%，未观测到约束违规。理论仅覆盖假设下的计划块边界，不保证连续时间安全。"
     note_en: "Reuses frozen Le-WM, reads physical motion from latent predictions, and constrains candidate plans with conformal uncertainty tubes and backups. Across 96 simulated tractor-trailer episodes, success is 82.3% versus 60.4% without shielding, with no observed violations. The theorem covers plan-block boundaries under assumptions, not continuous-time safety."
 
@@ -2150,6 +2612,9 @@ papers:
       arxiv: "2611.33693"
     features: {action: true}
     tags: ["占用预测", "几何纹理编码", "观测记忆", "解码器适配"]
+    question_id: Q1
+    problem: "怎样把三维几何编码成纹理，让模型能结合历史观测预测自车换个位置后周围空间的占用？"
+    problem_en: "How can spatial geometry be encoded as texture so a model can use past observations to predict occupancy from a new ego position?"
     note: "以几何纹理编码、固定观测记忆和历史残差预测自车位姿条件下的占用；Occ3D-nuScenes 的 1/2/3 秒端点平均 mIoU 为 46.76%，GenieDrive 为 42.59%。其中自身解码器适配贡献 39.81%→46.76%；尚无规划闭环验证。"
     note_en: "Predicts ego-pose-conditioned occupancy using geometry-as-texture encoding, fixed observation memory, and historical residuals. Mean endpoint mIoU at 1/2/3 seconds on Occ3D-nuScenes is 46.76%, versus GenieDrive's 42.59%. Decoder adaptation alone raises its own score from 39.81% to 46.76%; closed-loop planning remains untested."
 
@@ -2166,6 +2631,9 @@ papers:
       code: "https://github.com/EmiyaNing/EvoGauss"
     features: {realtime: true}
     tags: ["语义高斯", "多模态占用预测", "开环规划"]
+    question_id: Q1
+    problem: "相机和激光雷达观测能否共同构成随时间演化的语义高斯表示，同时用于预测占用和自车路点？"
+    problem_en: "Can camera and LiDAR observations form an evolving semantic Gaussian representation for predicting both occupancy and ego waypoints?"
     note: "用相机和激光雷达初始化语义高斯，联合预测占用与自车路点。Occ3D-nuScenes 相机掩码下，1、2、3 秒平均 mIoU 为 33.54%。单张 RTX 4090 处理六路 704×256 图像和点云时为 9.21 FPS。独立消融中，局部一致性约束改善了占用预测，开环规划误差基本不变。"
     note_en: "Initializes semantic Gaussians from cameras and LiDAR to jointly forecast occupancy and ego waypoints. With the Occ3D-nuScenes camera mask, the mean mIoU at 1, 2 and 3 seconds is 33.54%. One RTX 4090 processes six 704×256 views and point clouds at 9.21 FPS. In a separate ablation, local consistency improved occupancy predictions with little change in open-loop planning error."
 
@@ -2182,6 +2650,9 @@ papers:
       code: "https://github.com/linghaiCTL/DriveForge"
     features: {action: true, realtime: true}
     tags: ["多相机视频生成", "轨迹条件", "因果蒸馏"]
+    question_id: Q5
+    problem: "已给定自车运动和周车位置框，怎样把双向视频模型转成能快速同步生成多路画面的自回归模型？"
+    problem_en: "Given ego motion and boxes for nearby vehicles, how can a bidirectional video model be converted into a fast autoregressive generator of synchronized camera views?"
     note: "以自车运动和外部提供的交通框为条件，将双向模型蒸馏为自回归生成器。PAV 上，16 帧 FVD 为 21.324，Cosmos3-Sim 为 35.384。用 4 张 A800 同步生成五路 832×480 视频可达 10 FPS，每 12 帧延迟约 1 秒，未验证策略闭环。"
     note_en: "Distills a bidirectional model into an autoregressive generator conditioned on ego motion and supplied traffic boxes. On PAV, 16-frame FVD is 21.324, while Cosmos3-Sim scores 35.384. With 4 A800 GPUs, five synchronized 832×480 views run at 10 FPS. Each 12-frame chunk has about 1 second of latency. Closed-loop policy tests are absent."
 
@@ -2197,6 +2668,9 @@ papers:
       project: "https://kensukenk.github.io/CrashTransfer/"
     features: {action: true, closedloop: true}
     tags: ["驾驶指令", "事故场景迁移", "轨迹重建", "闭环评测"]
+    question_id: Q10
+    problem: "能否把行车记录仪拍到的危险交互移到普通路况中，再让不同驾驶策略应对同一场险情？"
+    problem_en: "Can hazardous interactions from dashcam footage be transferred into ordinary traffic so different driving policies face the same hazard?"
     note: "将行车记录仪中的危险交互迁移到正常驾驶视频，再重建轨迹供仿真回放。在筛选的 375 个场景和 11 种策略配置中，最低碰撞率为 18.4%（Alpamayo 2 Edge）。自车依据新观测闭环控制，其他车辆沿固定轨迹行驶。碰撞统计不区分责任。"
     note_en: "Transfers hazardous interactions from dashcam footage into nominal driving videos and reconstructs trajectories for simulation. Across 375 selected scenarios and 11 policy configurations, the lowest collision rate was 18.4% (Alpamayo 2 Edge). The ego policy acts on fresh observations while other vehicles follow fixed trajectories. Collisions count regardless of fault."
 
@@ -2213,6 +2687,9 @@ papers:
       code: "https://github.com/cuijianxun/MinSu-WAM"
     features: {closedloop: true}
     tags: ["动作敏感双模拟度量", "潜状态预测", "闭环驾驶"]
+    question_id: Q1
+    problem: "驾驶模型需要保留哪些会影响动作选择的场景信息，又能舍弃哪些重建画面才需要的背景细节？"
+    problem_en: "Which scene cues must a driving model retain for action selection, and which background details needed for reconstruction can it discard?"
     note: "用动作敏感的双模拟度量削弱背景干扰，预测下一步潜状态来引导驾驶。MetaDrive 闭环平均路线完成率为 59.0%，高于 VIB-WAM（54.1%），低于不使用世界模型的 BC-Flow（62.3%）。真实驾驶数据仅用于离线表征评测。"
     note_en: "Uses an action-sensitive bisimulation metric to suppress background distractions and predicts the next latent state to guide driving. Mean closed-loop route completion in MetaDrive is 59.0%, above VIB-WAM at 54.1% but below BC-Flow without a world model at 62.3%. Real driving data is used only for offline representation evaluation."
 
@@ -2228,6 +2705,9 @@ papers:
       code: "https://github.com/Dovisya/TASC"
     features: {action: true}
     tags: ["轨迹条件生成", "场景记忆", "反事实评测"]
+    question_id: Q3
+    problem: "自车计划只有稀疏路点时，怎样让视频中的行驶方向逐帧跟随横向路线的改变？"
+    problem_en: "With only sparse ego waypoints, how can the heading in a generated video follow lateral changes to the planned path frame by frame?"
     note: "将稀疏自车路点对齐到每帧，沿计划更新场景记忆。nuScenes 上改变横向计划时，相比 UniFuture，尺度对齐后的终点误差从 1.11 米降至 0.84 米，方向响应误差从 6.25° 降至 4.00°。仅统计双方均可评分的样本，未测试闭环驾驶。"
     note_en: "Aligns sparse ego waypoints to each frame and updates scene memory along the plan. Under lateral plan changes on nuScenes, scale-aligned endpoint error falls from 1.11 m with UniFuture to 0.84 m, and bearing-response error falls from 6.25° to 4.00°. Only jointly scorable samples count. Closed-loop driving was not tested."
 
@@ -2243,6 +2723,9 @@ papers:
       code: "https://github.com/valeoai/JoLI"
     features: {action: true}
     tags: ["自车轨迹控制", "激光雷达监督", "多模态生成", "反事实评测"]
+    question_id: Q3
+    problem: "转弯时改变车速或横摆角速度，联合学习预测激光雷达点云能否让视频更贴合指定轨迹？"
+    problem_en: "When speed or yaw rate changes during a turn, can jointly learning to predict LiDAR scans help generated video follow the specified trajectory?"
     note: "用首帧图像和规划轨迹联合生成驾驶视频与激光雷达点云，推理时可关闭点云分支。在 nuScenes 的 100 个转弯片段上，按原轨迹及改变车速或横摆角速度的共 5 种条件评测，JoLI-Wan 的平均轨迹偏移误差为 0.96 m，Epona 为 1.68 m。轨迹从生成视频中估计，未验证闭环驾驶。"
     note_en: "Jointly generates video and LiDAR scans from an initial image and a planned trajectory. The LiDAR branch is optional at inference. Across 100 nuScenes turns and 5 conditions including the original trajectory and changes to speed or yaw rate, average displacement error is 0.96 m for JoLI-Wan versus 1.68 m for Epona. Trajectories are estimated from video. Closed-loop driving was not tested."
 
@@ -2259,6 +2742,9 @@ papers:
       code: "https://github.com/AFARI-Research/ReWAM"
     features: {action: true, closedloop: true, longhorizon: true}
     tags: ["驾驶规划", "表征对比", "动作一致性", "闭环仿真"]
+    question_id: Q10
+    problem: "比较不同世界表征时，能否从长时间推演后的场景反推出原定动作，检验模型是否始终遵循指定轨迹？"
+    problem_en: "When comparing world representations, can recovering actions from scenes late in a rollout reveal how well the model keeps following a specified trajectory?"
     note: "在同一架构下比较 9 种表征，用逆动力学检验预测场景是否遵循给定轨迹。在 300 段长达 60 秒的滚动预测中，最后 8 秒的动作恢复误差为 0.771 米（DINOv3）和 4.501 米（SD-VAE）。另在 HUGSIM 的 436 个闭环场景中，ReWAM 平均 HD-Score 为 42.46，DriveVA 为 38.44。未验证实车表现。"
     note_en: "Compares 9 representations in a shared architecture and uses inverse dynamics to test whether predicted scenes follow a supplied trajectory. Across 300 rollouts lasting 60 seconds each, action recovery error in the final 8 seconds was 0.771 m for DINOv3 and 4.501 m for SD-VAE. In a separate closed-loop test on 436 HUGSIM scenarios, ReWAM averaged 42.46 HD-Score versus 38.44 for DriveVA. The study did not test on real vehicles."
 
@@ -2274,6 +2760,9 @@ papers:
       code: "https://github.com/LogosIntelligenceLab/UniWorldVLA"
     features: {}
     tags: ["交错生成", "单目深度", "未来帧预测", "驾驶规划"]
+    question_id: Q6
+    problem: "交替生成前方画面和自车轨迹，比先预测完整视频再规划更有助于选路吗？"
+    problem_en: "Does alternating between front-view prediction and ego trajectory generation help select a route more than predicting the entire video before planning?"
     note: "交替生成前视画面和自车轨迹。在 NAVSIM 上，不使用深度信息时，先预测再规划的 PDMS 为 88.3，交错生成为 89.2。加入单目深度后，FVD 从 164.2 降至 141.8，PDMS 小幅升至 89.4。未验证外部指定动作对未来场景的影响或持续闭环驾驶。"
     note_en: "Alternates front-view prediction and ego trajectory planning. Without depth fusion, NAVSIM PDMS was 88.3 for prediction followed by planning and 89.2 for interleaved generation. Adding monocular depth reduced FVD from 164.2 to 141.8 and slightly increased PDMS to 89.4. The study did not test how externally specified actions affect future scenes or evaluate continuous closed-loop driving."
 
@@ -2288,6 +2777,9 @@ papers:
       arxiv: "2607.14005"
     features: {action: true}
     tags: ["多视角生成", "相机与激光雷达", "物体控制", "长尾数据增强"]
+    question_id: Q3
+    problem: "在驾驶场景中改变物体的位置或外观时，怎样让环视视频和激光雷达点云同步反映改动？"
+    problem_en: "When an object’s position or appearance changes, how can surround-view video and LiDAR point clouds reflect the edit in sync?"
     note: "按自车位姿、地图和物体属性生成环视视频与同步激光雷达数据。在 50,000 段真实视频中加入 500 段合成视频后，检测器对运树卡车的召回率从 1.0% 升至 69.7%，常规测试集 mAP 从 66.7% 变为 66.8%。长尾评测仅覆盖这一类目标的 99 个标注框，未验证闭环驾驶。"
     note_en: "Generates surround-view video and synchronized LiDAR from ego poses, maps and object attributes. Expanding a dataset of 50,000 real clips with 500 synthetic clips raised detector recall on trucks hauling trees from 1.0% to 69.7%, while regular-set mAP changed from 66.7% to 66.8%. The long-tail evaluation covered only 99 annotated boxes of this object type. Closed-loop driving was not tested."
 
@@ -2303,6 +2795,9 @@ papers:
       project: "https://apollogo.com/apolloworld"
     features: {action: true, closedloop: true}
     tags: ["多智能体交互", "多视角生成", "相机与激光雷达", "闭环仿真"]
+    question_id: Q3
+    problem: "自车转向、加速或制动后，怎样把周车的反应同步呈现在下一步相机和激光雷达观测中？"
+    problem_en: "After the ego vehicle steers, accelerates or brakes, how can nearby vehicles’ reactions appear consistently in the next camera and LiDAR observations?"
     note: "交通智能体根据自车动作调整行为，模型联合生成 10 路相机画面和 4 路激光雷达数据，供 Apollo Go 自动驾驶系统做下一步决策。在常规仿真集上，用响应式智能体替代固定轨迹回放后，无碰撞完成的场景占比从 92.32% 升至 98.94%。这一对照仅反映仿真中交通参与者的响应对结果的影响，不能据此推断实车安全性提升。"
     note_en: "Traffic agents react to ego actions, and the model jointly generates 10 camera views and 4 LiDAR streams for the Apollo Go autonomy stack to make its next decision. On the nominal simulation set, replacing fixed trajectory replay with reactive agents raised the share of scenes completed without a collision from 92.32% to 98.94%. This comparison measures the effect of traffic responses in simulation and does not establish a real-world safety gain."
 
@@ -2318,6 +2813,9 @@ papers:
       project: "https://zsh2000.github.io/dangerworld/"
     features: {action: true, closedloop: true}
     tags: ["危险场景生成", "反事实轨迹", "策略微调", "闭环评测"]
+    question_id: Q6
+    problem: "把生成的险情视频与本可以避险的轨迹配对训练，能否让策略学会避险而不牺牲过多行驶进度？"
+    problem_en: "Can training on generated hazard videos paired with alternative evasive trajectories teach a policy to avoid danger without losing too much driving progress?"
     note: "按自车动作和安全标签生成险情视频，配上反事实避险轨迹微调驾驶策略。在 292 个 AlpaSim 闭环场景中，DriveVLA-W0 未发生责任碰撞且未驶离道路的有效场景占比从 60.3% 升至 72.3%，归一化行驶进度从 0.765 降至 0.751。尚未验证实车收益。"
     note_en: "Generates hazardous driving videos conditioned on ego actions and safety labels, then pairs them with counterfactual avoidance trajectories for policy fine-tuning. Across 292 closed-loop AlpaSim scenes, the share of valid scenes in which DriveVLA-W0 avoided both at-fault collisions and road departures rose from 60.3% to 72.3%. Normalized progress fell from 0.765 to 0.751. On-road gains remain unverified."
 
@@ -2332,6 +2830,9 @@ papers:
       arxiv: "2612.28074"
     features: {}
     tags: ["未来帧预测", "轨迹规划", "动力学先验", "多视角感知"]
+    question_id: Q6
+    problem: "规划器已经掌握道路几何时，从预测后续画面中学到的运动信息还能怎样帮助它选择轨迹？"
+    problem_en: "Once a planner accounts for road geometry, how can motion cues learned by predicting future frames further guide trajectory selection?"
     note: "将未来帧预测学到的动态特征用于规划。NAVSIM 消融中，在已有几何交叉注意力的规划器上加入世界模型先验，PDMS 从 87.8 升至 89.2，进一步改进时空细节后达到 89.7。评测中的周车不响应自车，生成超过 4 秒时远景几何出现漂移。"
     note_en: "Transfers features learned through future-frame prediction to planning. In a NAVSIM ablation, adding world model priors to a planner with geometry-aware cross-attention raised PDMS from 87.8 to 89.2. Further spatiotemporal refinement brought it to 89.7. Other vehicles did not react to the ego vehicle during evaluation, and distant geometry drifted in generations longer than 4 seconds."
 
@@ -2344,6 +2845,9 @@ papers:
       arxiv: "2612.28093"
     features: {}
     tags: ["动态占用预测", "相机与激光雷达", "轨迹评分", "辅助监督"]
+    question_id: Q6
+    problem: "推理时已有激光雷达地图排查静态障碍，训练时再学预测动态占用能否帮助规划器减少碰撞？"
+    problem_en: "When a LiDAR map already flags static obstacles at inference, can training to predict dynamic occupancy help the planner avoid more collisions?"
     note: "训练时用未来动态占用监督共享鸟瞰图特征，推理时移除预测头，由独立的激光雷达地图惩罚受阻轨迹。固定随机种子的 NAVSIM navtest 消融中，加入占用监督后 PDMS 从 89.44 升至 89.68，碰撞数从 146 降至 120。仅在非响应式仿真中验证。"
     note_en: "Uses future dynamic occupancy to supervise shared bird’s-eye-view features during training. At inference, it removes the prediction head and penalizes obstructed trajectories using a separate LiDAR map. In a matched-seed NAVSIM navtest ablation, occupancy supervision raised PDMS from 89.44 to 89.68 and reduced collisions from 146 to 120. Evaluation used only non-reactive simulation."
 
@@ -2359,5 +2863,8 @@ papers:
       code: "https://github.com/aymen-000/Dream2Drive"
     features: {action: true, closedloop: true}
     tags: ["自动驾驶赛车", "激光雷达", "技能规划", "交叉熵方法"]
+    question_id: Q6
+    problem: "驶入陌生赛道后，赛车能否比较不同驾驶技能对应的未来激光雷达观测，决定下一步用哪项技能？"
+    problem_en: "On an unfamiliar track, can a race car choose its next driving skill by comparing the LiDAR scans expected after each candidate skill?"
     note: "从离线驾驶数据学习执行不同技能后的激光雷达观测，用交叉熵方法选取技能，每执行一个技能就重新观测和规划。在 F1TENTH 仿真的 19 条未见赛道上，完赛率为 82.5%（47/57），离线 IQL 为 66.7%（38/57）。每种方法只测试了一个检查点，未做实车验证。"
     note_en: "Learns to predict future LiDAR scans under different skills from offline driving data. The cross-entropy method selects a skill, then the planner observes and replans after execution. In F1TENTH simulation across 19 unseen tracks, lap completion was 82.5% (47/57) versus 66.7% (38/57) for offline IQL. Each method used a single checkpoint. No physical vehicle was tested."

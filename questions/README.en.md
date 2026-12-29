@@ -4,126 +4,24 @@
 
 [Home](../README.en.md) · [简体中文](README.md) · [Filter the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en&question=all)
 
-15 papers reviewed. 9 of 50 subquestions assessed. Ratings apply only within the stated scope. Unassessed carries no rating.
-
-**L1** Open × 0 · **L2** Emerging × 7 · **L3** Partially solved × 2 · **L4** Largely solved × 0 · **L5** Established × 0
-
-[Interpreting the ratings](#interpreting-the-ratings) · [Q4 Long-term consistency](q4.en.md) · [Q5 Real-time simulation](q5.en.md) · [Q9 Reliability](q9.en.md)
-
 ## Understanding the World
 
-### Q1 · How should we represent the world?
-
-Unassessed
-
-- Q1.1 Which action-relevant details survive in pixels, geometry or latent states?
-- Q1.2 How can vision, language, touch and proprioception describe the same state?
-- Q1.3 How can observations be decomposed into objects, attributes and relations?
-- Q1.4 Can partial observations reveal hidden state that matters for the next step?
-- Q1.5 Which spatial and temporal scales capture both fine motion and task progress?
-
-### Q2 · Can models learn physical laws and causal relationships?
-
-Unassessed
-
-- Q2.1 Do predictions respect collisions, gravity and conservation laws?
-- Q2.2 Can interaction reveal mass, friction and material properties?
-- Q2.3 How can we separate causal effects of actions from spurious correlations?
-- Q2.4 Can a model predict what would change if only one physical condition differed?
-- Q2.5 Can learned rules compose to explain chain reactions among objects?
+- [Q1 · How should we represent the world?](q1.en.md) · 95 papers
+- [Q2 · Can models learn physical laws and causal relationships?](q2.en.md) · 34 papers
 
 ## Simulating the World
 
-### Q3 · How can we accurately predict the consequences of actions?
-
-Unassessed
-
-- Q3.1 How do commands, trajectories or control signals translate into environmental changes?
-- Q3.2 Do small action differences produce the right local responses?
-- Q3.3 How can a model capture contact events and delayed action effects?
-- Q3.4 How do other agents respond to a vehicle or robot taking action?
-- Q3.5 How can prediction cover plausible outcomes of the same action?
-
-### Q4 · How can a simulated world stay persistent and consistent?
-
-**[Timeline and evidence](q4.en.md)** · 2026-12-29
-
-- Q4.1 How can we curb error accumulation in autoregressive rollouts? · [Unassessed](q4.en.md#q41--how-can-we-curb-error-accumulation-in-autoregressive-rollouts)
-- Q4.2 Do objects retain identity and state across occlusions? · [Unassessed](q4.en.md#q42--do-objects-retain-identity-and-state-across-occlusions)
-- Q4.3 Does the layout survive revisiting a place from a new viewpoint? · [L3 Partially solved](q4.en.md#q43--does-the-layout-survive-revisiting-a-place-from-a-new-viewpoint)
-- Q4.4 Do changes caused by interaction persist? · [L2 Emerging](q4.en.md#q44--do-changes-caused-by-interaction-persist)
-- Q4.5 How can a model write, update and retrieve relevant memories over long rollouts? · [L2 Emerging](q4.en.md#q45--how-can-a-model-write-update-and-retrieve-relevant-memories-over-long-rollouts)
-
-### Q5 · How can we simulate the world efficiently in real time?
-
-**[Timeline and evidence](q5.en.md)** · 2026-12-29
-
-- Q5.1 How can we increase throughput when rolling out latent dynamics? · [Unassessed](q5.en.md#q51--how-can-we-increase-throughput-when-rolling-out-latent-dynamics)
-- Q5.2 Can high-fidelity video be generated at interactive frame rates? · [L2 Emerging](q5.en.md#q52--can-high-fidelity-video-be-generated-at-interactive-frame-rates)
-- Q5.3 How can we bound cache memory and bandwidth costs in long rollouts? · [L2 Emerging](q5.en.md#q53--how-can-we-bound-cache-memory-and-bandwidth-costs-in-long-rollouts)
-- Q5.4 How can we reduce observation-to-action latency in closed-loop decisions? · [L2 Emerging](q5.en.md#q54--how-can-we-reduce-observation-to-action-latency-in-closed-loop-decisions)
-- Q5.5 On constrained hardware, can quantization and compression reduce inference costs and energy use while preserving visual quality? · [Unassessed](q5.en.md#q55--on-constrained-hardware-can-quantization-and-compression-reduce-inference-costs-and-energy-use-while-preserving-visual-quality)
+- [Q3 · How can we accurately predict the consequences of actions?](q3.en.md) · 69 papers
+- [Q4 · How can a simulated world stay persistent and consistent?](q4.en.md) · 55 papers
+- [Q5 · How can we simulate the world efficiently in real time?](q5.en.md) · 52 papers
 
 ## Acting in the World
 
-### Q6 · How can world models support planning and decision-making?
-
-Unassessed
-
-- Q6.1 How can imagined trajectories help compare actions and select a plan?
-- Q6.2 How can predicted futures inform rewards, values or progress toward a goal?
-- Q6.3 How can simulated experience train policies that work in the real world?
-- Q6.4 When should a new observation trigger correction or replanning?
-- Q6.5 How can we prevent policies from exploiting model errors for spurious rewards?
-
-### Q7 · How can we scale up world model learning?
-
-Unassessed
-
-- Q7.1 How can large video collections without action labels teach interaction?
-- Q7.2 How can actions from robots, vehicles and games be used in joint training?
-- Q7.3 How can we select informative interactions and balance data sources?
-- Q7.4 How do gains vary with model size, data volume and training compute?
-- Q7.5 How can models learn continually without forgetting prior skills?
-
-### Q8 · How can models generalize to unfamiliar environments and tasks?
-
-Unassessed
-
-- Q8.1 Do dynamics predictions transfer across appearances, places and weather?
-- Q8.2 Can models predict interactions with unfamiliar objects or materials?
-- Q8.3 Can a model transfer across embodiments or control interfaces?
-- Q8.4 Can familiar skills compose to solve unseen tasks?
-- Q8.5 Can a few interactions adapt the model to new dynamics?
+- [Q6 · How can world models support planning and decision-making?](q6.en.md) · 196 papers
+- [Q7 · How can we scale up world model learning?](q7.en.md) · 45 papers
+- [Q8 · How can models generalize to unfamiliar environments and tasks?](q8.en.md) · 57 papers
 
 ## Evaluating World Models
 
-### Q9 · How reliable are world model predictions?
-
-**[Timeline and evidence](q9.en.md)** · 2026-12-29
-
-- Q9.1 Do policy rankings in simulation transfer to real hardware? · [L3 Partially solved](q9.en.md#q91--do-policy-rankings-in-simulation-transfer-to-real-hardware)
-- Q9.2 Are simulated success rates calibrated to real success rates? · [L2 Emerging](q9.en.md#q92--are-simulated-success-rates-calibrated-to-real-success-rates)
-- Q9.3 Can simulation reproduce individual outcomes and failure modes? · [L2 Emerging](q9.en.md#q93--can-simulation-reproduce-individual-outcomes-and-failure-modes)
-- Q9.4 Can a model detect out-of-distribution inputs and quantify uncertainty? · [Unassessed](q9.en.md#q94--can-a-model-detect-out-of-distribution-inputs-and-quantify-uncertainty)
-- Q9.5 When should a model abstain in rare, safety-critical situations? · [Unassessed](q9.en.md#q95--when-should-a-model-abstain-in-rare-safety-critical-situations)
-
-### Q10 · How should we evaluate world models rigorously?
-
-Unassessed
-
-- Q10.1 How should visual quality, physical accuracy and action response be measured separately?
-- Q10.2 How can we design repeatable tests of long-term memory and consistency?
-- Q10.3 How should closed-loop tests control initial conditions, controllers and feedback rates?
-- Q10.4 How should train and test scenarios be split to detect leakage?
-- Q10.5 How should comparisons report compute budgets, repeated trials and statistical error?
-
-## Interpreting the ratings
-
-Ratings are editorial judgments within stated conditions. Counts describe sample coverage only. Results may differ in other settings.
-
-- **L1 Open** · Direct tests expose a critical gap without a demonstrated solution.
-- **L2 Emerging** · Positive results exist in a narrow setting with limited replication or coverage.
-- **L3 Partially solved** · Independent results support some settings, with known failure cases.
-- **L4 Largely solved** · Results replicate across settings within scope and key limits have been tested.
-- **L5 Established** · A reusable, independently reproduced practice has held up under sustained testing within scope.
+- [Q9 · How reliable are world model predictions?](q9.en.md) · 43 papers
+- [Q10 · How should we evaluate world models rigorously?](q10.en.md) · 68 papers

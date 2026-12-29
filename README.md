@@ -16,12 +16,12 @@
 
 ## [研究问题地图](questions/README.md)
 
-按问题追踪进展，已精读 15 篇样本。等级只适用于注明的子问题和实验条件。
+从十大问题出发，查看 714 篇论文各自研究什么。
 
-- 理解世界 · [Q1 世界表征](questions/README.md#q1--世界应该如何被表征) · [Q2 物理与因果](questions/README.md#q2--模型能否学习物理规律与因果关系)
-- 模拟世界 · [Q3 动作后果](questions/README.md#q3--如何准确预测动作产生的后果) · **[Q4 长期一致性](questions/q4.md)** · **[Q5 实时与效率](questions/q5.md)**
-- 与世界交互 · [Q6 规划与决策](questions/README.md#q6--如何利用世界模型进行规划与决策) · [Q7 规模化学习](questions/README.md#q7--如何规模化地学习世界模型) · [Q8 未知环境与任务](questions/README.md#q8--如何泛化到未知环境和任务)
-- 评估世界模型 · **[Q9 预测可靠性](questions/q9.md)** · [Q10 评测方法](questions/README.md#q10--如何科学地评价世界模型)
+- 理解世界 · [Q1 世界表征 (95)](questions/q1.md) · [Q2 物理与因果 (34)](questions/q2.md)
+- 模拟世界 · [Q3 动作后果 (69)](questions/q3.md) · [Q4 长期一致性 (55)](questions/q4.md) · [Q5 实时与效率 (52)](questions/q5.md)
+- 与世界交互 · [Q6 规划与决策 (196)](questions/q6.md) · [Q7 规模化学习 (45)](questions/q7.md) · [Q8 未知环境与任务 (57)](questions/q8.md)
+- 评估世界模型 · [Q9 预测可靠性 (43)](questions/q9.md) · [Q10 评测方法 (68)](questions/q10.md)
 
 ## 年度代表作
 

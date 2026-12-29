@@ -14,6 +14,9 @@ papers:
       arxiv: "2501.03575"
     features: {action: true}
     tags: [世界基础模型, 物理AI, 仿真数据生成]
+    question_id: Q7
+    problem: "面向驾驶和机器人任务，怎样预训练一个能按各自数据继续适配的世界模型？"
+    problem_en: "How can a shared world model be pretrained for further adaptation to driving and robotics data?"
     note: 面向物理 AI 的世界基础模型平台，提供可动作条件化的预训练世界模型，服务于自动驾驶与机器人的后训练。
     note_en: "A world foundation model platform for physical AI, providing pretrained world models that can be conditioned on actions for post-training in autonomous driving and robotics."
 
@@ -28,6 +31,9 @@ papers:
       code: "https://github.com/danijar/dreamerv3"
     features: {action: true, closedloop: true}
     tags: [世界模型强化学习, 通用算法]
+    question_id: Q8
+    problem: "同一套世界模型学习算法能否跨越不同游戏和控制任务，而无需逐项调参？"
+    problem_en: "Can one world model learning algorithm handle diverse games and control tasks without tuning it for each task?"
     note: 通用世界模型强化学习算法，单一超参数配置横跨多领域任务，首次实现从零开始在 Minecraft 中收集钻石。
     note_en: "A general world-model reinforcement learning algorithm that uses a single hyperparameter configuration across tasks in diverse domains and is the first to collect diamonds from scratch in Minecraft."
 
@@ -42,6 +48,9 @@ papers:
       code: "https://github.com/nicklashansen/tdmpc2"
     features: {action: true, closedloop: true}
     tags: [连续控制, 模型预测控制, 可扩展]
+    question_id: Q6
+    problem: "怎样在隐空间里模拟和比较动作，让同一套规划器胜任不同的连续控制任务？"
+    problem_en: "How can a planner simulate and compare actions in latent space across different continuous control tasks?"
     note: 可扩展的隐式世界模型 + 模型预测控制框架，单套超参数在 80+ 连续控制任务上取得鲁棒表现。
     note_en: "A scalable framework combining implicit world models with model predictive control, delivering robust performance on 80+ continuous-control tasks with a single set of hyperparameters."
 
@@ -56,6 +65,9 @@ papers:
       code: "https://github.com/eloialonso/diamond"
     features: {action: true, realtime: true, closedloop: true}
     tags: [扩散世界模型, Atari, 神经游戏引擎]
+    question_id: Q1
+    problem: "在 Atari 中，预测画面丢掉的细小视觉线索会怎样影响智能体学到的策略？"
+    problem_en: "How do small visual cues lost in predicted Atari frames affect the policy an agent learns?"
     note: 基于扩散模型的世界模型与 RL 智能体，刷新 Atari 100k 基准，并可实时运行可玩的 CS:GO 神经引擎。
     note_en: "A diffusion-based world model and RL agent that advances the Atari 100k benchmark and can run a playable CS:GO neural engine in real time."
 
@@ -69,6 +81,9 @@ papers:
       arxiv: "2408.14837"
     features: {action: true, realtime: true}
     tags: [神经游戏引擎, DOOM, 实时生成]
+    question_id: Q5
+    problem: "扩散模型要逐帧响应玩家操作，能否少做几步去噪，同时避免画面在连续生成时迅速失真？"
+    problem_en: "Can a diffusion model respond to player inputs frame by frame with fewer denoising steps while avoiding rapid visual drift?"
     note: 基于扩散模型的神经游戏引擎，在单张 TPU 上以 20FPS 实时运行 DOOM，人类评测难以区分其与真实引擎。
     note_en: "A diffusion-based neural game engine that runs DOOM in real time at 20 FPS on a single TPU, with human evaluators finding it difficult to distinguish from the real engine."
 
@@ -83,6 +98,9 @@ papers:
       arxiv: "2408.00415"
     features: {}
     tags: [掩码预测, 多领域泛化, 视频生成]
+    question_id: Q1
+    problem: "能否用同一种掩码预测任务，让模型既会补全图像，也能按动作或文字生成视频？"
+    problem_en: "Can one masked prediction task teach a model both to complete images and to generate video from actions or text?"
     note: 通过预测掩码 token 构建通用世界模型，在图像预测、动作条件预测与文本到视频生成间统一建模。
     note_en: "Builds a general world model by predicting masked tokens, unifying image prediction, action-conditioned prediction, and text-to-video generation."
 
@@ -96,6 +114,9 @@ papers:
       arxiv: "2506.18701"
     features: {action: true, realtime: true, longhorizon: true}
     tags: [实时交互, 世界基础模型, 长视频生成]
+    question_id: Q3
+    problem: "给定一张游戏画面，怎样让接下来的场景变化跟随玩家的键盘和鼠标操作？"
+    problem_en: "Given a game image, how can the scene evolve in response to the player's keyboard and mouse inputs?"
     note: 开源实时交互世界基础模型，支持丰富的动作可控性与长时程连贯生成，探索世界模型的交互式应用范式。
     note_en: "An open-source world foundation model for real-time interaction, supporting rich action controllability and coherent long-horizon generation while exploring interactive applications of world models."
 
@@ -109,6 +130,9 @@ papers:
       arxiv: "2608.29910"
     features: {action: true, realtime: true, longhorizon: true}
     tags: [实时交互, 贴片记忆, 几何感知相机控制, 静动解耦, 扩散蒸馏, 世界模型系列]
+    question_id: Q4
+    problem: "玩家移动视角再折返时，模型如何同时记住静态场景的布局和移动角色的身份？"
+    problem_en: "When players turn away and back, how can the model retain both the scene layout and the identities of moving characters?"
     note: Matrix-Game 3.0 的升级版，面向几何感知与长时程一致的实时流式交互世界生成，三项关键改进：(1) 统一几何感知记忆框架——patch 记忆做显式 3D 块检索、tiled-PRoPE 做投影式相机条件化，不引入任何可学习参数即可实现几何一致的相机控制与长时程场景回忆；(2) 静动解耦的世界表示——分别建模静态场景几何与动态主体，长时程生成中同时保持几何一致性与主体身份；(3) 两阶段渐进实时蒸馏——经感知流匹配（Perceptual Flow Matching）与课程式自 rollout DMD 把双向扩散模型转为少步因果生成器，支撑分钟级实时交互。训练语料统一覆盖 Unreal 仿真环境、开放世界游戏与互联网视频，在场景回忆、相机控制、主体一致性、文本驱动世界生成与稳定开放世界实时交互上均表现强劲。
     note_en: "An upgrade to Matrix-Game 3.0 for geometry-aware, long-horizon-consistent real-time streaming interactive world generation, with three key improvements: (1) a unified geometry-aware memory framework, using patch memory for explicit 3D block retrieval and tiled-PRoPE for projective camera conditioning, enabling geometrically consistent camera control and long-horizon scene recall without introducing any learnable parameters; (2) a world representation that separates static and dynamic components, modeling static scene geometry and dynamic subjects separately to preserve both geometric consistency and subject identity over long-horizon generation; (3) two-stage progressive real-time distillation, using Perceptual Flow Matching and curriculum-based self-rollout DMD to convert a bidirectional diffusion model into a few-step causal generator for minute-scale real-time interaction. The training corpus jointly covers Unreal simulation environments, open-world games, and internet videos, with strong performance in scene recall, camera control, subject consistency, text-driven world generation, and stable real-time open-world interaction."
 
@@ -122,6 +146,9 @@ papers:
       arxiv: "2606.17030"
     features: {action: true}
     tags: [语言动作接口, 跨领域世界模型, 视频世界模型]
+    question_id: Q3
+    problem: "能否用语言统一描述驾驶、导航和操作动作，让同一个模型预测它们的后果？"
+    problem_en: "Can language describe driving, navigation and manipulation actions in a common form so one model can predict their effects?"
     note: 将语言作为统一动作接口，把视频世界模型扩展到自动驾驶、导航和机器人操作。
     note_en: "Uses language as a unified action interface to extend video world models to autonomous driving, navigation, and robotic manipulation."
 
@@ -136,6 +163,9 @@ papers:
       arxiv: "2608.05948"
     features: {}
     tags: [物理保真度, 基准测试, 测量驱动]
+    question_id: Q10
+    problem: "怎样用实测数据比较仿真引擎与视频世界模型对同一物理过程的还原程度？"
+    problem_en: "How can physical measurements reveal how faithfully simulators and video world models reproduce the same process?"
     note: 测量驱动的物理保真度基准，诊断仿真引擎与视频世界模型的物理一致性。
     note_en: "A measurement-grounded benchmark for physical fidelity that diagnoses physical consistency in simulation engines and video world models."
 
@@ -149,6 +179,9 @@ papers:
       arxiv: "2608.10145"
     features: {}
     tags: [评价协议, 复现研究, 世界模型基准]
+    question_id: Q10
+    problem: "在 TwoRoom 上复现相同模型时，改变评测协议会不会改变模型排名？"
+    problem_en: "When reproducing models on TwoRoom, can a change in evaluation protocol reverse their ranking?"
     note: 独立复现发现评价协议决定世界模型排名，揭示评测方法论对结果的影响。
     note_en: "An independent reproduction finds that evaluation protocols determine world-model rankings, revealing the effect of evaluation methodology on results."
 
@@ -162,6 +195,9 @@ papers:
       arxiv: "2608.12939"
     features: {action: true}
     tags: [JEPA, 动作条件预测, 诊断]
+    question_id: Q10
+    problem: "怎样检查 JEPA 的表征能否在给定动作后稳定地预测后续状态？"
+    problem_en: "How can we test whether JEPA representations yield consistent predictions of subsequent states given an action?"
     note: 用动作条件预测一致性诊断 JEPA 世界模型的表示质量。
     note_en: "Diagnoses the representation quality of JEPA world models through action-conditioned predictive consistency."
 
@@ -175,6 +211,9 @@ papers:
       arxiv: "2608.13456"
     features: {}
     tags: [因果世界模型, 统一视角, OOD泛化]
+    question_id: Q2
+    problem: "从观测中学到的表征需要保留哪些因果结构，才能推断干预在新环境中的后果？"
+    problem_en: "What causal structure must representations learned from observations preserve to predict intervention effects in new settings?"
     note: 从因果视角统一世界模型的观测、表示与结构，分析 OOD 泛化与干预推理。
     note_en: "Unifies observations, representations, and structure in world models from a causal perspective, analyzing OOD generalization and intervention reasoning."
 
@@ -189,6 +228,9 @@ papers:
       arxiv: "2608.08982"
     features: {action: true}
     tags: [反事实分支, 噪声耦合, 交互视频世界模型]
+    question_id: Q2
+    problem: "在已生成的轨迹中途改换动作，怎样分清后续差异来自动作还是采样噪声？"
+    problem_en: "If actions change midway through a generated trajectory, how can we separate their effects from sampling noise?"
     note: 噪声耦合实现同一世界状态的分支式反事实 rollout，保持共享上下文一致性。
     note_en: "Uses noise coupling for branching counterfactual rollouts from the same world state while preserving consistency in the shared context."
 
@@ -203,6 +245,9 @@ papers:
       arxiv: "2607.02517"
     features: {}
     tags: [持久记忆, 视角探索, 可控世界模型]
+    question_id: Q4
+    problem: "当相机自由探索场景时，模型如何持续追踪暂时离开视野的动态物体？"
+    problem_en: "As the camera moves freely, how can a simulator keep track of moving objects that leave the frame?"
     note: 持久动态对象记忆 + 无限制视角探索的可控视频世界模型框架。
     note_en: "A controllable video world-model framework combining persistent dynamic-object memory with unrestricted viewpoint exploration."
 
@@ -217,6 +262,9 @@ papers:
       arxiv: "2608.05070"
     features: {}
     tags: [社交交互, 虚拟角色, 视频世界模型]
+    question_id: Q3
+    problem: "怎样让画面中的角色对用户的一次按键作出面向用户的回应，例如转身或招手？"
+    problem_en: "How can a single button press prompt an in-world character to turn toward the viewer or wave?"
     note: 首次在视频世界模型中实现用户与虚拟角色间的社交交互。
     note_en: "The first to enable social interaction between users and virtual characters in video world models."
 
@@ -231,6 +279,9 @@ papers:
       arxiv: "2608.06257"
     features: {}
     tags: [多玩家, 共享状态, 状态同步]
+    question_id: Q4
+    problem: "多个玩家同时操作时，如何让各自看到的画面反映同一个世界状态？"
+    problem_en: "How can separate player views reflect a single shared world state while several players act at once?"
     note: 权威共享状态的多玩家世界模型，解决多智能体状态同步问题。
     note_en: "A multiplayer world model with authoritative shared state that addresses state synchronization across multiple agents."
 
@@ -244,6 +295,9 @@ papers:
       arxiv: "2608.07408"
     features: {longhorizon: true}
     tags: [可寻址记忆, 视觉持久性, KV cache]
+    question_id: Q4
+    problem: "推演长度超出训练范围后，模型为什么读不出缓存里仍然保存的旧画面？"
+    problem_en: "Why can a model fail to retrieve frames still in its cache when a rollout outlasts the training horizon?"
     note: 可寻址视觉记忆机制，解决交互式视频世界模型中 KV cache 的视觉持久性局限。
     note_en: "An addressable visual-memory mechanism that addresses the limitations of KV caches in preserving visual persistence in interactive video world models."
 
@@ -257,6 +311,9 @@ papers:
       arxiv: "2607.21686"
     features: {}
     tags: [会话运行时, 分叉回溯, 状态管理]
+    question_id: Q4
+    problem: "一次交互会话需要回溯或分叉时，怎样保存并恢复各条路径对应的计算状态？"
+    problem_en: "How can a runtime preserve and restore the computational state of each path when an interactive session rewinds or branches?"
     note: 会话中心运行时支持分叉、回溯和重访视角，面向生成式世界模型的状态管理。
     note_en: "A session-centric runtime supporting branching, backtracking, and viewpoint revisits for state management in generative world models."
 
@@ -271,6 +328,9 @@ papers:
       arxiv: "2607.18367"
     features: {action: true, longhorizon: true}
     tags: [长时程交互, 持久状态, 视频世界模型]
+    question_id: Q4
+    problem: "长时间连续操作时，怎样让玩家早先造成的变化在后续探索中持续可见？"
+    problem_en: "How can changes made by a player persist through a long session of interactive exploration?"
     note: 长时程可交互视频世界建模，支持持久状态演化与玩家级交互。
     note_en: "Long-horizon interactive video world modeling that supports persistent state evolution and player-level interaction."
 
@@ -285,6 +345,9 @@ papers:
       arxiv: "2607.19191"
     features: {longhorizon: true}
     tags: [无限rollout, 低资源, 交互世界]
+    question_id: Q5
+    problem: "怎样在单张桌面显卡上持续推演世界，同时及时响应玩家的新操作？"
+    problem_en: "How can a single desktop GPU sustain long world rollouts while responding promptly to new player inputs?"
     note: 单桌面 GPU 上的无限交互式世界 rollout，演示了低资源持续交互可行性。
     note_en: "Infinite interactive world rollouts on a single desktop GPU, demonstrating the feasibility of continuous interaction with limited resources."
 
@@ -299,6 +362,9 @@ papers:
       arxiv: "2608.09449"
     features: {longhorizon: true}
     tags: [世界探索, 交互建模, 长时程rollout]
+    question_id: Q7
+    problem: "怎样从海量探索视频中获得长镜头、相机轨迹和时间对齐的语义标注，用于交互建模？"
+    problem_en: "How can exploration videos supply long shots, camera trajectories and time-aligned descriptions for training interactive world models at scale?"
     note: 从世界探索到交互式世界建模的统一框架，支持长时程交互 rollout。
     note_en: "A unified framework from world exploration to interactive world modeling that supports long-horizon interactive rollouts."
 
@@ -313,6 +379,9 @@ papers:
       arxiv: "2608.04964"
     features: {longhorizon: true}
     tags: [自验证强化学习, 长程rollout, 错误修正]
+    question_id: Q4
+    problem: "执行一串动作再依次撤销，能否用起点与终点画面的差异训练模型减少长程漂移？"
+    problem_en: "Can differences between the initial view and the view after undoing a sequence of actions provide a training signal to reduce long-term drift?"
     note: 自验证强化学习让视频世界模型在长程 rollout 中自我检测并修正错误。
     note_en: "Self-verifiable reinforcement learning enables video world models to detect and correct their own errors during long-horizon rollouts."
 
@@ -326,6 +395,9 @@ papers:
       arxiv: "2608.07981"
     features: {longhorizon: true}
     tags: [物理先验, 流式世界模型, 蒸馏]
+    question_id: Q2
+    problem: "如何让流式生成器在连续推演中保留教师模型掌握的物理规律？"
+    problem_en: "How can a streaming generator retain a teacher model's physical knowledge throughout a rollout?"
     note: 将物理先验蒸馏到流式世界模型，改善长程 rollout 的物理一致性。
     note_en: "Distills physical priors into streaming world models to improve physical consistency in long-horizon rollouts."
 
@@ -340,6 +412,9 @@ papers:
       arxiv: "2608.15869"
     features: {longhorizon: true}
     tags: [视觉思维链, 内化推理, 视频推理, 多模态大模型]
+    question_id: Q5
+    problem: "模型能否在内部预想未来画面，省去生成中间图像的开销，同时维持时空推理能力？"
+    problem_en: "Can a model anticipate future frames internally and avoid rendering intermediate images while preserving spatiotemporal reasoning?"
     note: 将显式视觉 CoT（生成中间推理图像）内化为隐式视觉预见，在保持空间/时序推理能力的同时大幅降低推理开销。
     note_en: "Internalizes explicit visual CoT, which generates intermediate reasoning images, into implicit visual foresight, substantially reducing inference overhead while retaining spatial and temporal reasoning capabilities."
 
@@ -354,6 +429,9 @@ papers:
       arxiv: "2608.15043"
     features: {action: true}
     tags: [推理时优化, 评分隔离, 视频世界模型, 具身决策]
+    question_id: Q10
+    problem: "怎样分辨视频规划的改进来自哪个推理环节，同时避免在调优中泄露留出集评分？"
+    problem_en: "How can we attribute gains in video planning to specific inference stages while keeping held-out scores out of the tuning process?"
     note: 提出评分隔离的 Agentic 优化框架，解耦 prompt/采样器/验证器/选择器的评估，使视频世界模型在规划与具身决策中推理时优化更可靠。
     note_en: "Proposes a score-isolated agentic optimization framework that decouples the evaluation of prompts, samplers, verifiers, and selectors, making inference-time optimization of video world models more reliable for planning and embodied decision-making."
 
@@ -368,6 +446,9 @@ papers:
       arxiv: "2608.13552"
     features: {}
     tags: [Agent Player, 长程目标, 基准测试]
+    question_id: Q10
+    problem: "让智能体在模拟世界中追求长期目标，能暴露哪些几何不一致和交互错误？"
+    problem_en: "Which geometric inconsistencies and interaction errors emerge when agents pursue long-term goals inside a simulated world?"
     note: 用多模态 Agent Player 追求长程目标来评估世界模型的几何一致性与交互保真度。
     note_en: "Uses multimodal Agent Players pursuing long-horizon objectives to evaluate the geometric consistency and interaction fidelity of world models."
 
@@ -382,6 +463,9 @@ papers:
       project: "https://github.com/AtongWang/world-model-simulators"
     features: {}
     tags: [综述, 仿真器能力评估, 世界模型]
+    question_id: Q10
+    problem: "以传统仿真器为参照，生成式世界模型还缺少哪些支持连续交互与状态反馈的能力？"
+    problem_en: "Compared with conventional simulators, which capabilities for sustained interaction and state feedback do generative world models still lack?"
     note: 以传统仿真器的八项能力为外部标尺，系统评估生成式世界模型距离真正仿真器的差距，梳理潜空间动力学、视频生成与联合嵌入预测三条技术路线并映射 200 篇代表性工作，指出状态反馈是最被忽视的短板，并给出六个研究方向。
     note_en: "Uses eight capabilities of traditional simulators as external criteria to systematically assess the gap between generative world models and true simulators. It organizes three technical approaches, latent-space dynamics, video generation, and joint-embedding prediction, maps 200 representative works, identifies state feedback as the most neglected weakness, and proposes six research directions."
 
@@ -396,6 +480,9 @@ papers:
       code: "https://github.com/YilunKuang/lpworldmodel"
     features: {action: true, closedloop: true}
     tags: [稀疏表征, JEPA, 潜空间动力学, 规划]
+    question_id: Q1
+    problem: "稀疏隐表示能否把不同变化因素分开，让较简单的预测器也能支持规划？"
+    problem_en: "Can sparse latent representations separate factors of variation so that a simpler predictor can still support planning?"
     note: 论证稀疏表征是世界模型更有利的几何结构：用 RDMReg 正则化 JEPA 学习非负稀疏潜码，在 PushT 上以更低的预测器复杂度实现规划成功率最高提升 57%，且学到的表征呈模式分解的可解释结构。
     note_en: "Argues that sparse representations provide more favorable geometry for world models: RDMReg regularizes JEPA to learn nonnegative sparse latent codes, improving planning success rates on PushT by up to 57% with lower predictor complexity, while the learned representations exhibit an interpretable structure decomposed into modes."
 
@@ -410,6 +497,9 @@ papers:
       arxiv: "2608.25479"
     features: {action: true, realtime: true, longhorizon: true}
     tags: [3D点轨迹, 相机-物体联合控制, 流式生成, 因果蒸馏, 可交互视频生成]
+    question_id: Q3
+    problem: "用户在生成途中改变相机、物体运动或深度时，模型如何实时协调这些控制信号？"
+    problem_en: "How can a video model coordinate live changes to camera motion, object trajectories and depth during generation?"
     note: 把相机运动、物体轨迹与深度统一为单一 3D 点轨迹表征，单模型一次前向即联合完成相机/物体控制、深度编辑与运动迁移；从野外视频挖掘 3D 运动监督构建 OpenVidHD-Motion3D，借时间可分离的几何运动编码器蒸馏为因果流式学生模型，4 步去噪生成任意长视频，单卡 480p 达 20 FPS 并在数百帧内保持时序一致，首次实现可交互的 4D 可控流式生成。
     note_en: "Unifies camera motion, object trajectories, and depth in a single 3D point-trajectory representation, allowing one model to jointly perform camera and object control, depth editing, and motion transfer in a single forward pass. It mines 3D motion supervision from in-the-wild videos to build OpenVidHD-Motion3D and uses a temporally separable geometric motion encoder to distill a causal streaming student model. Four denoising steps generate videos of arbitrary length, reaching 20 FPS at 480p on a single GPU while maintaining temporal consistency over hundreds of frames, enabling interactive 4D-controllable streaming generation for the first time."
 
@@ -424,6 +514,9 @@ papers:
       arxiv: "2608.25518"
     features: {}
     tags: [数据引擎, 可验证奖励, 游戏开发, RL后训练, 长程轨迹]
+    question_id: Q7
+    problem: "能否把游戏开发过程变成持续的数据来源，为世界模型提供可校验碰撞和通行性的轨迹？"
+    problem_en: "Can game development supply a steady stream of world model training trajectories with verifiable collisions and traversability?"
     note: 认为靠爬取更多视频scaling世界模型效率低下，需要像代码智能体那样具备可验证奖励的递归数据引擎：游戏引擎编码的场景是可执行的世界规范，可密集校验碰撞、物理、可导航性与有界可玩性，故提出 RLHEV 后训练范式，将引擎信号与开发过程中的人类接受反馈结合，为空间世界模型提供长程轨迹与可靠奖励。
     note_en: "Argues that scaling world models by scraping more videos is inefficient and calls for a recursive data engine with verifiable rewards, as in coding agents. Game-engine-encoded scenes are executable world specifications that allow dense checks of collisions, physics, navigability, and bounded playability. It therefore proposes RLHEV post-training, combining engine signals with human acceptance feedback during development to provide spatial world models with long-horizon trajectories and reliable rewards."
 
@@ -437,6 +530,9 @@ papers:
       code: "https://github.com/AMAP-ML/R2MBench"
     features: {}
     tags: [重访记忆基准, 相对一致性, 慢动作捷径, 交互式视频世界模型]
+    question_id: Q10
+    problem: "如何排除镜头移动太慢造成的高相似度，测出模型是否真的记住了重访地点？"
+    problem_en: "How can a revisit test distinguish genuine memory of a place from frame similarity caused by slow camera motion?"
     note: 指出首访-重访帧的绝对相似度会被「慢动作捷径」迷惑，提出在同一 rollout 内用间隙匹配的非重访对与短程对做相对校准的 MemoryGain 与归一化记忆比 NMR，覆盖外观、场景/物体身份、局部几何与持久状态，评测 7 个动作条件视频世界模型且与人类一致性判断相关 ρ=0.547。
     note_en: "Shows that absolute similarity between first-visit and revisit frames can be misled by a 'slow-motion shortcut'. It proposes MemoryGain and the normalized memory ratio NMR, calibrated relatively using gap-matched non-revisit pairs and short-range pairs within the same rollout. The benchmark covers appearance, scene and object identity, local geometry, and persistent state, evaluates 7 action-conditioned video world models, and correlates with human consistency judgments at rho=0.547."
 
@@ -452,6 +548,9 @@ papers:
       project: "https://junchao-cs.github.io/SolarWM-Web/"
     features: {action: true, realtime: true, longhorizon: true}
     tags: [开源世界模型, 多源数据引擎, 长时序视频, 骨干原生适配]
+    question_id: Q7
+    problem: "能否让架构各异的视频模型用统一格式的短片训练，学会长时间跟随相机运动？"
+    problem_en: "Can video models with different architectures learn sustained camera control from short clips in a shared data format?"
     note: 开源可交互视频世界模型全栈：1.43M 片段统一数据契约，并在 Wan2.2 / LTX-2.5 / MiniMax-H3 上做骨干原生适配；三阶段（双向适配、因果 AR、DMD）仅用 5 秒序列训练即可实时相机交互、分钟到小时级长时 rollout，并释放数据、配方与权重。
     note_en: "An open-source full stack for interactive video world models: a unified data contract for 1.43M clips and backbone-native adaptation on Wan2.2 / LTX-2.5 / MiniMax-H3. Three training stages, bidirectional adaptation, causal AR, and DMD, use only 5-second training sequences to enable real-time camera interaction and long-horizon rollouts lasting minutes to hours, with data, recipes, and weights released."
 
@@ -467,6 +566,9 @@ papers:
       project: "https://codegoat24.github.io/WorldReward"
     features: {}
     tags: [奖励模型, 相机条件世界模型, 偏好对齐, RL后训练]
+    question_id: Q10
+    problem: "怎样给相机控制视频打分，既检查镜头是否按要求移动，也考虑画面质量？"
+    problem_en: "How can a reward for camera-controlled video account for both adherence to the requested motion and visual quality?"
     note: 用 VLM 成对偏好同时评判动作一致性与视觉质量：把长视频切成动作对齐 chunk、结构化视觉证据再投票聚合；配套 WorldReward-Bench，并作为奖励对 HY-WorldPlay 1.5 做 RL 后训练，短长时程的动作执行与画面质量均提升。
     note_en: "Uses pairwise VLM preferences to jointly assess action consistency and visual quality: it divides long videos into action-aligned chunks, structures the visual evidence, and aggregates votes. It includes WorldReward-Bench and serves as the reward for RL post-training of HY-WorldPlay 1.5, improving action execution and visual quality over both short and long horizons."
 
@@ -481,6 +583,9 @@ papers:
       project: "https://echo-team-joy-future-academy-jd.github.io/Echo-1.5-Page/wm/"
     features: {action: true}
     tags: [合成数据, Unreal Engine, 动作条件视频, 多视角]
+    question_id: Q7
+    problem: "怎样批量生成多路同步的游戏视频，并让动作、角色姿态和相机位姿逐帧对齐？"
+    problem_en: "How can synchronized game videos be produced at scale with actions, character poses and camera poses aligned to each frame?"
     note: EchoWM 所用的 Unreal 合成数据产线：PIE 实时物理记录轨迹、MRQ 离线渲染两阶段解耦，200 卡集群产出五路同步 1080p/720p 视频及帧对齐动作、角色与相机位姿，累计数千小时动作条件预训练数据。
     note_en: "The Unreal synthetic-data pipeline used by EchoWM separates real-time physical trajectory recording with PIE from offline rendering with MRQ. A 200-GPU cluster produces five synchronized streams of 1080p/720p video with frame-aligned actions, character poses, and camera poses, totaling thousands of hours of action-conditioned pretraining data."
 
@@ -496,6 +601,9 @@ papers:
       code: "https://github.com/AlayaLab/pwm"
     features: {action: true, longhorizon: true}
     tags: [可编程规则, 持久世界状态, 视频渲染解耦, 可玩游戏]
+    question_id: Q4
+    problem: "游戏实体离开屏幕后，怎样按指定规则持续更新其状态，让它重现时的数量和状态都正确？"
+    problem_en: "How can a game keep updating off-screen entities under specified rules so their counts and states are correct when they reappear?"
     note: 把世界状态演化与视觉生成解耦：自然语言编译成可执行程序维护含屏外实体的全局状态，再经状态增强 3D OBB 条件化预训练视频模型做渲染；CombatStateBench 上计数/状态准确率 94%/98%，支持规则可编程、实体可控的长时可玩游戏。
     note_en: "Decouples world-state evolution from visual generation: natural language is compiled into executable programs that maintain a global state including off-screen entities, and a pretrained video model conditioned on state-augmented 3D OBBs renders the result. Counting and state accuracies on CombatStateBench are 94% and 98%, supporting long-horizon playable games with programmable rules and controllable entities."
 
@@ -510,6 +618,9 @@ papers:
       project: "https://alaya-lab.github.io/AlayaVista/"
     features: {action: true, longhorizon: true}
     tags: [全景潜状态, 视口渲染, 相机可控, 流式视频]
+    question_id: Q1
+    problem: "从一张局部视图出发，怎样表示视野外的世界，让用户转向时能看到持续演化的场景？"
+    problem_en: "Starting from a single perspective image, how can a model represent the world beyond the viewport as the scene evolves?"
     note: 把全景状态演化和当前视口渲染拆开：单张透视图像先扩成 360° 场景先验，再按相机条件逐块演化，只把请求的视口细化成视频。训练用自建 MUGEN（1318 小时、至少 4K 的真实全景视频）和 Sekai2 的全景子集，并用分块自回归与少步蒸馏支持流式生成。
     note_en: "Separates panoramic-state evolution from rendering the current viewport: a single perspective image is first expanded into a 360-degree scene prior, evolved chunk by chunk under camera conditioning, and only the requested viewport is refined into video. Training uses the self-built MUGEN dataset, with 1318 hours of real panoramic video at at least 4K resolution, and the panoramic subset of Sekai2, with chunked autoregression and few-step distillation supporting streaming generation."
 
@@ -525,6 +636,9 @@ papers:
       code: "https://github.com/seedleap/zing-world-model"
     features: {action: true, realtime: true, closedloop: true, longhorizon: true}
     tags: [可玩世界, 键盘控制, 在线文本, 实时流式]
+    question_id: Q3
+    problem: "玩家持续按键导航时，怎样让新输入的文字立即改变游戏事件而无需重新生成？"
+    problem_en: "How can new text commands change events during keyboard navigation without restarting generation?"
     note: 5B 自回归世界模型把键盘幅度和在线文本放进同一条序列，四步生成加流式缓存，832×480 达 24 FPS。158 个 WBench 导航案例上总分 81.0、一致性 88.5，文本可以在导航过程中改事件而不重开生成。
     note_en: "A 5B autoregressive world model places keyboard input magnitudes and online text in the same sequence, combining four-step generation with a streaming cache to reach 24 FPS at 832 x 480. It achieves an overall score of 81.0 and consistency of 88.5 on 158 WBench navigation cases; text can alter events during navigation without restarting generation."
 
@@ -539,6 +653,9 @@ papers:
       code: "https://github.com/Astronex-Robotics/Astronex-World"
     features: {action: true, realtime: true, closedloop: true, longhorizon: true}
     tags: [可控视频底座, 连续动作, 相机轨迹, 实时流式]
+    question_id: Q3
+    problem: "同一个生成器怎样同时响应逐帧相机运动、不同机体的连续动作和临时插入的文字事件？"
+    problem_en: "How can one generator respond to camera motion, continuous actions from different embodiments and text events inserted midstream?"
     note: 从 Wan2.2-TI2V-5B 改出的 5B 可控视频底座。给定文字或第一帧，再按逐帧相机轨迹、64 维连续动作、本体编号，以及可插入 rollout 中途的文字事件预测后续画面。因果形态在单张 L20 上以 832×480、24 FPS 流式生成，动作接口留给驾驶和机器人数据后训练。
     note_en: "A 5B controllable video backbone adapted from Wan2.2-TI2V-5B. Given text or an initial frame, it predicts subsequent visuals using per-frame camera trajectories, 64-dimensional continuous actions, embodiment IDs, and textual events that can be inserted midway through a rollout. Its causal form streams at 832 x 480 and 24 FPS on a single L20, with the action interface reserved for post-training on driving and robotics data."
 
@@ -553,6 +670,9 @@ papers:
       arxiv: "2609.24313"
     features: {}
     tags: [神经算子, 本构动力学, 四维预测, 少样本适应]
+    question_id: Q2
+    problem: "能否直接从视频推断材料受力后如何形变，省去为每个场景预设材料定律的步骤？"
+    problem_en: "Can a model infer how materials deform under force from video without prescribing material laws for each scene?"
     note: 把世界建模写成从视频观测到本构函数的神经算子，而不是把材料定律从外面规定进仿真器。零样本即可从视频推断动力学，复杂场景再用少样本低秩适应对齐；共享的动力学基底跨场景复用。
     note_en: "Formulates world modeling as a neural operator from video observations to constitutive functions, rather than externally prescribing material laws in a simulator. It infers dynamics from video in zero-shot settings and uses few-shot low-rank adaptation for alignment in complex scenes; a shared dynamics basis is reused across scenes."
 
@@ -566,6 +686,9 @@ papers:
       arxiv: "2609.24308"
     features: {}
     tags: [交互基准, 六级能力, 物理因果, 重访一致性]
+    question_id: Q10
+    problem: "如何检验世界在被探索和修改后是否仍遵循交互规则，例如物体能否穿墙？"
+    problem_en: "How can we test whether an explored and modified world still obeys interaction rules such as blocking movement through walls?"
     note: 评测生成世界在探索、交互和修改之后是否仍然可靠，用六级能力统一视频、空间和具身系统，并以物理因果、内容因果和穿模等检查动作有没有带来该有的后果。
     note_en: "Evaluates whether generated worlds remain reliable after exploration, interaction, and modification. Six capability levels unify video, spatial, and embodied systems, with checks of physical causality, content causality, and interpenetration to assess whether actions produce the expected consequences."
 
@@ -581,6 +704,9 @@ papers:
       code: "https://github.com/shengshu-ai/minWM"
     features: {action: true}
     tags: [相机可控, 少步自回归, 开源流水线, 流式推理]
+    question_id: Q5
+    problem: "怎样让原本整段生成视频的模型尽快输出首帧，并连续响应相机控制？"
+    problem_en: "How can a model that generates entire clips deliver its first frame sooner and respond continuously to camera controls?"
     note: 把双向文生视频模型做成相机可控的少步自回归世界模型，流水线覆盖数据、可控微调、自回归训练、少步蒸馏和流式推理，并在 Wan2.1-T2V-1.3B 与 HY1.5-TI2V-8B 上跑通。单张 A800 上、不计 VAE，首帧延迟 Wan2.1 从 269 秒降到 1.137 秒，HY1.5 从 771 秒降到 3.446 秒。
     note_en: "Turns bidirectional text-to-video models into camera-controllable, few-step autoregressive world models. The pipeline covers data, controllable fine-tuning, autoregressive training, few-step distillation, and streaming inference, and runs on Wan2.1-T2V-1.3B and HY1.5-TI2V-8B. On a single A800, excluding the VAE, first-frame latency falls from 269 seconds to 1.137 seconds for Wan2.1 and from 771 seconds to 3.446 seconds for HY1.5."
 
@@ -595,6 +721,9 @@ papers:
       arxiv: "2609.30946"
     features: {action: true}
     tags: [共享物理机制, 反事实未来, 跨动作一致性, 流模型]
+    question_id: Q2
+    problem: "对同一场景施加不同动作后，各条预测轨迹能否用同一套物理机制解释？"
+    problem_en: "Can the same physical mechanism explain predicted trajectories under different actions from a common scene?"
     note: 让同一初始场景下、不同动作产生的未来共用一个潜在物理机制。机制解释器从每条动作–结果分支推断机制分布，再合成这些分支能否共用一种物理的证据，用来约束流训练和采样。推方块、推绳子、倒水三个环境里，跨干预的共享世界差距相对 ACWM-DiT 平均下降 84.3%，单条预测的 M-MSE 约好 7.7×10⁻⁴。代码将放出。
     note_en: "Makes futures produced by different actions from the same initial scene share a latent physical mechanism. A mechanism interpreter infers a mechanism distribution from each action-outcome branch and combines evidence of whether the branches can share the same physics to constrain flow training and sampling. Across block pushing, rope pushing, and water pouring, the shared-world gap across interventions falls by an average of 84.3% relative to ACWM-DiT, while single-prediction M-MSE improves by about 7.7×10⁻⁴. Code will be released."
 
@@ -610,6 +739,9 @@ papers:
       code: "https://github.com/SSStarain/OPIS"
     features: {}
     tags: [物体记忆, 输入锚定, 基准, 视频世界模型]
+    question_id: Q10
+    problem: "能否只用初始画面中的物体作参照，测出物体增多后模型还能记住哪些个体？"
+    problem_en: "Can the initial frame alone anchor a test of which object identities survive as a scene gets more crowded?"
     note: 记忆评测固定在初始画面里的物体实例上，不使用生成历史、参考视频或挑选的重访视角。500 例，覆盖真实、机器人和游戏，标注 12672 个刚体、铰接体和可变形物体。八个模型的 OPIS 分在 48.65 到 56.01。参考物体从不到 20 个增到 40 个以上时，身份分从 40.22 降到 23.11。数据在 https://huggingface.co/datasets/Kirito-Lab/OPIS-dataset 。
     note_en: "Anchors memory evaluation to object instances in the initial frame, without using generated history, reference videos, or selected revisit viewpoints. It contains 500 cases spanning real-world, robotics, and game settings, with annotations for 12672 rigid, articulated, and deformable objects. OPIS scores for eight models range from 48.65 to 56.01. When reference objects increase from fewer than 20 to more than 40, the identity score falls from 40.22 to 23.11. Data: https://huggingface.co/datasets/Kirito-Lab/OPIS-dataset ."
 
@@ -626,6 +758,9 @@ papers:
       code: "https://github.com/alibaba-damo-academy/WorldAttention"
     features: {realtime: true, longhorizon: true}
     tags: [稀疏注意力, 分层缓存, 交互视频, 文本指令]
+    question_id: Q5
+    problem: "生成视频越来越长时，如何让注意力机制仍能访问早期画面，又不耗尽显存？"
+    problem_en: "As video generation continues, how can attention retain access to early frames without exhausting GPU memory?"
     note: 给自回归扩散的文本条件交互视频模型做混合稀疏注意力和分层 KV 缓存，避免滑窗丢掉历史，也避免全历史缓存撑满显存。单张 H100 上 22.0 FPS。定制核相对 FlashAttention-3 加速 14.02 倍，加上分层缓存后端到端 2.21 倍。VBench-Long 主体一致性 0.9472，InterVBench 0.9668。
     note_en: "Uses hybrid sparse attention and hierarchical KV caching for autoregressive diffusion-based, text-conditioned interactive video models, avoiding both history loss from sliding windows and GPU memory exhaustion from caching the full history. It reaches 22.0 FPS on a single H100. Custom kernels achieve a 14.02× speedup over FlashAttention-3, while hierarchical caching brings the end-to-end speedup to 2.21×. Subject consistency is 0.9472 on VBench-Long and 0.9668 on InterVBench."
 
@@ -641,6 +776,9 @@ papers:
       code: "https://github.com/Overworldai/world_engine"
     features: {action: true, realtime: true, closedloop: true, longhorizon: true}
     tags: [键鼠控制, 消费级显卡, 游戏视频, 实时扩散]
+    question_id: Q5
+    problem: "消费级显卡能否实时生成较高分辨率的游戏画面，并跟上完整的键鼠输入？"
+    problem_en: "Can consumer GPUs generate high-resolution game video fast enough to keep up with full keyboard and mouse input?"
     note: 1.28B 扩散世界模型，用约 10 万小时、数百款游戏的键鼠对齐视频预训练，按完整键盘和鼠标生成。时间压缩 4 倍，60 FPS 画面对应 15 个潜帧/秒。RTX 4090 上 720P INT8 为 72.88 潜帧/秒，360P INT8 为 275.84。他们把 30 潜帧/秒当作实时线，720P INT8 从 RTX 5060 Ti 往上都能过。
     note_en: "A 1.28B diffusion world model pretrained on approximately 100000 hours of keyboard-and-mouse-aligned video from hundreds of games, generating under full keyboard and mouse inputs. Temporal compression is 4×, so 60 FPS visuals correspond to 15 latent frames per second. On an RTX 4090, 720P INT8 reaches 72.88 latent frames per second and 360P INT8 reaches 275.84. The authors use 30 latent frames per second as the real-time threshold, which 720P INT8 meets on GPUs from the RTX 5060 Ti upward."
 
@@ -656,6 +794,9 @@ papers:
       code: "https://github.com/Tariolle/dash-vmc"
     features: {action: true, closedloop: true}
     tags: [离散格子, 想象练习, 实机游戏, Geometry Dash]
+    question_id: Q6
+    problem: "只用少量 Geometry Dash 录屏学到的模拟环境，能否训练出更会把握跳跃时机的控制器？"
+    problem_en: "Can a simulator learned from limited Geometry Dash footage train a controller to time jumps better?"
     note: 用大约 2.3 小时的 Geometry Dash 录屏学一个动作条件的离散格子世界模型，再只在冻结的模型展开里用 PPO 改控制器，不再碰实机。Stereo Madness 上，三个种子的存活帧数从行为克隆的 120.2、130.6、156.0 升到 280.1、280.4、308.8。留出的社区关卡从大约 100 帧升到 266.7 到 342.8。部署时不做画面生成，消费级 GPU 上采集到动作的循环是 60 Hz。动力学模型的视觉 token 准确率只有 29.58%。
     note_en: "Learns an action-conditioned discrete-grid world model from approximately 2.3 hours of Geometry Dash screen recordings, then improves the controller with PPO solely in rollouts of the frozen model, without further interaction with the real game. On Stereo Madness, survival frames across three seeds rise from behavior cloning's 120.2, 130.6, and 156.0 to 280.1, 280.4, and 308.8. On held-out community levels, survival rises from approximately 100 frames to between 266.7 and 342.8. Deployment does not generate images; the capture-to-action loop runs at 60 Hz on a consumer GPU. The dynamics model's visual-token accuracy is only 29.58%."
 
@@ -671,6 +812,9 @@ papers:
       code: "https://github.com/AlayaLab/PROWBench"
     features: {}
     tags: [可编程世界, 程序事件, 长时记忆, 视频基准]
+    question_id: Q10
+    problem: "程序规定的事件发生在镜头外时，怎样验证后来生成的画面正确反映了事件后果？"
+    problem_en: "When a scripted event occurs off camera, how can we verify that later frames reflect its consequences?"
     note: 170 个由程序生成的回合、600 段代理视频。引擎记下实体状态和带时间戳的事件，包括镜头外的事件，再检查生成视频有没有把这些事件画出来。指标是实体控制、长时记忆、逻辑–画面对齐和交互成功率。
     note_en: "Contains 170 program-generated episodes and 600 proxy videos. The engine records entity states and timestamped events, including off-screen events, then checks whether generated videos render those events. Metrics cover entity control, long-term memory, logic-to-visual alignment, and interaction success rate."
 
@@ -685,6 +829,9 @@ papers:
       arxiv: "2610.07355"
     features: {}
     tags: [物体恒存, 遮挡, V-JEPA, 信念探测]
+    question_id: Q4
+    problem: "物体被遮挡后，预测器是否仍知道它存在，还是只有编码器保留了这条信息？"
+    problem_en: "After an object is occluded, does the predictor retain its existence or is that information available only in the encoder?"
     note: 冻结的 V-JEPA 2 预测器在物体被挡住后约 0.3 秒就把它丢掉，同一编码器仍能读出它在不在。只训预测器 3000 步，容器内物体的信念从 0.05 到 1.00。IntPhys-2019 从 84.2% 到 93.3%，不用容器的课程也能抬高这个分数。
     note_en: "A frozen V-JEPA 2 predictor loses an object approximately 0.3 seconds after it becomes occluded, while the same encoder can still indicate whether it is present. Training only the predictor for 3000 steps increases belief in an object inside a container from 0.05 to 1.00. IntPhys-2019 improves from 84.2% to 93.3%; a curriculum without containers can also raise this score."
 
@@ -700,6 +847,9 @@ papers:
       project: "https://lab.einsia.ai/phys-last-exam"
     features: {}
     tags: [物理一致性, 可测量, 视频基准, 多领域]
+    question_id: Q10
+    problem: "怎样从生成视频中提取可测的物理量，并排除测量工具自身的误差？"
+    problem_en: "How can physical quantities be measured in generated videos while accounting for errors in the measurement tools?"
     note: 40 个可测量物理任务、8 个视频模型、1280 段视频。最高的 Seedance 总分 57.76。合成参考视频上，测量模块的物理分为 97.53。输入是起始画面和提示词。
     note_en: "Includes 40 measurable physics tasks, 8 video models, and 1280 videos. Seedance achieves the highest overall score at 57.76. On synthetic reference videos, the measurement module's physics score is 97.53. Inputs are an initial frame and a prompt."
 
@@ -719,6 +869,9 @@ papers:
     - 人群仿真
     - 想象规划
     - 运行时控制
+    question_id: Q6
+    problem: "用户临时增加避让目标时，怎样调整行人路径，同时保留真实人群的运动规律？"
+    problem_en: "How can pedestrian paths adapt to newly introduced obstacles while preserving realistic crowd dynamics?"
     note: 从真实行人视频学习运动动力学，再冻结编码器，在想象轨迹上训练 actor 和 critic。规划器结合用户代价逐步选择行人位移，运行中可新增避让或吸引目标，无需重训；评测面向人群轨迹生成，未验证驾驶策略。
     note_en: Learns human-motion dynamics from real pedestrian videos, freezes the encoder, and trains an actor and critic on imagined trajectories. A planner combines user costs to select pedestrian displacements step by step, allowing new avoidance or attraction objectives at runtime without retraining. Evaluation concerns crowd-trajectory generation, without validating a driving policy.
 
@@ -741,6 +894,9 @@ papers:
     - 语言导航
     - 相机控制
     - 流式生成
+    question_id: Q3
+    problem: "全景导航途中指令改变时，如何让后续视点和场景内容跟上新的行进方向？"
+    problem_en: "When an instruction changes during panoramic navigation, how can the subsequent viewpoint and scene follow the new direction of travel?"
     note: 将当前生成全景中的语言指令转成相机运动，球面旋转重采样与平移生成解耦，结合位姿对齐条件和多时程记忆支持中途切换指令。从单张全景连续生成一分钟 2048×1024 视频；八张 H200 上生成速度 26.6 FPS，输出播放帧率为 16 FPS。SPW-NavSet 含 233 小时全景视频。
     note_en: Converts language instructions grounded in the current generated panorama into camera motion, decoupling spherical rotation resampling from translation generation. Pose-aligned conditioning and multi-term memory support instruction switching during streaming. From one panorama, it generates a continuous minute of 2048 x 1024 video at 26.6 FPS on eight H200 GPUs, with a 16 FPS playback rate. SPW-NavSet contains 233 hours of panoramic video.
 
@@ -759,6 +915,9 @@ papers:
     - 事件条件
     - 物理视频
     - 分层生成
+    question_id: Q2
+    problem: "给定局部物理事件和经过的时间，能否预测下一个关键状态来约束中间画面的生成？"
+    problem_en: "Given a local physical event and elapsed time, can predicting the next key state constrain the generation of intervening frames?"
     note: 从视频提取事件对齐的状态对，学习按局部事件描述和时间间隔预测下一视觉状态，再以递归预测的状态和时间戳引导稠密视频生成。CogVideoX-5B 版本在 Physics-IQ Verified 得分由 30.5 升至 41.9；交互通过文本事件表达，未验证动作轨迹控制或闭环机器人执行。
     note_en: Learns next visual states conditioned on local event descriptions and elapsed time from event-aligned video state pairs, then guides dense video generation with recursively predicted states and timestamps. The CogVideoX-5B version raises the Physics-IQ Verified score from 30.5 to 41.9. Interactions are expressed as textual events; action-trajectory control and closed-loop robot execution are not validated.
 
@@ -773,6 +932,9 @@ papers:
       project: https://cvlab-kaist.github.io/ME-World/
     features: {action: true}
     tags: [多智能体, 第一人称, 姿态条件, 共享世界记忆]
+    question_id: Q4
+    problem: "多人用手共同操作物体时，怎样让每个人的第一人称画面都反映同一次状态变化？"
+    problem_en: "When several people manipulate objects by hand, how can their first-person views agree on the resulting state changes?"
     note: 将多主体第一人称视频联合去噪，把各主体身体与手部姿态投到每个目标视角，并共享历史环境记忆。在同骨干、数据和动作条件改编的多智能体对照中，真实视频基准的状态更新一致性为 0.466，MetaWorld 为 0.413。评测是给定姿态与相机轨迹的离线视频生成，未验证机器人策略闭环。
     note_en: Jointly denoises multiple egocentric streams, projects every agent's body and hand poses into each target view, and shares environmental history memory. With multi-agent baselines adapted to the same backbone, data, and action conditions, state-update consistency on the real-video benchmark is 0.466 versus MetaWorld's 0.413. Evaluation uses offline video generation conditioned on given poses and camera trajectories, without robot-policy closed-loop validation.
 
@@ -787,6 +949,9 @@ papers:
       arxiv: '2610.18289'
     features: {action: true, longhorizon: true}
     tags: [长时蒸馏, 动作条件视频, 分布匹配, 漂移评测]
+    question_id: Q4
+    problem: "延长教师监督学生自身推演的时间，能否在不改变推理架构的情况下减少长程动作偏移？"
+    problem_en: "Can longer teacher supervision of a student's own rollouts reduce long-term drift from commanded actions without changing the inference architecture?"
     note: 用长窗口教师监督学生自身长展开，保持推理架构不变。固定 1.3B 骨干的第一人称 60 秒 WorldRoamBench 中，将监督窗口从约 5 秒扩到 20 秒，动作分从 64.39 升至 88.26；教师检查点也随窗口替换，24 小时展开仅为定性压力测试。
     note_en: Supervises long student self-rollouts with an extended-window teacher while retaining the inference architecture. With a fixed 1.3B backbone on first-person 60-second WorldRoamBench rollouts, extending supervision from about 5 to 20 seconds raises action score from 64.39 to 88.26. Teacher checkpoints also change with the window; 24-hour rollouts are qualitative stress tests only.
 
@@ -801,6 +966,9 @@ papers:
       code: https://github.com/rominay/LeHami
     features: {action: true, closedloop: true}
     tags: [Hamiltonian, 辛积分, JEPA, 相空间体积]
+    question_id: Q2
+    problem: "把位置与动量的物理结构引入隐空间，能否帮助控制器同时达到目标位置和速度？"
+    problem_en: "Can imposing position and momentum structure on latent dynamics help a controller reach both a target position and velocity?"
     note: 在位置–动量潜状态上学习动作条件哈密顿量，以 leapfrog 辛积分保证潜空间体积守恒。仅在视觉摆环境验证；15 TFLOPs/回合、重规划间隔 9 时，位置与速度联合目标成功率为 26%，三帧 LeWM 对照为 39%，结构保证尚未带来全面控制优势。
     note_en: Learns an action-conditioned Hamiltonian over position–momentum latents, using symplectic leapfrog integration to preserve latent phase-space volume. Validation is limited to visual pendulums. At 15 TFLOPs per episode and a replanning interval of 9, joint position-and-velocity goal success is 26%, versus 39% for a three-frame LeWM baseline; the structural guarantee does not establish uniformly better control.
 
@@ -814,6 +982,9 @@ papers:
       arxiv: '2610.20160'
     features: {action: true}
     tags: [Latent Action, Cross-domain, Video Generation]
+    question_id: Q8
+    problem: "不同环境的动作指令并不相同，能否从视频学到可跨环境复用的动作表示？"
+    problem_en: "Can video teach an action representation that transfers across environments with different native commands?"
     note: 用正交字典从视频学习共享潜动作，并将原生命令映射到该接口驱动跨域视频预测；40次动作循环迁移中旋转误差较OLaF下降24.8%，结果限离线生成，未验证闭环控制。
     note_en: An orthogonal dictionary learns shared latent actions from videos, while native commands are mapped to this interface for cross-domain video prediction; rotation error falls 24.8% versus OLaF over 40 action-transfer cycles, with results limited to offline generation and no closed-loop control evaluation.
 
@@ -829,6 +1000,9 @@ papers:
       code: https://github.com/yousiki/pawa-pipeline
     features: {action: true}
     tags: [多智能体, 全景世界模型, Minecraft]
+    question_id: Q3
+    problem: "多个玩家同时移动时，怎样根据各自的动作联合预测个人视野和周围的全景？"
+    problem_en: "When multiple players move at once, how can their actions jointly predict individual views and surrounding panoramas?"
     note: PAWA 以射线对齐交叉注意力和二次相位玩家编码，按多玩家动作联合预测 POV 与全景；在 30 个双人 12 秒回合的同检查点消融中，启用跨视图注意力使 POV LPIPS 从 0.510 降至 0.465；模型仅测试至 16 人，长时滚动仍损失角色保真度。 公开代码为数据采集管线。
     note_en: PAWA uses ray-aligned cross-attention and quadratic-phase player codes to jointly predict POV and panoramic video from multiple players’ actions; in a same-checkpoint ablation on 30 two-player, 12-second episodes, enabling cross-view attention lowers POV LPIPS from 0.510 to 0.465; the model is tested only up to 16 players and still loses co-player fidelity over long rollouts. Released code covers the data-collection pipeline.
 
@@ -843,6 +1017,9 @@ papers:
       project: https://teawhite.cn/ActionRoPE/
     features: {action: true}
     tags: [动作坐标, RoPE, 平面相机, 回访一致性]
+    question_id: Q4
+    problem: "俯视游戏中相机平移后再返回，怎样让已探索区域回到正确的世界坐标？"
+    problem_en: "When a top-down game camera pans away and returns, how can explored regions stay aligned with their world coordinates?"
     note: 将动作引起的平面相机位移写入世界坐标 RoPE，并以坐标条件噪声调度稳定已观测区域；在俯视游戏中较最强基线降低 66% 的回访漂移，控制接口不新增参数，但依赖近似平面平移假设。
     note_en: Encodes action-induced planar camera displacement in world-coordinate RoPE and stabilizes observed regions with coordinate-conditioned noise scheduling. It reduces revisit drift by 66% versus the strongest baseline in top-down games; the control interface adds no parameters but assumes approximately planar translation.
 
@@ -857,6 +1034,9 @@ papers:
       code: https://github.com/zhao-yian/Frechet_Forcing
     features: {action: true, longhorizon: true}
     tags: [流式世界模型, 长时生成, Fréchet约束, 动作条件]
+    question_id: Q4
+    problem: "只有短视频可供训练时，如何避免模型在远超训练长度的推演中逐渐偏离真实画面分布？"
+    problem_en: "With only short training clips, how can a model avoid drifting from the distribution of real frames over much longer rollouts?"
     note: 用生成锚定与真实数据的 Fréchet 统计约束微调流式世界模型，从 381 帧短片训练扩展到超过 4000 帧的机器人动作或相机条件生成；长时程仍可能出现局部伪影与场景漂移，尚无策略闭环验证。
     note_en: Fine-tunes streaming world models with generative anchoring and real-data Fréchet statistics, extending training on 381-frame clips to robot-action- or camera-conditioned generation beyond 4,000 frames. Local artifacts and scene drift can persist over long horizons, and closed-loop policy control is untested.
 
@@ -871,6 +1051,9 @@ papers:
       code: https://github.com/OpenTSLab/Time-JEPA
     features: {}
     tags: [JEPA, 物理时间序列, 视频预测表征, 跨域物理理解]
+    question_id: Q1
+    problem: "训练时对齐视频与物理传感序列，能否让模型仅凭画面预测接触和未来运动？"
+    problem_en: "Can aligning video with physical sensor streams during training help a model predict contact and future motion from images alone?"
     note: 以对齐的物理时间序列辅助训练视频预测表征，在驾驶、机器人操作和人运动中验证未来状态与接触预测；可为交互模型提供物理表征基础，但当前仅视频输入，动作条件建模与真实控制仍是后续工作。
     note_en: Uses aligned physical time series to supervise predictive video representations, evaluating future-state and contact prediction across driving, robot manipulation, and human motion. It provides a physical representation foundation for interactive models, but currently takes video only; action-conditioned modeling and real control remain future work.
 
@@ -884,6 +1067,9 @@ papers:
       arxiv: '2610.28555'
     features: {action: true}
     tags: [可学习连接, 样本效率, 状态动力学, 稀疏结构]
+    question_id: Q7
+    problem: "让模型同时学习神经元间的连接和权重，能否减少预测动作后果所需的训练样本？"
+    problem_en: "Can learning connectivity alongside network weights reduce the data needed to predict action effects?"
     note: 以神经元低维嵌入联合学习连接与权重，按当前状态和动作预测状态增量；17 个仿真任务、16 个配对种子的 16 步开环评测中，在 16 项任务上较稠密网络改善样本效率。尚无闭环控制验证，稀疏连接仍以稠密计算实现。
     note_en: Jointly learns connectivity and weights through low-dimensional neuron embeddings to predict state changes from the current state and action. In 16-step open-loop evaluation across 17 simulated tasks with 16 paired seeds, it improves sample efficiency over dense networks on 16 tasks. Closed-loop control is untested, and sparse connectivity is still computed densely.
 
@@ -899,6 +1085,9 @@ papers:
       code: https://github.com/rootyJeon/VPM
     features: {closedloop: true}
     tags: [多视图, 三维点轨迹, 几何一致性, 视频动作联合生成]
+    question_id: Q1
+    problem: "预测未来画面时同时追踪空间点，能否让不同视角对物体运动的描述更一致？"
+    problem_en: "Can tracking spatial points alongside future frames improve agreement about object motion across views?"
     note: 联合预测多视图未来视频与持久三维点轨迹，以同预算消融验证点监督改善几何一致性和机器人动作学习；轨迹可经运动学转换用于定性滚动控制，但联合生成动作不等同于外部动作条件预测，且依赖标定相机。
     note_en: Jointly forecasts multi-view video and persistent 3D point trajectories, with matched-budget ablations showing gains in geometric consistency and robot action learning. Forecast tracks support qualitative receding-horizon control through kinematic conversion, but joint action generation does not establish externally action-conditioned prediction, and calibrated cameras are required.
 
@@ -913,6 +1102,9 @@ papers:
       project: https://runjiali-rl.github.io/OverSeer/
     features: {action: true}
     tags: [多智能体, 辅助视角, 残差压缩, 跨视角一致性]
+    question_id: Q4
+    problem: "给多个玩家的第一人称画面补充一个固定视角，能否帮助模型在玩家折返时恢复原场景？"
+    problem_en: "Can an extra fixed view alongside player perspectives help a model reconstruct the original scene when players return?"
     note: 以固定辅助视角与 δ-VAE 联合预测多玩家动作条件视频；Minecraft 回到起点任务中，VLM 准确率由无辅助视角的 25.0% 提升至 60.2%，辅助视角 token 压缩 8 倍，但覆盖不足和快速场景变化仍限制一致性。
     note_en: Jointly predicts multi-player action-conditioned videos with fixed auxiliary views and a δ-VAE. On Minecraft's return-to-start task, VLM accuracy rises from 25.0% without auxiliary views to 60.2%, while auxiliary tokens are compressed eightfold; limited coverage and rapid scene changes still constrain consistency.
 
@@ -929,6 +1121,9 @@ papers:
       demo: https://cadre-wm.kyutai.org/
     features: {action: true, realtime: true, longhorizon: true}
     tags: [因果视频压缩, 扩散自编码器, 交互延迟, 动作保真度]
+    question_id: Q5
+    problem: "视频压缩的时间与空间粒度会怎样影响交互帧率、动作延迟和长程画质？"
+    problem_en: "How do the temporal and spatial scales of video compression affect frame rate, action latency and long-term visual quality?"
     note: 以四环境的同架构动作条件世界模型比较因果视频压缩；单 H100、288×512 下，2×32×32 单步解码配置支持 20 FPS 显示和 185 ms 动作延迟，并量化评测固定相机机器人操作的 64 秒展开。压缩选择依赖相机运动，各环境分别训练，尚未验证策略规划收益。
     note_en: Compares causal video compression through matched world-model architectures across four environments. On one H100 at 288×512, the 2×32×32 configuration with one-step decoding supports a 20 FPS display and 185 ms action latency; 64-second fixed-camera robot-manipulation rollouts are evaluated quantitatively. Compression depends on camera motion, models are trained per environment, and policy-planning benefits remain untested.
 
@@ -943,6 +1138,9 @@ papers:
       project: https://liveact-ai.github.io/
     features: {action: true, realtime: true}
     tags: [多智能体, 异构动作接口, 语义数值调制, 流式生成]
+    question_id: Q3
+    problem: "同时控制多个角色或机器人时，怎样让每个指令只改变目标主体的动作？"
+    problem_en: "When controlling several characters or robots, how can each command affect only its intended subject?"
     note: 以主体空间门控和语义–数值动作接口统一游戏与机器人多主体控制；单 GPU 在 512×448 下报告 17.70 FPS，但未披露 GPU 型号。主定量评测仅 81 帧，蒸馏提高速度却损失部分机器人控制精度，尚无策略闭环验证。
     note_en: Unifies multi-agent game and robot control through agent-specific spatial gating and semantic–numerical action interfaces. It reports 17.70 FPS at 512×448 on one GPU without naming the GPU model. Quantitative evaluation covers 81 frames; distillation improves speed while reducing some robot-control accuracy, without closed-loop policy validation.
 
@@ -956,6 +1154,9 @@ papers:
       arxiv: '2610.31194'
     features: {action: true}
     tags: [关系表征, 逆动力学, 机制研究, 动作条件JEPA]
+    question_id: Q1
+    problem: "只预测整体隐状态容易漏掉物体间的关系变化，能否让模型显式跟踪成对实体的关系？"
+    problem_en: "Can a model explicitly track changes in pairwise object relations that a global latent prediction might miss?"
     note: 在动作条件 JEPA 潜状态中加入实体对关系通道，以逆动力学监督关系表征；RH20T 留出任务的关系 AUROC 提升 0.081，但变化关系预测仅为 0.518。关系真值来自二维框谓词，规划仅为离线单步候选排序，尚无闭环执行。
     note_en: Adds ordered-entity relational channels to action-conditioned JEPA latents and grounds them through inverse dynamics. Relational AUROC improves by 0.081 on held-out RH20T tasks, but changing-relation forecasts reach only 0.518. Relation targets are 2D-box predicates, and planning is offline one-step candidate ranking without closed-loop execution.
 
@@ -968,6 +1169,9 @@ papers:
       arxiv: '2610.31983'
     features: {}
     tags: [物理预测诊断, 关系物理, 视频表征, 跨几何探针]
+    question_id: Q2
+    problem: "换一种场景几何后，视频编码器里代表摩擦和能量变化的信号还可靠吗？"
+    problem_en: "Do video encoder signals for friction and energy changes remain reliable when scene geometry changes?"
     note: 用运动学对照、置换校正与跨场景探针诊断冻结视频表征，并检验 V-JEPA2 自身未来预测；在 95% 场景中，其对能量创造比能量耗散结局更惊异，但摩擦读出跨几何失败。仅两编码器与简单合成场景，未验证动作控制或规划效用。
     note_en: Diagnoses frozen video representations with kinematic controls, permutation correction, transfer probes, and V-JEPA2's native forecasts. Energy-creating outcomes are more surprising than energy-losing outcomes in 95% of scenes, but friction readouts fail across geometries. Evidence covers two encoders and simple synthetic scenes, without action-control or planning validation.
 
@@ -983,6 +1187,9 @@ papers:
       code: https://github.com/KBRASK/UniAction
     features: {action: true}
     tags: [统一动作接口, 时空坐标, 注意力数量校准, 跨域训练]
+    question_id: Q3
+    problem: "力、相机运动与手部姿态的采样方式各异，如何让同一个视频模型准确响应这些输入？"
+    problem_en: "How can one video model respond accurately to forces, camera motion and hand poses despite their different sampling patterns?"
     note: 将力、相机、手部和机器人姿态统一为带语义及原生时空坐标的动作元素，并校准注意力中的数量偏差；相同样本曝光下，联合训练的力跟随分数由专用模型的 0.5436 升至 0.7630。评测限离线视频与动作估计器，尚无闭环控制验证。
     note_en: Represents forces, camera commands, and hand/robot poses as semantic action elements grounded in native spatiotemporal coordinates, with cardinality-calibrated attention. At matched sample exposure, joint training raises force-following score from 0.5436 for a dedicated model to 0.7630. Evaluation is offline and estimator-based, without closed-loop control.
 
@@ -998,6 +1205,9 @@ papers:
       code: https://github.com/hao-ai-lab/WMEval
     features: {}
     tags: [交互世界模型评测, 动作匹配, 物理因果, 模拟器参考]
+    question_id: Q10
+    problem: "输入相同动作后，如何用模拟器状态判断生成世界保留了多长的因果链？"
+    problem_en: "With matched actions, how can simulator states reveal how much of a causal chain a generated world preserves?"
     note: 在九个 Unity 场景中以匹配动作和模拟器状态检验交互世界模型；BeamDomino 完整因果链保留率为 Project Genie 3/15、Unity 13/15。属于评测框架，非新动力学模型；多数设置仅五次生成，感知误差与失效样本排除限制细粒度排名。
     note_en: Evaluates interactive world models against matched actions and simulator states in nine Unity scenes. Project Genie preserves 3/15 complete BeamDomino causal chains versus Unity's 13/15. This is an evaluation framework rather than new dynamics; most settings use only five generations, and perception errors and invalid-sample exclusions limit fine-grained rankings.
 
@@ -1013,6 +1223,9 @@ papers:
       code: https://github.com/robbyant/lingbot-world-v2
     features: {action: true, longhorizon: true}
     tags: [因果预训练, 混合注意力, 分块提示, 长时视频世界模型]
+    question_id: Q7
+    problem: "如何结合双向训练与按时间顺序的预测训练，让大型视频模型适应流式交互？"
+    problem_en: "How can bidirectional training and causal prediction be combined to adapt large video models for streaming interaction?"
     note: 混合教师强制与双向训练，对 14B 视频模型进行因果预训练并蒸馏为四步生成器，支持相机与分块文本控制。60 秒 SANA-WM-Bench simple/hard 画质为 74.8/74.7，一小时 rollout 分段平均为 67.3–71.6；长时证据限视觉指标，不保证几何记忆，未报告实测吞吐。
     note_en: Mixes teacher forcing and bidirectional training for causal pretraining of a 14B video model, followed by four-step distillation with camera and chunk-wise text control. Quality is 74.8/74.7 on the 60-second simple/hard SANA-WM-Bench splits; interval means over one-hour rollouts range from 67.3 to 71.6. Long-horizon evidence concerns visual metrics, without guaranteed geometric memory or reported measured throughput.
 
@@ -1027,6 +1240,9 @@ papers:
       project: https://haroldchen19.github.io/WiC-site/
     features: {action: true}
     tags: [上下文条件, 视角切换, 累计控制变换, 相机控制]
+    question_id: Q3
+    problem: "导航中途切换视角或控制方式时，怎样让模型延续之前累积的位姿变化？"
+    problem_en: "How can a model carry accumulated pose changes through a switch of viewpoint or control mode during navigation?"
     note: 将视角、动作与相机控制统一为上下文 token，以 IT-RoPE 编码累计控制变换；5B 模型用 10 万导航片段与 500 条切换序列，导航均分 81.5、切换成功率 93.8%，含切换微调。同数据消融支持条件设计；默认双向生成，因果变体为 81.2/90.6%，长时证据仅定性，代码权重尚未发布。
     note_en: Unifies view, action and camera controls as context tokens, with IT-RoPE encoding accumulated control transitions. Trained on 100k navigation clips and 500 switching sequences, the 5B model scores 81.5 on navigation and 93.8% on switching, including switching fine-tuning. Matched-data ablations support the design. Generation is bidirectional by default; the causal variant scores 81.2/90.6%. Long-horizon evidence is qualitative; code and weights remain unreleased.
 
@@ -1040,6 +1256,9 @@ papers:
       project: https://worldmodels.science/analysis
     features: {}
     tags: [潜动力学诊断, rollout一致性, 状态充分性, 受控机制研究]
+    question_id: Q9
+    problem: "即使控制器获得很高回报，模型在隐空间中推演的轨迹仍可能偏离真实状态吗？"
+    problem_en: "Can latent rollouts diverge from the actual state trajectory even when a controller earns high rewards?"
     note: 提出潜 rollout 一致性 LRC，结合状态探针、速度注入与可逆混合对照，检验三类动作条件潜世界模型；高控制回报仍可伴随 30 步 LRC 低于零。主实验每配置四个训练种子，但仅三种低维确定性环境；结果是受控反例，不能推广为所有世界模型均不学习动力学。
     note_en: Introduces latent rollout consistency (LRC), state probes, velocity injection and invertible-mixing controls to diagnose three action-conditioned latent world-model families. High control returns can coexist with negative 30-step LRC. Main experiments use four training seeds per setting but cover only three low-dimensional deterministic environments; these are controlled counterexamples, not evidence that all world models fail to learn dynamics.
 
@@ -1054,6 +1273,9 @@ papers:
       project: https://guangyuankk.github.io/futureworld/
     features: {action: true, longhorizon: true}
     tags: [因果潜状态预测, 生成器调制, 动作条件视频, 历史误差抑制]
+    question_id: Q4
+    problem: "能否用动作引导的下一段隐状态预测，减少冻结视频生成器在长推演中丢失主体细节的问题？"
+    problem_en: "Can predicting the next latent segment from actions help a frozen video generator retain subject details over long rollouts?"
     note: 用动作条件 C-NCP 预测下一潜视频块，并调制四个冻结生成器；60 秒 RealEstate10K 评测中，Matrix-Game 3.0 主体一致性从 0.7946 升至 0.8387。包含动作条件、预测方向与训练计划消融；A800 上 720P 每交互耗时从 6.677 增至 7.294 秒。未报告多训练种子或置信区间，长时证据限感知指标。
     note_en: Uses action-conditioned C-NCP forecasts to modulate four frozen generators. On 60-second RealEstate10K evaluations, Matrix-Game 3.0 subject consistency rises from 0.7946 to 0.8387. Ablations test action conditioning, prediction direction and training schedules; 720P time per interaction on an A800 rises from 6.677 to 7.294 seconds. Multiple training seeds and confidence intervals are unreported; long-horizon evidence is perceptual.
 
@@ -1067,6 +1289,9 @@ papers:
       arxiv: '2611.00612'
     features: {}
     tags: [物理属性探针, 潜变量诊断, 观察历史, 读出敏感性]
+    question_id: Q10
+    problem: "如何区分模型确实丢失了物理属性或历史信息，还是所用探针没能读出它们？"
+    problem_en: "How can a test distinguish missing physical or historical information from a probe's failure to read it out?"
     note: 以对比和连续测试诊断世界模型潜变量是否保留物理属性与历史信息，测试集共 1,734 个场景；结果受观察窗口、特征读出和距离函数影响，部分模型仅测子集及已观察视频特征，不能据此断言未来动力学普遍失效。
     note_en: Uses contrastive and continuous tests in a 1,734-scenario suite to diagnose physical properties and historical information in world-model latents; results depend on observation windows, feature readouts, and distance functions. Some models are evaluated only on a subset and on observed-video features, which does not establish general failure of future dynamics.
 
@@ -1081,6 +1306,9 @@ papers:
       project: https://bshfang.github.io/agiworld/
     features: {action: true, closedloop: true, longhorizon: true}
     tags: [相机条件视频, 空间记忆, 观测反馈规划, 持久场景探索]
+    question_id: Q4
+    problem: "探索生成场景时，如何利用新画面修正路线和布局，避免已有空间结构逐渐错位？"
+    problem_en: "How can newly generated views guide route and layout corrections to limit spatial drift during exploration?"
     note: 训练相机条件视频生成与空间记忆，并由 agent 读取生成内容后修正布局和路线；60 秒评测中，双记忆组件使最后 10 秒深度重投影误差从 0.049 降至 0.031。主要面向静态场景的相机探索，agent 消融以定性证据为主，未报告实时吞吐。
     note_en: Trains camera-conditioned video generation with spatial memory, while an agent revises layouts and routes from generated observations. On 60-second evaluations, the two memory components reduce final-10-second depth reprojection error from 0.049 to 0.031. Evidence mainly concerns camera exploration of static scenes; agent ablations are qualitative, and real-time throughput is unreported.
 
@@ -1095,6 +1323,9 @@ papers:
       code: https://github.com/3-ml/jepa-surprise
     features: {}
     tags: [预测误差诊断, 物理意外, 动作外观对照, 固定阈值评估]
+    question_id: Q9
+    problem: "模型的预测误差在什么条件下能提示物理违例，而不会把合法变化也判成异常？"
+    problem_en: "When can prediction error flag a physical violation without treating legitimate changes as anomalies?"
     note: 以动作、外观、静帧及交叉支撑对照诊断原生预测误差；V-JEPA2-G 在干净 Kubric 测试集上固定阈值的平衡准确率为 53.9%，却误报约 69% 合法事件。动作敏感和可读出的物理信息不保证误差代表物理意外；结论限被测模型与程序化场景，部分分析为事后分析。
     note_en: Audits native prediction error using action, appearance, static-frame and crossed-support controls. On clean Kubric tests, V-JEPA2-G with a fixed threshold achieves 53.9% balanced accuracy while falsely flagging about 69% of lawful events. Action sensitivity and readable physical information do not ensure that error measures physical surprise; findings cover the tested models and procedural scenes, with some post-hoc analyses.
 
@@ -1107,6 +1338,9 @@ papers:
       arxiv: '2611.01666'
     features: {}
     tags: [动作效应诊断, 条件随机化检验, 像素池化, Atari]
+    question_id: Q10
+    problem: "替换动作后，怎样避免历史帧提供的替代线索和像素平均掩盖动作对画面的真实影响？"
+    problem_en: "In action substitution tests, how can we keep cues from past frames and pixel averaging from masking an action's visual effects?"
     note: 研究动作替换诊断中的历史替代效应及像素池化失效，并用固定温度混合修复设计随机化检验；DIAMOND 三款 Atari 游戏中，有动作效应的 96 个单位全部检出，原池化为零。检出只证明动作影响观测，不验证反事实预测；证据限一步预测与强效应。
     note_en: Studies historical stand-in effects in action-replacement diagnostics and failures of pixel-pooled tests, using a fixed tempering mixture to repair design-based randomization tests. Across three Atari games with DIAMOND, it detects all 96 action-effect units versus none for pooling. Rejection establishes effects on observations, not accurate counterfactual predictions; evidence covers one-step prediction and strong effects.
 
@@ -1120,6 +1354,9 @@ papers:
       arxiv: '2611.00758'
     features: {}
     tags: [有效时间记忆, 冻结生成器, 撤销状态恢复, 时间戳干预]
+    question_id: Q4
+    problem: "撤销操作让物体恢复原状后，怎样避免模型继续画出最近拍到的过时状态？"
+    problem_en: "After an undo restores an object, how can the model avoid showing the obsolete state captured most recently?"
     note: 不重训生成器，按已执行动作日志修正记忆 token 的有效时间以处理撤销后的状态恢复；197 个留出片段在两个生成种子下合计 590 个返还步骤，FAR 当前状态准确率从 0.342 升至 0.585。依赖可识别恢复的动作日志和历史视角，缺对应视角时准确率仍不超过 0.10。
     note_en: Re-dates memory tokens from executed-action logs to handle state restoration after undos without retraining the generator. Across 197 held-out clips and two generation seeds totaling 590 reverted steps, FAR's current-state accuracy rises from 0.342 to 0.585. It requires logs that identify restorations and suitable historical views; accuracy remains at most 0.10 where the required view is absent.
 
@@ -1134,6 +1371,9 @@ papers:
       code: https://github.com/liuyifan22/FlowBench
     features: {action: true}
     tags: [反事实空间预测, 物体运动条件, 光流与结果帧, 留出场景评测]
+    question_id: Q10
+    problem: "模型更准确地预测了指定物体的光流，是否也能画对结果帧并回答关于后果的问题？"
+    problem_en: "Does more accurate optical flow for a specified object translate into better outcome frames and answers about what happens next?"
     note: 提供指定物体运动与精确光流、结果帧配对的训练数据，并在新场景源上评估四类预测模型；固定解码下，Ψ-0.6 光流准确率从 52.1% 升至 61.7%，但结果帧指标未同步改善，想象后问答也未获益。仅覆盖单物体刚性平移，没有多步交互或控制验证。
     note_en: Pairs specified object motions with exact flow and outcome frames, training four predictor families and evaluating on a new scene source. With decoding fixed, Ψ-0.6 flow accuracy rises from 52.1% to 61.7%, while outcome-frame quality does not improve and imagine-then-answer brings no benefit. Coverage is limited to single-object rigid translations, without multi-step interaction or control evaluation.
 
@@ -1148,6 +1388,9 @@ papers:
       code: https://github.com/MajorDavidZhang/PlayGen-2
     features: {action: true, realtime: true, longhorizon: true}
     tags: [学习式游戏动力学, 三维持久状态, 神经渲染分离, 局部世界扩展]
+    question_id: Q4
+    problem: "把空间状态更新与画面渲染分离，能否让游戏在长时间推演后仍响应玩家指令？"
+    problem_en: "Can separating spatial state updates from rendering preserve responsiveness to player commands during long game rollouts?"
     note: 分离动作条件三维状态预测与神经渲染；10 模拟分钟展开的 RGB 动作识别准确率为 82.1–85.6%，M4 Pro 在 160×120、四步渲染下达 6.19 FPS、161.2ms 后端延迟。视觉评分排除故障/恢复片段，局部范围外实体暂停，设计对照未匹配训练预算。
     note_en: Separates action-conditioned 3D state prediction from neural rendering; RGB action-recognition accuracy reaches 82.1–85.6% over 10 simulated minutes, with 6.19 FPS and 161.2ms backend latency on M4 Pro at 160×120 using four rendering steps. Visual scores exclude failure/recovery clips, entities outside the local region are suspended, and design comparisons do not match training budgets.
 
@@ -1161,6 +1404,9 @@ papers:
       arxiv: '2611.12557'
     features: {action: true}
     tags: [动态视频世界评估, 相机动作条件, 源事件同步, 重访一致性]
+    question_id: Q10
+    problem: "改变探索路线后，怎样同时检查原视频中的动态事件和重访地点的场景是否被保留？"
+    problem_en: "After a change in exploration path, how can we test preservation of both source events and the appearance of revisited places?"
     note: 在 745 个源视频上评估相机动作条件的世界探索，并以免训练 WanderLand 重建冻结模型的时刻对齐条件；InSpatio-World 1.5 的源动态保真分数提升 8.3 分，五骨干的重访一致性提升 2.4–4.8 分。依赖源视频及模型几何接口，证据限视角交互，未验证物体动作响应、反馈控制或普遍长期一致性。
     note_en: Evaluates camera-action-conditioned world exploration on 745 source videos and uses training-free WanderLand to rebuild time-aligned conditioning for frozen models; source-dynamics fidelity improves by 8.3 points for InSpatio-World 1.5, while revisit consistency improves by 2.4–4.8 points across five backbones. It requires source video and model geometry interfaces; evidence covers viewpoint interaction rather than object-action responses, feedback control, or general long-rollout consistency.
 
@@ -1175,6 +1421,9 @@ papers:
       code: https://github.com/UWMILab/Tiresias
     features: {action: true}
     tags: [语言条件规划, 轨迹条件世界模型, 选择性想象, 跨域离线评估]
+    question_id: Q6
+    problem: "为语言策略挑选行动方案时，看到候选动作的模拟视频能否弥补只看轨迹的不足？"
+    problem_en: "When selecting actions for a language policy, do simulated videos add useful information beyond the candidate trajectories?"
     note: 用动作轨迹条件 Wan2.2 世界模型想象语言策略的候选后果，再融合轨迹与视频评分；val seen 相同八个随机候选的对照中，离线 SR 从仅轨迹评分的 0.30 升至 0.39。基准整合四域 15 数据集，未验证环境反馈控制或实机部署；合理视频仍可偏离真实未来，筛选收益受候选覆盖限制。
     note_en: Uses an action-trajectory-conditioned Wan2.2 world model to imagine candidates from a language policy, then fuses trajectory and video scores; with the same eight random candidates on val seen, offline SR rises from 0.30 for trajectory-only ranking to 0.39. The benchmark integrates 15 datasets across four domains, without environment-feedback control or physical deployment; plausible videos can diverge from true futures, and selection gains depend on candidate coverage.
 
@@ -1188,6 +1437,9 @@ papers:
       code: https://github.com/neuroagents-lab/ssrl-agent
     features: {action: true, closedloop: true}
     tags: [内在动机预训练, Dreamer, 表征策略比较, 跨任务适应]
+    question_id: Q7
+    problem: "在没有任务奖励的预训练阶段，哪种内在动机能收集到对后续控制最有用的经验？"
+    problem_en: "During pretraining without task rewards, which intrinsic objectives collect the experience most useful for subsequent control?"
     note: 在 Dreamer 动作条件动力学和反馈策略学习中比较 24 种内在目标与三种表征策略，覆盖运动控制、操作和游戏；Craftax 中 NGU 经 5M 预训练交互后再进行 500K 任务交互得分为 15.8，同任务交互预算从零训练为 5.9。比较并非孤立损失消融，任务预算不含预训练成本；更多想象训练反而可能损害适应，无实机验证。
     note_en: Compares 24 intrinsic objectives and three representation strategies using Dreamer's action-conditioned dynamics and feedback policy learning across locomotion, manipulation, and games; in Craftax, NGU uses 5M pretraining interactions followed by 500K task interactions to score 15.8 versus 5.9 from scratch at the same task-interaction budget. This is not an isolated loss ablation, and the task budget excludes pretraining costs; more imagination training can impair adaptation, and physical-robot validation is absent.
 
@@ -1203,6 +1455,9 @@ papers:
       code: https://github.com/runjiali-rl/onlyact
     features: {action: true}
     tags: [无标签动作表征, 对比适配, V-JEPA 2, 跨域动作条件预测]
+    question_id: Q8
+    problem: "没有动作标签时，能否从示范视频提取动作，再让模型在另一场景中复现它？"
+    problem_en: "Without action labels, can a model extract an action from a demonstration video and reproduce it in a different scene?"
     note: 对 V-JEPA 2 作无动作标签的对比适配，提取动作表征条件化 AdaWorld，覆盖机器人、导航、游戏与驾驶；LIBERO 动作迁移的光流方向余弦为 0.917，重训 DreamDojo 对照为 0.803。直接动作控制仍需少量标签，世界模型仅单训练种子且离线评估，未验证闭环或长期稳定性。
     note_en: Contrastively adapts V-JEPA 2 without action labels to condition AdaWorld with action representations across robotics, navigation, games, and driving; LIBERO action-transfer optical-flow direction cosine is 0.917 versus 0.803 for a retrained DreamDojo baseline. Direct action control still needs a small labeled set; world models use one training seed and offline evaluation, without verified closed-loop or long-horizon robustness.
 
@@ -1215,6 +1470,9 @@ papers:
       arxiv: "2611.15082"
     features: {}
     tags: [世界模型评测, 持续性基线, 潜空间预测]
+    question_id: Q10
+    problem: "未来帧检索得分高，究竟是预测器推断出了变化，还是当前画面本来就与未来相似？"
+    problem_en: "Do high future retrieval scores reflect predicted changes or the similarity of present and future frames?"
     note: 在 704 段家庭第一视角视频的 27,000 次未来检索试验中，对 5 个冻结世界模型加入同编码器、跳过预测器的持续性对照，区分编码器、近帧相似和预测器的贡献；结论限于被动视频诊断，未验证闭环控制收益。
     note_en: "Adds a matched persistence control using the same encoder but skipping the predictor for 5 frozen world models on 27,000 future-retrieval trials from 704 household egocentric videos, separating encoder quality and temporal persistence from predictor contributions. The findings concern passive-video diagnosis; closed-loop control gains are not evaluated."
 
@@ -1230,6 +1488,9 @@ papers:
       code: https://github.com/LynnReal-AI/LynnReal
     features: {action: true, realtime: true}
     tags: [手部轨迹控制, 相机条件, 流式视频, 因果蒸馏]
+    question_id: Q3
+    problem: "手和相机同时移动时，怎样让生成视频中的手部动作跟随给定轨迹？"
+    problem_en: "How can generated hand motion follow a supplied trajectory while the camera moves as well?"
     note: 按外部手部轨迹和相机姿态生成交互视频，在 HandBench 上 Fast 与 Base 的 MANO Dice 分别为 92.49 和 93.02。单张 H200 的 540p 流式配置达到 18.03 FPS，预热后每块平均响应 0.741 秒。实验使用预录控制序列，模型仅保留有界历史，长期记忆和观测反馈仍待验证。
     note_en: Generates interactive video from externally supplied hand trajectories and camera poses. On HandBench, Fast and Base reach MANO Dice scores of 92.49 and 93.02. The 540p streaming configuration reaches 18.03 FPS on one H200, with a mean warmed chunk response of 0.741 seconds. Experiments use prerecorded controls and bounded history, leaving persistent memory and observation feedback unverified.
 
@@ -1244,6 +1505,9 @@ papers:
       arxiv: '2611.22314'
     features: {action: true, closedloop: true, longhorizon: true}
     tags: [视频世界模型, 欧拉网格, 拉格朗日载体, 跨域动作条件预测]
+    question_id: Q4
+    problem: "物体移动时，如何把随物体一起移动的旧状态与新预测结合，避免每帧都重建全部细节？"
+    problem_en: "As objects move, how can a model combine the state carried with them and new predictions without rebuilding every detail in each frame?"
     note: 用欧拉网格和拉格朗日载体保存场景状态，根据给定动作搬运状态，再以门控机制更新。RT-1 的 35 条可评测轨迹上，64 步 PSNR 比最强基线高 2.36 dB。两项抽屉任务中，闭环策略成功率与真机汇总结果的平均绝对差为 15.1 个百分点。
     note_en: Maintains scene state in an Eulerian grid and Lagrangian carriers, transports it under supplied actions, and updates it with a learned gate. Across 35 eligible RT-1 trajectories, 64-step PSNR is 2.36 dB above the strongest baseline. On two drawer tasks, closed-loop policy success rates differ from aggregate physical-robot results by 15.1 percentage points on average in absolute terms.
 
@@ -1257,6 +1521,9 @@ papers:
       arxiv: '2611.22561'
     features: {action: true}
     tags: [世界模型规划, 决策遗憾, 不确定性, 离线反事实评估]
+    question_id: Q9
+    problem: "视频看起来可信却会误导决策时，怎样判断该增加推演次数，还是补采缺失的交互数据？"
+    problem_en: "When plausible video misleads a planner, how can we tell whether to sample more rollouts or collect missing interactions?"
     note: 用证书诊断动作条件视频模型的规划决策，并指导数据重加权、增加滚动采样或补采数据。在不同数据覆盖水平下，跨任务平均决策遗憾比最佳悲观基线低 10–25%。真实视频中未执行动作的结果由独立模型估计。
     note_en: Uses a certificate to assess planning decisions from action-conditioned video models and guide data reweighting, extra rollouts, or data collection. Mean decision regret across tasks is 10–25% lower than for the best pessimistic baseline across data support levels. A separate model estimates the outcomes of untaken actions in real videos.
 
@@ -1271,6 +1538,9 @@ papers:
       arxiv: '2611.24115'
     features: {action: true, closedloop: true, longhorizon: true}
     tags: [关系图动力学, 宏动作条件, 分层强化学习, Minecraft]
+    question_id: Q6
+    problem: "面对采钻之类的长任务，能否用任务相关实体及其关系的变化规划一系列宏动作？"
+    problem_en: "For long tasks such as mining diamonds, can changes in task-relevant entities and their relations guide a sequence of high-level actions?"
     note: 在按任务筛选的实体图上预测给定宏动作下的节点与拓扑变化，并用想象轨迹训练高层策略。Minecraft 训练 500 万环境步后，采钻成功率为 6.94±2.12%，所比基线均为 0%。最长 500 环境步的开环对照衡量各模型误差的相对增长。
     note_en: Predicts node and topology changes under supplied macro-actions on a task-filtered entity graph and trains a high-level policy on imagined rollouts. After 5 million Minecraft environment steps of training, diamond success is 6.94±2.12%, versus 0% for the compared baselines. Open-loop comparisons through 500 environment steps measure relative error growth within each model.
 
@@ -1287,6 +1557,9 @@ papers:
       demo: https://huggingface.co/spaces/strideworld-release/strideworld-leaderboard
     features: {}
     tags: [相机动作评测, 场景刚性, 步幅标定, 多动作组合]
+    question_id: Q10
+    problem: "怎样分别检查生成场景是否保持刚性，以及相同的相机动作每次是否走出相同步幅？"
+    problem_en: "How can we separately test whether a generated scene stays rigid and repeated camera actions produce consistent step lengths?"
     note: 用起始视图真值深度和前几步动作步幅作固定参照，评估 15 个模型生成的 54,600 段视频。场景偏移最高为同路径刚性渲染的 7.3 倍，主评测限于静态场景和局部平面相机运动。
     note_en: Uses ground-truth depth from the starting view and strides from early action steps as fixed references to evaluate 54,600 videos from 15 models. Scene offsets reach 7.3× those of rigid renderings on the same paths. The main evaluation covers static scenes and local planar camera motion.
 
@@ -1300,6 +1573,9 @@ papers:
       arxiv: '2611.25500'
     features: {action: true, realtime: true}
     tags: [物体变形空间, 4D轨迹预训练, 接触仿真, 低维物理求解]
+    question_id: Q2
+    problem: "能否从模拟轨迹学到物体特有的变形方式，快速预测受力和接触后的形状？"
+    problem_en: "Can object-specific deformation learned from simulated trajectories predict shape changes quickly under forces and contact?"
     note: 从模拟 4D 轨迹学习物体专属的线性变形空间，再由外力驱动低维拉格朗日动力学。单张 GPU 上，含 145,000 个三角面的枕头网格接触仿真耗时 7.6 ms/步。跨方法的动作质量比较采用三个物体的 VLM 评分。
     note_en: Learns object-specific linear deformation spaces from simulated 4D trajectories and drives reduced Lagrangian dynamics with external forces. Pillow contact on a 145,000-triangle mesh takes 7.6 ms per step on one GPU. The cross-method action-quality comparison uses VLM ratings on three objects.
 
@@ -1313,6 +1589,9 @@ papers:
       arxiv: '2611.27029'
     features: {action: true}
     tags: [脑电视觉预训练, 潜动作, 人类交互经验, 动作代理预测]
+    question_id: Q1
+    problem: "把脑电作为潜在动作信号用于预训练，能否改善对新被试未来视觉状态的预测？"
+    problem_en: "Can pretraining with brain activity as a latent action signal improve prediction of future visual states for unseen participants?"
     note: 用截至当前的脑电编码潜动作，预训练未来视觉特征预测器，再用 IMU 运动代理适配动作接口；只用截至目标帧的 IMU 时，留出被试的 0.2 秒预测 L1 为 0.4677，无脑电预训练对照为 0.4754。尚未验证机器人控制。
     note_en: 'Pretrains future visual-feature prediction using EEG up to the current frame as latent actions, then adapts the action interface to IMU movement proxies. With IMU windows ending at the target frame, held-out-subject prediction 0.2 seconds ahead has L1 error 0.4677 versus 0.4754 for pretraining without EEG. Robot control is untested.'
 
@@ -1329,6 +1608,9 @@ papers:
       code: https://github.com/yuhangdai427/NoPeWorld
     features: {action: true, closedloop: true}
     tags: [碰撞约束, 动作修正, 视频世界模型, 物理一致性]
+    question_id: Q3
+    problem: "视频模型能否在执行候选动作前预见碰撞，避免穿过障碍物或让障碍物消失？"
+    problem_en: "Can a video model anticipate collisions before applying a candidate action and avoid passing through or erasing obstacles?"
     note: 冻结视频 DiT，从隐藏状态预测候选动作的碰撞风险并在逐块生成中修正控制；NoPeBench 六模型的穿透或障碍消失率均值由 74% 降至 16%，但 WorldPlay2 的安全意图综合分下降。
     note_en: 'Reads collision risk from frozen video-DiT states and corrects controls during chunkwise generation; mean penetration or obstacle-erasure rate across six models on NoPeBench falls from 74% to 16%, but WorldPlay2''s Safe-Intent Score decreases.'
 
@@ -1344,6 +1626,9 @@ papers:
       project: https://xuxuancheng0208.github.io/PhysForce_page/
     features: {action: true}
     tags: [力条件生成, 物理一致性, 强化学习, 视频世界模型]
+    question_id: Q2
+    problem: "只给定施力信息而不提供未来轨迹，能否预测物体受力后局部区域的运动方向？"
+    problem_en: "Given an applied force but no future trajectory, can a model predict the direction of motion in the affected region of an object?"
     note: 用不泄露未来轨迹的力编码、局部响应归因和 V-JEPA 奖励强化学习预测受力演化；357 个分布外案例上，方向余弦相似度从 ForcePrompting 的 0.575 升至 0.782。生成仍为二维潜空间的离线推演，未验证在线控制。
     note_en: 'Combines force encoding without future-trajectory leakage, localized response attribution, and V-JEPA-rewarded reinforcement learning. Directional cosine similarity on 357 out-of-distribution cases rises from ForcePrompting''s 0.575 to 0.782. Generation remains offline in a 2D latent space, without evaluated online control.'
 
@@ -1360,6 +1645,9 @@ papers:
       code: "https://github.com/AxEBench/WM-PerceptHarness"
     features: {}
     tags: ["世界模型评测", "条件泛化", "事件对齐", "物理交互"]
+    question_id: Q10
+    problem: "成对改变智能体或环境的条件后，怎样判断视频里的交互事件是否随之正确改变？"
+    problem_en: "In paired tests that vary agent or environment conditions, how can we tell whether the resulting interactions change correctly?"
     note: "按八类智能体与环境条件成对评测 20 个视频世界模型，用 VLM 与分割证据比较交互事件；578 对事件的裁判人评一致率为 87%，九模型排序与人评的 Spearman 相关为 0.90。动力学变化仅 10 对，不代表全面动力学泛化验证。"
     note_en: "Evaluates 20 video world models with paired changes across eight agent and environment factors, using VLM reasoning and segmentation evidence to compare interaction events. The judge agrees with humans on 87% of 578 event pairs, and nine-model rankings have Spearman correlation 0.90 with human rankings. Only 10 pairs vary dynamics, limiting generalization claims."
 
@@ -1373,6 +1661,9 @@ papers:
       arxiv: "2611.28345"
     features: {action: true, closedloop: true}
     tags: ["世界模型鲁棒性", "观测对抗攻击", "编码器后训练", "鲁棒性代价"]
+    question_id: Q9
+    problem: "初始观测受到轻微扰动时，世界模型还能否正确预测状态变化并比较不同策略？"
+    problem_en: "Under small observation perturbations, can a world model still predict state changes and rank policies reliably?"
     note: "对四类世界模型测试状态幻觉与动力学偏移，并用 FARE 后训练编码器；ε=16/255 时，r2Dreamer reacher 的模型内策略评价误排序率从 90% 降至 15%，但 cartpole 的无攻击仿真控制回报从 863.5 降至 650.7。鲁棒收益伴随任务相关代价。"
     note_en: "Tests state-hallucination and dynamic-shift attacks on four world-model families and post-trains encoders with FARE. At epsilon=16/255, r2Dreamer reacher policy-misranking attacks in model-based evaluation fall from 90% to 15%, but clean cartpole simulation return drops from 863.5 to 650.7; robustness gains have task-dependent costs."
 
@@ -1388,6 +1679,9 @@ papers:
       project: "https://omnipersist.github.io/"
     features: {action: true}
     tags: ["相机条件视频", "全景动态", "视野外物体", "重访一致性"]
+    question_id: Q4
+    problem: "视野外的物体仍在运动，怎样让它再次入镜时保留原来的身份和连续的运动？"
+    problem_en: "How can moving objects retain their identity and continuous motion when they reenter the view?"
     note: "用共享视频 DiT 联合预测透视画面与低频全景，通过几何锚定和时序补偿保持视野外动态；300 段留出视频的图生视频评测中，UCPE 重入身份相似度从 0.2097 升至 0.3694。控制限相机，评测约五秒且未验证反馈策略。"
     note_en: "Jointly predicts perspective video and sparse panoramas with a shared video DiT, geometric anchoring, and temporal compensation for out-of-view dynamics. On 300 held-out clips, UCPE image-to-video re-entry identity similarity rises from 0.2097 to 0.3694. Control concerns the camera; evaluation spans about five seconds without feedback-policy validation."
 
@@ -1402,6 +1696,9 @@ papers:
       arxiv: "2611.31910"
     features: {action: true, closedloop: true}
     tags: ["潜预测损失", "有界梯度", "表征正则", "世界模型训练"]
+    question_id: Q6
+    problem: "限制较大预测误差对隐空间训练的影响，能否帮助控制器选出更好的动作？"
+    problem_en: "Can limiting the influence of large latent prediction errors during training help a controller choose better actions?"
     note: "用 log-cosh 替代潜预测损失，在大误差处限制梯度并保留近零平滑性；三训练种子、每种子 50 回合的 LeWM Cube MPC 成功率从 L2 的 82.67% 升至 88.67%。反馈控制证据限仿真，NAVSIM 结果不代表反应式闭环驾驶。"
     note_en: "Replaces latent prediction loss with log-cosh, bounding large-error gradients while retaining near-zero smoothness. Across three training seeds and 50 episodes per seed, LeWM Cube MPC success rises from 82.67% with L2 to 88.67%. Feedback-control evidence is simulation-only; NAVSIM results do not establish reactive closed-loop driving."
 
@@ -1418,6 +1715,9 @@ papers:
       code: "https://github.com/Yuheng-Si/SceneMemBench"
     features: {}
     tags: ["世界模型评测", "场景记忆", "新视角恢复", "受控续写"]
+    question_id: Q10
+    problem: "怎样区分模型记得看过的画面和它能从新视角重建同一场景这两种能力？"
+    problem_en: "How can a test distinguish recall of a familiar view from reconstruction of the same scene from a new perspective?"
     note: "以共同真值历史后的短续写和完整交互滚动，区分已见视角记忆与新视角恢复；全滚动外观裁判与人评的一致率为 77.1%，新视角子集为 70.0%。受控主数据是静态 UE 场景，不评物体动力学。"
     note_en: "Separates seen-view recall from novel-view recovery using short continuations from shared ground-truth histories and full interaction rollouts. Appearance-judge agreement with human preferences is 77.1% overall and 70.0% on novel views. The main controlled data use static UE scenes and do not evaluate object dynamics."
 
@@ -1433,6 +1733,9 @@ papers:
       code: "https://github.com/aim-uofa/DraftKV"
     features: {action: true, longhorizon: true}
     tags: ["世界模型复用", "分层KV检索", "流式注意力", "重访一致性"]
+    question_id: Q5
+    problem: "场景回访时，怎样只从主存调入与当前视角相关的历史信息，减少数据传输？"
+    problem_en: "On revisiting a scene, how can a model cut transfers from host memory by fetching only history relevant to the current view?"
     note: "在已有相机条件视频世界模型上做几何粗筛、相关性细选及 CPU→GPU 流式 KV 读取；480 条 ORBIA 轨迹中，LingBot-14B 的持久性分从 57.72 升至 65.60。定量重访约 22 秒，120 秒实验仅测系统执行，未评反馈策略。"
     note_en: "Adds geometric grounding, relevance refinement, and streamed CPU-to-GPU KV reads to existing camera-conditioned video world models. Across 480 ORBIA trajectories, LingBot-14B persistence rises from 57.72 to 65.60. Quantitative revisits last about 22 seconds; the 120-second experiment measures system execution, without feedback-policy evaluation."
 
@@ -1448,6 +1751,9 @@ papers:
       code: "https://github.com/showlab/ShowNow"
     features: {action: true, realtime: true}
     tags: ["speculative generation", "streaming", "game world model"]
+    question_id: Q5
+    problem: "能否在用户按键前预先计算多种未来，缩短从按键到屏幕响应的等待时间？"
+    problem_en: "Can precomputing several possible futures before a keypress shorten the delay between input and display?"
     note: "以单潜帧提交、共享历史树和多未来预计算降低交互延迟；5B模型在单H100上以864×480持续16FPS并准备8种动作未来。ViZDoom完整部署中位输入至显示延迟620→208ms，但模型块长及运行时也不同；匹配学生的重启空显示tick为1.56%→0.09%。一分钟生成存在漂移，仅验证8种互斥离散动作和脚本输入。"
     note_en: "Uses single-latent commitment, shared-history trees and advance multi-future generation to reduce interaction latency. A 5B model sustains 16FPS at 864×480 on one H100 while preparing eight action futures. Complete ViZDoom deployment median input-to-display latency drops from 620 to 208ms, with block size and runtime also differing; matched-student restart empty-display ticks fall from 1.56% to 0.09%. One-minute rollouts exhibit drift; evaluation covers eight mutually exclusive discrete actions and scripted inputs."
 
@@ -1464,6 +1770,9 @@ papers:
       code: "https://github.com/GMLR-Penn/nfwm"
     features: {action: true, realtime: true, closedloop: true}
     tags: ["normalizing flow", "probabilistic dynamics", "latent planning"]
+    question_id: Q1
+    problem: "可逆图像表示能否保留动作后果的不确定性，帮助模型比较不同候选轨迹？"
+    problem_en: "Can an invertible image representation preserve uncertainty about action outcomes well enough to compare candidate trajectories?"
     note: "可逆图像流与动作条件概率预测器通过精确似然联合训练；LIBERO-PRO 定制单一放杯任务（50 场景×50 固定候选）中，三次训练的整段开环选择成功率为 46.0%，LeWM为23.3%、SMWM为32.7%；另验证Flappy Bird反馈MPC和Boxing想象策略学习。RTX PRO 6000上96×96图像对应潜状态单步预测1.19ms，Push-T完整CEM却需10.038秒；仅仿真且各任务单独训练。"
     note_en: "Jointly trains an invertible image flow and action-conditioned probabilistic predictor by exact likelihood. Across three training runs on a custom single-task LIBERO-PRO mug-placement setup (50 scenes × 50 fixed candidates), full-sequence open-loop selection succeeds at 46.0%, versus LeWM's 23.3% and SMWM's 32.7%; Flappy Bird feedback MPC and Boxing imagination-based policy learning are also evaluated. On an RTX PRO 6000, one latent-step prediction for 96×96 images takes 1.19ms, while a complete Push-T CEM decision takes 10.038 seconds. Evidence is simulation-only with separately trained task models."
 
@@ -1480,6 +1789,9 @@ papers:
       code: "https://github.com/yagmurtrkmn/WM-Trust"
     features: {}
     tags: ["世界模型评测", "因果一致性", "误差累积"]
+    question_id: Q10
+    problem: "怎样同时检查运动幅度和物体持续性，发现修复一种生成错误时引入的另一种错误？"
+    problem_en: "How can tests of motion magnitude and object persistence reveal when fixing one generation error introduces another?"
     note: "从运动保真度、误差累积和因果一致性等八个维度评测世界模型。在 150 段 nuScenes 视频上，调整 Vista 的激活使运动不足的片段从 14.7% 降至 0.7%，但跟踪目标异常消失的比例从 20.4% 升至 27.8%。"
     note_en: "Audits eight aspects of world models, including motion fidelity, error accumulation and causal consistency. On 150 nuScenes clips, steering Vista activations reduced the share of low-motion clips from 14.7% to 0.7%, but the fraction of tracked objects that disappeared unexpectedly rose from 20.4% to 27.8%."
 
@@ -1495,6 +1807,9 @@ papers:
       project: "https://archernsy.github.io/CohereWorld/"
     features: {action: true, longhorizon: true}
     tags: ["相机动作条件", "回访一致性", "扩散后训练"]
+    question_id: Q4
+    problem: "从同一场景沿不同路线探索后回到相同位姿，如何让模型生成彼此吻合的画面？"
+    problem_en: "How can a model generate matching views when different exploration paths return to the same pose?"
     note: "用不同相机动作分支间的一致性和重访同一位姿时的画面一致性作为奖励，对 HY-WorldPlay 做后训练。CohereBench 的 381 帧跨循环相位一致性为 0.9199，同骨干的 WorldCompass 为 0.9027。评测聚焦相机探索，训练和评测可能共用源序列。"
     note_en: "Post-trains HY-WorldPlay with consistency rewards across camera-action branches and pose-matched revisits. At 381 frames on CohereBench, cross-cycle phase consistency is 0.9199 versus 0.9027 for WorldCompass with the same backbone. Evaluation focuses on camera exploration, and the training and evaluation sets may share source sequences."
 
@@ -1509,6 +1824,9 @@ papers:
       arxiv: "2612.04135"
     features: {}
     tags: ["行为一致性", "鲁棒性评测", "仿真回放"]
+    question_id: Q9
+    problem: "初始画面受到干扰后，视频中的动作是否仍遵循原指令，回放时能否真正完成任务？"
+    problem_en: "After the initial image is perturbed, do actions in the video still follow the instruction and achieve the goal when replayed?"
     note: "在 78 个机器人操作和游戏场景中检验初始观测受扰后，视频世界模型是否仍遵循原指令或动作。对其中 39 个机器人场景，研究者用逆动力学模型从视频解码动作并在仿真中回放。有 8 例的目标达成判定与视频判定不同。尚无实机验证。"
     note_en: "Tests whether video world models follow the original instructions or actions after initial observations are perturbed in 78 manipulation and gaming scenes. For the 39 manipulation scenes, researchers replayed actions decoded from video by an inverse dynamics model in simulation. The replay and video judgments disagreed on target completion in 8 cases. Hardware effects are untested."
 
@@ -1525,6 +1843,9 @@ papers:
       code: "https://github.com/intelligent-control-lab/DoomShift"
     features: {action: true}
     tags: ["动作条件预测", "跨地图域偏移", "LoRA 适配"]
+    question_id: Q8
+    problem: "只有几局带按键记录的新地图录像，如何微调已有的 Doom 模型以适应陌生关卡？"
+    problem_en: "How can a pretrained Doom model be fine-tuned for unfamiliar maps using only a few recorded games with keypress logs?"
     note: "用按键和历史画面预测下一帧。在 13 张未见的 Doom 地图上，每张地图用 8 局数据更新 LoRA 和输入嵌入 4,000 步。三种扩散模型与训练地图的 LPIPS 差距缩小了 72%–76%（跨地图中位数）。定量评估限于单步预测和基础转向。"
     note_en: "Trains three diffusion backbones to predict the next frame from game inputs. On 13 unseen Doom maps, adapting LoRA and the input embeddings with 8 episodes and 4,000 updates per map recovers 72%–76% of the LPIPS gap across backbones, measured by the median over maps. Quantitative evaluation is limited to one-step prediction and basic turning."
 
@@ -1540,6 +1861,9 @@ papers:
       project: "https://bincver.github.io/nostos/"
     features: {action: true, longhorizon: true}
     tags: ["视角对齐记忆", "相机动作条件", "场景回访"]
+    question_id: Q4
+    problem: "回到走过的街道时，怎样借用历史视图恢复背景，又不把正在移动的前景固定住？"
+    problem_en: "When revisiting a street, how can earlier views restore the background without freezing moving foreground objects?"
     note: "将历史视图重投影到当前视角，为冻结的 Hy-Nomas 训练选择性记忆读取器。43 条 CARLA Town07 回访轨迹的背景 PSNR 从 8.55 提高到 14.46 dB，但前景运动有所减弱。单张 H100 生成 288 帧耗时 347 秒。"
     note_en: "Reprojects past views into the current viewpoint and trains a selective memory reader for frozen Hy-Nomas. Across 43 CARLA Town07 revisits, background PSNR rises from 8.55 to 14.46 dB, while foreground motion is dampened. On one H100, generating 288 frames takes 347 seconds."
 
@@ -1557,6 +1881,9 @@ papers:
       demo: "https://abot-world.amap.com/"
     features: {action: true, realtime: true}
     tags: ["动作条件生成", "事件对齐", "流式推理", "物理一致性"]
+    question_id: Q5
+    problem: "模型同时响应逐帧操作与分时段事件提示时，能否在单张显卡上持续生成高分辨率视频？"
+    problem_en: "Can a single GPU sustain high-resolution video generation under both per-frame controls and timed event prompts?"
     note: "按逐帧控制和分时段事件提示生成后续场景。Iris 搭配 LightVAE 在单张 RTX 5090 上以 1280×704 达到 21.05 FPS，原版为 15.60 FPS。稳态吞吐量不含传输和显示，物理一致性由视觉语言模型评分。"
     note_en: "Generates future scenes from frame-level controls and time-localized event prompts. On one RTX 5090 at 1280×704, Iris with LightVAE reaches 21.05 FPS versus 15.60 FPS for the original model. Steady-state throughput excludes transmission and display. A vision-language model judges physical consistency."
 
@@ -1572,6 +1899,9 @@ papers:
       project: "https://wwwsy03.github.io/AwakenWM/"
     features: {action: true}
     tags: ["合成训练视频", "动作条件生成", "分阶段训练"]
+    question_id: Q7
+    problem: "大量合成视频与少量精确动作标注应当怎样安排训练顺序，才能提高导航控制精度？"
+    problem_en: "In what order should abundant synthetic video and limited precise action labels be used to improve navigation control?"
     note: "先用覆盖不同场景和动作的合成视频学习动态，再用少量精确标注的动作片段对齐。分阶段训练的 WBench 导航综合分为 80.71，混用相同两套数据训练为 74.81。定量评估仅覆盖 81 帧的导航视频。"
     note_en: "Learns dynamics from synthetic videos spanning diverse scenes and actions, then aligns them with a smaller set of precise action labels. The WBench navigation score is 80.71 versus 74.81 when mixing the same two datasets. Quantitative evaluation is limited to 81-frame navigation videos."
 
@@ -1587,6 +1917,9 @@ papers:
       code: "https://github.com/kyutai-labs/beyondpixels"
     features: {action: true, realtime: true, closedloop: true, longhorizon: true}
     tags: ["显式游戏状态", "神经游戏引擎", "想象强化学习"]
+    question_id: Q6
+    problem: "把游戏状态更新与画面渲染分开后，只在预测状态里训练的策略能否迁回原游戏？"
+    problem_en: "If game state updates are decoupled from rendering, can a policy trained on predicted states transfer back to the original game?"
     note: "将动作条件下的游戏状态预测与画面渲染分开。单张 H100 上，SCWM 每次状态更新耗时 8.5 ms，每个显示帧另需 11.7 ms。用 197M 参数的状态模型训练 PPO 后，迁移至 RocketSim 的触球成功率为 47.5%，直接在 RocketSim 训练为 64.0%。"
     note_en: "Separates action-conditioned game state prediction from rendering. On one H100, SCWM takes 8.5 ms per state update plus 11.7 ms per displayed frame. A PPO policy trained in the 197M-parameter state model reaches 47.5% ball-touch success in RocketSim, compared with 64.0% for direct training in RocketSim."
 
@@ -1601,6 +1934,9 @@ papers:
       arxiv: "2612.08479"
     features: {action: true, longhorizon: true}
     tags: ["离屏运动", "回访一致性", "脚本控制"]
+    question_id: Q4
+    problem: "角色暂时离开视野时，怎样让它沿设定路线继续行动，并在重访时体现期间发生的事件？"
+    problem_en: "How can an off-screen character follow a planned path and reflect intervening events when it comes back into view?"
     note: "用脚本规划主体路径，复用 LiveWorld 预测视野外的局部身体运动。重建的 LiveBench 覆盖 100 个场景、800 次回访。按 Qwen 评审，事件准确率从 37.4% 升至 73.1%，动作自然度从 78.2% 降至 72.8%。"
     note_en: "Plans entity paths from scripts and reuses LiveWorld to predict local body motion off screen. The reconstructed LiveBench covers 100 scenes and 800 revisits. Under the Qwen judge, event accuracy rises from 37.4% to 73.1% and motion naturalness falls from 78.2% to 72.8%."
 
@@ -1616,6 +1952,9 @@ papers:
       project: "https://fateaxs.github.io/PhotoKoopman-ODE/"
     features: {}
     tags: ["三维高斯", "运动外推", "神经常微分方程"]
+    question_id: Q1
+    problem: "如何同时表示物体的整体运动和局部形变，从早期观测推断后续运动与新视角画面？"
+    problem_en: "How can global motion and local deformation be represented together to forecast movement and novel views from early observations?"
     note: "结合全局运动和局部形变，从每个场景前 80% 的观测预测后续三维运动与新视角画面。22 个场景的平均 PSNR 为 22.70 dB，ODE-GS 为 20.50 dB。可用于估计交互前的物体运动，未验证动作干预或规划收益。"
     note_en: "Combines global motion and local deformation to forecast three-dimensional motion and novel views from the first 80% of each scene. Across 22 scenes, mean PSNR is 22.70 dB versus 20.50 dB for ODE-GS. The forecasts could inform object motion estimates before interaction. Action interventions and planning gains were not tested."
 
@@ -1630,6 +1969,9 @@ papers:
       project: "https://over.world/waypoint-2"
     features: {action: true, realtime: true}
     tags: ["分离式因果扩散", "实时视频生成", "键鼠控制"]
+    question_id: Q5
+    problem: "生成每帧时反复处理历史画面的开销能否减少，同时保持相机对鼠标动作的准确响应？"
+    problem_en: "Can a model reduce repeated processing of past frames while keeping camera motion responsive to mouse input?"
     note: "每帧编码一次历史并用浅层解码器迭代去噪。单 RTX 5090 生成 720p 视频含解码达到 74.62 FPS。留出录像的鼠标与估计相机旋转相关性为 0.87，Waypoint-1.5 为 0.64。量化控制限于 4 秒录像。"
     note_en: "Encodes history once per frame and iteratively denoises with a shallow decoder. On one RTX 5090, 720p generation reaches 74.62 FPS including decoding. Mouse input and estimated camera rotation correlate at 0.87 on held-out footage, versus Waypoint-1.5 at 0.64. Quantitative control evaluation is limited to 4-second clips."
 
@@ -1643,6 +1985,9 @@ papers:
       arxiv: "2612.15008"
     features: {action: true, closedloop: true}
     tags: ["动作条件预测", "运动分解", "潜空间动力学", "想象强化学习"]
+    question_id: Q1
+    problem: "能否保留上一时刻的隐状态，只预测动作引起的变化，让更小的模型也能支持策略学习？"
+    problem_en: "Can retaining the previous latent state and predicting only action-induced changes let a smaller model support policy learning?"
     note: "保留上一时刻的潜状态，预测动作引起的运动残差，用想象轨迹训练策略。在 Atari100K 上，TWISTER 加入 AMODE 并将隐藏维度从 512 缩至 384 后，平均人类归一化得分从 162% 升至 178%，每款游戏的训练显存从 8.4 GB 降至 6.1 GB。实验限于游戏和仿真控制。"
     note_en: "Retains the previous latent state, predicts action-driven motion residuals and trains a policy on imagined trajectories. On Atari100K, adding AMODE to TWISTER while reducing the hidden size from 512 to 384 raises the mean human-normalized score from 162% to 178% and cuts GPU memory use per game during training from 8.4 GB to 6.1 GB. Tests cover games and simulated control only."
 
@@ -1659,6 +2004,9 @@ papers:
       code: "https://github.com/Aswhalefall/AptMem"
     features: {action: true, longhorizon: true}
     tags: ["场景回访", "相机控制", "长时记忆", "KV 缓存"]
+    question_id: Q4
+    problem: "相机回访时，哪些注意力头需要原始历史样本，哪些只需压缩后的记忆？"
+    problem_en: "On camera revisits, which attention heads need original samples from the past and which can rely on compressed memories?"
     note: "在冻结的 LingBot-World v2 上，为每个注意力头选择保留历史样本、学习得到的摘要或两者，保留相机回访时的场景细节。在 WBench Navigation158 上用 3 个额外随机种子复测，平均总分为 77.80，完整 KV 缓存为 77.77。另测单张 B200 生成一段 381 帧视频，峰值显存从 155.60 GiB 降至 89.32 GiB。"
     note_en: "Assigns exemplars, learned summaries or both to each attention head in frozen LingBot-World v2 to retain scene details on camera revisits. On WBench Navigation158, mean Overall across 3 additional seeds is 77.80 versus 77.77 for full KV. In a separate test on a single B200 generating one 381-frame clip, peak memory falls from 155.60 GiB to 89.32 GiB."
 
@@ -1675,6 +2023,9 @@ papers:
       code: "https://github.com/AmirAbaskohi/PLAR"
     features: {closedloop: true}
     tags: ["视觉解谜", "潜在状态预测", "计划蒸馏", "游戏决策"]
+    question_id: Q6
+    problem: "训练时让模型预想几步后的棋盘，能否改善它在难题中逐步选择下一步的能力？"
+    problem_en: "Can training a model to anticipate future board positions improve its move-by-move decisions on difficult puzzles?"
     note: "训练时用精确求解器的计划监督潜变量预测未来棋盘，测试时逐步看图决策。Qwen3-VL-4B 在 7 组较难谜题上使用相同的 10 个潜向量，平均成功率从仅监督当前棋盘的 51.3% 升至前瞻 4 步的 59.6%。预测沿内部计划展开，未测试外部指定的动作。"
     note_en: "Learns to forecast board states from exact solver plans during training and acts on fresh screenshots at test time. Qwen3-VL-4B was evaluated on 7 harder puzzle sets with a fixed budget of 10 latent vectors. Mean success was 51.3% with current-board supervision alone. A 4-step lookahead raised it to 59.6%. Forecasts follow the internal plan. Externally specified moves were not tested."
 
@@ -1690,6 +2041,9 @@ papers:
       project: "https://zephipage.github.io/UniWorld/"
     features: {longhorizon: true}
     tags: ["深度条件渲染", "视频续写", "交互仿真", "时序一致性"]
+    question_id: Q4
+    problem: "用户中途更换动作轨迹时，怎样保留已生成的历史并让新旧视频片段自然衔接？"
+    problem_en: "When a user switches action trajectories midstream, how can a simulator retain its generated history and avoid discontinuities between clips?"
     note: "物理仿真器根据动作更新深度图，UniWorld 据此续写视频，切换轨迹时保留已生成的画面。在 8 段留出视频上，从只传递边界帧改为同步跨窗口状态并加入边界引导后，接缝处与窗口内的 DINOv2 特征变化之比从 4.311 降至 2.238。在另 17 段 60 秒留出视频上，外观仍会逐渐漂移。"
     note_en: "A physics simulator updates depth from actions. UniWorld renders the continuation without rewriting past frames when trajectories branch. On 8 held-out videos, synchronizing state across windows and adding boundary guidance reduced the ratio of DINOv2 feature changes at seams to those within windows from 4.311 to 2.238 compared with passing only the boundary frame. Appearance still drifted over time on a separate set of 17 held-out 60-second videos."
 
@@ -1703,6 +2057,9 @@ papers:
       arxiv: "2612.23869"
     features: {closedloop: true, longhorizon: true}
     tags: ["物理仿真", "环境反作用力", "感觉反馈", "跨介质泛化"]
+    question_id: Q8
+    problem: "保持线虫运动控制器不变，学到的环境作用力和感觉反馈能否迁移到陌生介质？"
+    problem_en: "With the worm's locomotion controller fixed, can learned environmental forces and sensory feedback transfer to unfamiliar media?"
     note: "固定运动控制器，学习环境作用力和感觉反馈并接入物理仿真。在未见介质的 60 秒闭环运动测试中，训练介质从 3 种增至 7 种后，线虫速度相对原仿真器的误差从 18.40 降至 0.76 微米/秒。力的监督来自仿真，尚难处理持续尾流等依赖历史的效应。"
     note_en: "Learns environmental forces and sensory feedback for physics simulation with fixed motor controllers. In a 60-second closed-loop test on an unseen medium, expanding training from 3 to 7 media reduced worm speed error relative to the native simulator from 18.40 to 0.76 micrometers per second. Force supervision is synthetic, and history-dependent effects such as persistent wakes remain a challenge."
 
@@ -1716,6 +2073,9 @@ papers:
       arxiv: "2612.25931"
     features: {action: true, realtime: true}
     tags: ["动作响应延迟", "分块生成", "推理吞吐量", "多卡推理"]
+    question_id: Q10
+    problem: "模型达到目标帧率时，怎样测出新动作要等多久才会出现在首个可用画面中？"
+    problem_en: "Once a model meets its frame rate target, how can we measure the delay until the first available frame reflects a new action?"
     note: "实测 4 个交互世界模型，区分视频帧率与动作到首帧的延迟。以 LingBot-World 2.0（464×832）为例，目标是达到 16 FPS，并将有效输入到首帧可用的延迟上界控制在 1 秒内。每块潜帧数从 4 减至 2 后，所需 H100 从 4 张减至 2 张。延迟不含编码、传输和显示，未评估改变分块后的画质。"
     note_en: "Measures 4 interactive world models, separating frame rate from action-to-frame latency. For LingBot-World 2.0 at 464×832, the targets were 16 FPS and a latency bound of 1 second from an applied input to its first available frame. Reducing latent frames per chunk from 4 to 2 cut the required H100 count from 4 to 2. Latency excludes encoding, transfer and display. Visual quality at nondefault chunk sizes was not evaluated."
 
@@ -1732,6 +2092,9 @@ papers:
       code: "https://github.com/xavihart/CAT"
     features: {action: true}
     tags: ["视频分词", "动作条件预测", "物理交互", "表征学习"]
+    question_id: Q1
+    problem: "只按重建质量训练的图像编码器会丢掉哪些预测动作后果所需的信息？"
+    problem_en: "What information needed to predict action effects can an image encoder lose when trained only for reconstruction?"
     note: "先结合重建损失与动作条件预测损失调整图像编解码器，再冻结编码器微调解码器，最后训练视频世界模型。与训练预算匹配的重建基线相比，3 个种子配对计算的平均预测 PSNR 在机械臂场景提高 1.30 dB，在推沙场景仅提高 0.01 dB。分布外优势不稳定，未验证闭环控制。"
     note_en: "Trains the image autoencoder with reconstruction and action-conditioned prediction losses, then freezes the encoder and refines the decoder before training the video world model. Against a compute-matched reconstruction baseline, paired rollout PSNR gains over 3 seeds averaged 1.30 dB for robot arm motion and only 0.01 dB for sand pushing. Gains were inconsistent out of distribution. Closed-loop control was not tested."
 
@@ -1748,6 +2111,9 @@ papers:
       code: "https://github.com/EvoPhys-AI/LotusTea"
     features: {action: true}
     tags: ["交互记忆", "状态恢复", "视频评测", "遮挡"]
+    question_id: Q4
+    problem: "物体经过多次操作再被遮挡，如何区分模型没能让物体重新出现和它记错了最新状态？"
+    problem_en: "After repeated interactions and occlusion, how can we distinguish failure to reveal an object from failure to recall its latest state?"
     note: "在 53 类任务的 1,947 个样例上，先检查目标是否可见、交互是否符合物理规律，再评估物体数量、外观和空间关系能否恢复。按任务内历史时长分组，GE-SIM 在通过前置检查的样例上，记忆分从最短组的 73.54 降至最长组的 56.90。各组样例不同，无法单独归因于时长。"
     note_en: "Across 53 task categories with 1,947 instances, the benchmark checks target visibility and interaction physics before scoring recovery of object counts, appearance and spatial relations. Grouping histories by duration within each task, GE-SIM scored 73.54 on the shortest histories and 56.90 on the longest among cases passing both checks. The groups contain different cases, so the effect of duration cannot be isolated."
 
@@ -1763,6 +2129,9 @@ papers:
       project: "https://brown-palm.github.io/experience-prompting/"
     features: {action: true}
     tags: ["上下文学习", "物体属性", "形变", "视频规划"]
+    question_id: Q8
+    problem: "给出物体以往受力的视频，能否让模型在不重新训练的情况下预测它对新操作的反应？"
+    problem_en: "Can a video of an object's past response to forces help a model predict new manipulations without retraining?"
     note: "用物体受力的参考视频提示模型，预测不同操作方案下的形变和运动。在 Franka 真机搭桥的 16 个未见颜色测试案例中，视频计划准确率为 90.6%，执行成功率为 100%，仅用机器人数据训练时两者均为 50%。方案打平时重新采样，选定后开环执行。"
     note_en: "Uses reference videos of physical interactions to predict deformation and motion under alternative plans. In 16 bridge-building cases with held-out colors on a real Franka arm, video plan accuracy was 90.6% and execution success was 100%, versus 50% for both with robot-only training. Ties triggered resampling before open-loop execution."
 
@@ -1777,6 +2146,9 @@ papers:
       arxiv: "2612.35269"
     features: {action: true, closedloop: true, longhorizon: true}
     tags: ["视觉里程计", "回环校准", "历史检索", "注意力"]
+    question_id: Q4
+    problem: "镜头按指令折返却偏离原点时，怎样避免检索到错误视角或突然跳回旧画面？"
+    problem_en: "When the camera drifts on its return, how can retrieval avoid selecting the wrong view or abruptly jumping to an old frame?"
     note: "从生成的潜帧估计相机运动，反馈校正转向并调整历史注意力。在 WorldKV-14B 的 12 个场景上，Sticky 将回环误差从 419.8 降至 78.4 像素，DINO 相似度从 0.6289 升至 0.8731。仅校正运动时误差更低，为 27.8 像素，但外观相似度为 0.8156。"
     note_en: "Estimates camera motion from generated latents, feeds it back to correct turns and adjusts attention to history. Across WorldKV-14B’s 12 scenes, Sticky reduced loop-closure error from 419.8 to 78.4 pixels and raised DINO similarity from 0.6289 to 0.8731. Motion correction alone reached a lower error of 27.8 pixels but a similarity of 0.8156."
 
@@ -1792,6 +2164,9 @@ papers:
       project: "https://ieen0.github.io/World-state/"
     features: {action: true, longhorizon: true}
     tags: ["相机控制", "长期记忆", "场景回访", "线性注意力"]
+    question_id: Q4
+    problem: "连续写入新画面时，怎样避免早先场景的细节被覆盖，以便镜头折返时还能找回？"
+    problem_en: "How can a model keep new observations from overwriting scene details it will need when the camera returns?"
     note: "将记忆的擦除与写入分开，按时间段存储和检索历史状态。关闭精修模块后，在 SANA-Bench 困难相机轨迹上，相比 SANA-WM，回访 PSNR 从 14.33 升至 16.25 dB，吞吐量从每小时 25.5 段降至 23.7 段。使用预设相机轨迹。"
     note_en: "Separates memory erasure from writing and retrieves historical states from temporal buckets. Without refinement, revisit PSNR on hard SANA-Bench camera paths rose from 14.33 dB for SANA-WM to 16.25 dB, while throughput fell from 25.5 to 23.7 videos per hour. Camera trajectories were prescribed."
 
@@ -1808,5 +2183,8 @@ papers:
       code: "https://github.com/robbyant-research/TRACER"
     features: {action: true}
     tags: ["量化校准", "低秩修正", "因果视频生成", "误差累积"]
+    question_id: Q5
+    problem: "视频模型量化后，同一份历史键值会被后续片段反复读取，如何减少误差累积造成的画质下降？"
+    problem_en: "After quantization, later video chunks repeatedly read the same keys and values, so how can the model limit the resulting loss of image quality?"
     note: "依据后续视频片段对历史键值量化误差的敏感度拟合低秩修正。在 HY-World 1.5 上用 GPTQ 做 W4A8 量化，约 14 秒视频末尾 3 秒的画质分从 65.33 升至 67.50，仍低于 BF16 的 68.44。实验关注画质保持，未验证闭环策略收益。"
     note_en: "Fits a low-rank correction based on how sensitive later video chunks are to quantization errors in cached keys and values. For HY-World 1.5 with GPTQ W4A8 on roughly 14-second videos, the image quality score over the final 3 seconds rose from 65.33 to 67.50, below BF16 at 68.44. Tests focused on visual quality and did not measure closed-loop policy gains."

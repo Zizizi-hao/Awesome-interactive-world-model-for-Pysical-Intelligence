@@ -159,26 +159,26 @@ footer span { padding: 0 7px }
 #map h2 { font-size: clamp(19px,2vw,24px); color: #103f40; outline: none }
 #map p { margin-top: 6px; max-width: 96ch; color: #415964; line-height: 1.7 }
 #map summary, .study summary { cursor: pointer; color: var(--sea); font-weight: 600 }
-#map summary:hover, .study summary:hover, .study-links button:hover, .review button:hover { text-decoration: underline }
+#map summary:hover, .study summary:hover, .paper-problem button:hover { text-decoration: underline }
 .map-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 20px 0 }
-.level-counts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; color: var(--muted); font-size: 13px }
-.level-counts strong { color: var(--sea); margin-left: 3px; font-variant-numeric: tabular-nums }
 .map-grid h3 { font-size: 16px; margin-bottom: 12px }
-.map-grid button, .sub-list button {
-  width: 100%; text-align: left; display: flex; align-items: baseline; gap: 8px;
+.map-grid button {
+  width: 100%; text-align: left; display: grid; align-items: baseline; grid-template-columns: auto 1fr;
   background: white; padding: 13px; border: 1px solid var(--edge); border-radius: 9px;
+  margin-top: 9px; gap: 4px 9px;
 }
-.map-grid button { display: grid; grid-template-columns: auto 1fr; margin-top: 9px; gap: 4px 9px }
-.map-grid button strong { color: var(--muted); font-size: 13px }
+.map-grid strong { color: var(--muted); font-size: 13px }
 .map-grid small { grid-column: 2; color: var(--sea); font-weight: 650 }
-.map-grid .reviewed, .sub-list button[aria-pressed=true] { background: #e9f6f3; border-color: #99c9c3 }
-.map-grid button:hover, .sub-list button:hover { border-color: var(--sea) }
+.map-grid button.reviewed { background: #e9f6f3; border-color: #99c9c3 }
+.map-grid button:hover { border-color: var(--sea) }
 .map-nav, .study-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 17px; font-size: 14px; color: var(--sea) }
 .map-nav { margin-bottom: 14px }
-.map-nav button[aria-pressed=true] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px }
+.map-nav select { width: auto; max-width: 100%; color: var(--sea); background-color: white }
+.paper-problem { color: var(--sea); font-weight: 600 }
+.paper-problem button { font-size: 13px; padding: 2px 7px; margin-right: 8px; border-radius: 5px; background: #e9f6f3 }
 .study-links { margin-top: 10px; font-weight: 600 }
 #map details, .study { margin-top: 12px; font-size: 14px }
-.study, .review { background: #f1f7f7; padding: 13px 17px; border-radius: 8px }
+.study { background: #f1f7f7; padding: 13px 17px; border-radius: 8px }
 .study .explanation p, #map .explanation p { font-size: 14px; margin-top: 6px }
 .explanation strong { color: var(--ink); margin-right: 4px }
 .progress { margin: 20px 0; padding: 16px; border: 1px solid var(--edge); border-radius: 12px; background: white }
@@ -193,21 +193,12 @@ footer span { padding: 0 7px }
 .events strong { color: var(--sea); font-size: 16px }
 .events button:is(:hover,[aria-expanded=true]) strong { text-decoration: underline }
 .events span { font-size: 14px; color: #415964 }
-.sub-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 15px; margin: 16px 0 }
-.sub-list { display: grid; gap: 6px; align-content: start }
-.sub-list button { justify-content: space-between; padding: 11px 13px; font-size: 14px }
-.sub-list small { white-space: nowrap; color: var(--sea); font-weight: 600 }
-.review { padding: 16px 20px; border: 1px solid var(--edge); background: white; font-size: 14px }
-.review > strong, .review button { color: var(--sea) }
-.review button { margin-top: 12px }
-#map .sample-note { font-size: 14px; margin: 10px 0 0; color: var(--muted) }
 @media (max-width: 920px) {
   .map-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .events button { padding: 0 6px }
   .events strong { font-size: 14px }
 }
 @media (max-width: 760px) {
-  .sub-grid { grid-template-columns: 1fr }
   .events { grid-auto-flow: row; gap: 0 }
   .events button { padding: 0 0 12px 22px; display: grid; grid-template-columns: auto 1fr; gap: 0 10px }
   .events button:last-child { padding-bottom: 0 }
@@ -223,8 +214,6 @@ footer span { padding: 0 7px }
   nav { gap: 12px; font-size: 13px }
   .map-nav { gap: 6px 12px; font-size: 13px }
   .map-nav button:first-child { width: 100%; text-align: left }
-  .sub-list button { flex-wrap: wrap; gap: 4px }
-  .review { padding: 13px }
 }
 @media (max-width: 370px) {
   .logo { display: none }

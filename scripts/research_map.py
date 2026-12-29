@@ -1,5 +1,6 @@
 """Bilingual question index and evidence guides, keyed by existing arXiv IDs."""
 
+from collections import Counter
 import datetime
 import re
 
@@ -37,70 +38,49 @@ def numbers(text):
 
 
 def validate(research, papers):
-    """Only reviewed subquestions have a level. A paper has one primary home."""
+    """Require one bilingual research question per paper. Detailed notes are optional."""
     for group in research["groups"]:
         bilingual(group, "name", "group")
-    if [level["id"] for level in research["levels"]] != [f"L{i}" for i in range(1, 6)]:
-        raise ValueError("Expected maturity levels L1 through L5")
-    for level in research["levels"]:
-        bilingual(level, "name description", level["id"])
-    parents = {}
+    ids = set()
     for i, q in enumerate(questions(research), 1):
-        qid = q["id"]
-        if qid != f"Q{i}" or not 4 <= len(q["subquestions"]) <= 6:
-            raise ValueError(f"Invalid question order or subquestion count: {qid}")
-        bilingual(q, "name question", qid)
-        for j, sub in enumerate(q["subquestions"], 1):
-            if sub["id"] != f"{qid}.{j}":
-                raise ValueError(f"Invalid subquestion ID: {sub['id']}")
-            parents[sub["id"]] = qid
-            bilingual(sub, "question", sub["id"])
+        if q["id"] != f"Q{i}":
+            raise ValueError(f"Invalid question ID: {q['id']}")
+        ids.add(q["id"])
+        bilingual(q, "name question", q["id"])
 
-    annotations, sources = {}, {}
+    for pid, paper in papers.items():
+        if paper.get("question_id") not in ids:
+            raise ValueError(f"Missing or invalid question_id for {pid}")
+        bilingual(paper, "problem", pid)
+        if (not re.search(r"[㐀-鿿]", paper["problem"]) or not paper["problem"].endswith("？")
+                or not paper["problem_en"].endswith("?")):
+            raise ValueError(f"Expected a research question in each language for {pid}")
+
+    annotated = set()
     for key, guide in research["guides"].items():
-        if key not in parents.values() or guide["id"] != key or not guide["papers"]:
+        if key not in ids or guide["id"] != key or not guide["papers"]:
             raise ValueError(f"Unknown or empty guide: {key}")
         try:
             if datetime.date.fromisoformat(guide["reviewed"]).isoformat() != guide["reviewed"]:
                 raise ValueError
         except (KeyError, TypeError, ValueError):
             raise ValueError(f"Expected quoted review date YYYY-MM-DD for {key}") from None
-        bilingual(guide, "motivation challenges approaches", key)
+        bilingual(guide, "motivation progress challenges approaches", key)
         for item in guide["papers"]:
             pid = item["arxiv"]
-            if pid in annotations or pid not in papers or not papers[pid].get("short"):
+            if pid in annotated or pid not in papers or not papers[pid].get("short"):
                 raise ValueError(f"Duplicate, missing or unnamed research paper: {pid}")
+            if papers[pid]["question_id"] != key:
+                raise ValueError(f"Paper {pid} does not belong to guide {key}")
+            annotated.add(pid)
             source = rf"https://arxiv\.org/pdf/{re.escape(pid)}v[1-9]\d*#page=[1-9]\d*"
             if not re.fullmatch(source, item.get("source", "")):
                 raise ValueError(f"Expected versioned PDF and page for {pid}")
-            primary, related = item.get("primary_question"), item.get("secondary_questions", [])
-            if parents.get(primary) != key or not isinstance(related, list):
-                raise ValueError(f"Invalid primary or secondary questions for {pid}")
-            ids = [primary, *related]
-            if len(set(ids)) != len(ids) or not set(ids) <= parents.keys():
-                raise ValueError(f"Duplicate or unknown question for {pid}")
-            annotations[pid] = ids
-            sources[pid] = item["source"].split("#")[0]
-            bilingual(item, "problem method results limitations milestone", pid)
-
-    assessed = set()
-    for key, guide in research["guides"].items():
-        for review in guide["assessments"]:
-            sub, level = review["question"], review["level"]
-            if parents.get(sub) != key or sub in assessed or not re.fullmatch("L[1-5]", level):
-                raise ValueError(f"Invalid or duplicate assessment: {sub} {level}")
-            assessed.add(sub)
-            evidence = review.get("evidence")
-            if (not isinstance(evidence, list) or not evidence or len(set(evidence)) != len(evidence)
-                    or any(sub not in annotations.get(pid, []) for pid in evidence)):
-                raise ValueError(f"Missing, duplicate or unrelated evidence for {sub}")
-            if level in ("L3", "L4", "L5") and len(evidence) < 2:
-                raise ValueError(f"Independent evidence required for {sub} {level}")
-            if "counterexample_source" in review:
-                url, _, page = review["counterexample_source"].partition("#")
-                if url not in {sources[pid] for pid in evidence} or not re.fullmatch(r"page=[1-9]\d*", page):
-                    raise ValueError(f"Counterexample must link to a cited paper version for {sub}")
-            bilingual(review, "scope rationale counterexample open_problem", sub)
+            if "limitation_source" in item:
+                url = item["source"].split("#")[0]
+                if not re.fullmatch(re.escape(url) + r"#page=[1-9]\d*", item["limitation_source"]):
+                    raise ValueError(f"Expected a page of the same paper version for {pid}")
+            bilingual(item, "method results limitations milestone", pid)
 
 
 def local(item, field, lang):
@@ -116,23 +96,28 @@ def title(q, lang):
     return q["id"] + " · " + local(q, "question", lang)
 
 
-def overview(research, lang, anchor):
+def publication_date(paper):
+    year = str(paper["year"])
+    pid = paper["links"].get("arxiv", "")
+    if year == "20" + pid[:2] and re.fullmatch(r"0[1-9]|1[0-2]", pid[2:4]):
+        return f"{year}-{pid[2:4]}"
+    return year
+
+
+def overview(research, lang, papers):
     zh = lang == "zh"
-    count = sum(len(g["papers"]) for g in research["guides"].values())
+    counts = Counter(p["question_id"] for p in papers)
     index = "questions/" + filename("", lang)
     heading = "研究问题地图" if zh else "Research questions"
-    intro = (f"按问题追踪进展，已精读 {count} 篇样本。等级只适用于注明的子问题和实验条件。"
-             if zh else f"Follow the evidence across {count} selected papers. Ratings apply only to the stated subquestion and conditions.")
+    intro = (f"从十大问题出发，查看 {len(papers)} 篇论文各自研究什么。"
+             if zh else f"Explore the questions behind {len(papers)} papers across ten research directions.")
     lines = ["", f"## [{heading}]({index})", "", intro, ""]
     for group in research["groups"]:
         links = []
         for q in group["questions"]:
             key = q["id"]
-            text = key + " " + local(q, "name", lang)
-            if key in research["guides"]:
-                links.append(f"**[{text}](questions/{filename(key, lang)})**")
-            else:
-                links.append(f"[{text}]({index}#{anchor(title(q, lang))})")
+            text = f"{key} {local(q, 'name', lang)} ({counts[key]})"
+            links.append(f"[{text}](questions/{filename(key, lang)})")
         lines.append(f"- {local(group, 'name', lang)} · " + " · ".join(links))
     return lines
 
@@ -142,12 +127,7 @@ def render(research, papers, lang, anchor, library):
     other = "en" if zh else "zh"
     index = filename("", lang)
     heading = "研究问题地图" if zh else "Research questions"
-    levels = {level["id"]: local(level, "name", lang) for level in research["levels"]}
     guides = research["guides"]
-    reviews = {r["question"]: r for g in guides.values() for r in g["assessments"]}
-    entries = {p["arxiv"]: p for g in guides.values() for p in g["papers"]}
-    subs = {s["id"]: s for q in questions(research) for s in q["subquestions"]}
-    pending = "待评估" if zh else "Unassessed"
     search = "在论文库中筛选" if zh else "Filter the library"
 
     def opening(key, text):
@@ -162,116 +142,69 @@ def render(research, papers, lang, anchor, library):
             nav.append(f"[{search} ↗]({library}#{fragment})")
         return ["<!-- Generated by scripts/generate_readme.py -->", "", f"# {text}", "", " · ".join(nav), ""]
 
-    def badge(sid):
-        if sid not in reviews:
-            return pending
-        level = reviews[sid]["level"]
-        return level + " " + levels[level]
-
-    def paper_ref(pid):
-        key = entries[pid]["primary_question"].split(".")[0]
-        short = papers[pid]["short"]
+    def paper_ref(key, item):
+        short = papers[item["arxiv"]]["short"]
         return f"[{short}]({filename(key, lang)}#{anchor(short)})"
 
-    def details(item, labels):
-        return [f"- **{label}** · {local(item, field, lang)}" for field, label in labels.items()]
-
-    def guide_page(q, guide):
-        key = q["id"]
-        date = guide["reviewed"]
-        lines = opening(key, title(q, lang))
-        lines.extend([local(guide, "motivation", lang), ""])
-        lines += details(guide, {"challenges": "难点" if zh else "Challenge",
-                                 "approaches": "研究思路" if zh else "Approaches"})
+    def guide_notes(key, guide):
+        selected = sorted(guide["papers"], key=lambda p: p["arxiv"])
+        lines = [local(guide, "motivation", lang), ""]
+        progress = "目前进展" if zh else "Progress"
+        lines += [f"**{progress} · {guide['reviewed']}**", "", local(guide, "progress", lang), ""]
+        context = "难点与研究思路" if zh else "Challenges and approaches"
+        lines += [f"<details><summary>{context}</summary>", "",
+                  local(guide, "challenges", lang), "", local(guide, "approaches", lang), "", "</details>", ""]
         timeline = "进展时间轴" if zh else "Research timeline"
-        lines += ["", "## " + timeline, "",
+        lines += ["## " + timeline, "",
                   "按 arXiv 首发月份排列。点击论文名查看具体问题与实验。" if zh else
                   "Ordered by first arXiv submission. Select a paper for its question and experiments.", ""]
-        selected = sorted(guide["papers"], key=lambda p: p["arxiv"])
         for entry in selected:
             pid = entry["arxiv"]
-            lines.append(f"- **20{pid[:2]}-{pid[2:4]}** · {paper_ref(pid)} · {local(entry, 'milestone', lang)}")
-        status = "子问题进展" if zh else "Progress by subquestion"
-        lines += ["", f"## {status}", "", f"{date} · [{scale}]({index}#{anchor(scale)})", ""]
-        for sub in q["subquestions"]:
-            sid = sub["id"]
-            review = reviews.get(sid)
-            lines.extend(["### " + title(sub, lang), ""])
-            if review:
-                evidence = " · ".join(paper_ref(pid) for pid in review["evidence"])
-                if "counterexample_source" in review:
-                    label = "反例原文" if zh else "Counterexample source"
-                    evidence += f" · [{label}]({review['counterexample_source']})"
-                lines.extend([f"**{badge(sid)}** · {local(review, 'scope', lang)}", ""])
-                lines += details(review, {"rationale": "依据" if zh else "Evidence",
-                                          "counterexample": "反例与边界" if zh else "Limits and counterexamples",
-                                          "open_problem": "待解决" if zh else "Open question"})
-                lines.extend(["", evidence, ""])
-            else:
-                lines.extend([pending, ""])
-            related = [paper_ref(pid) for pid, p in entries.items()
-                       if sid in [p["primary_question"], *p.get("secondary_questions", [])]
-                       and (not review or pid not in review["evidence"])]
-            if related:
-                lines.extend([" · ".join(["相关精读" if zh else "Related studies", *related]), ""])
-        lines.extend(["## " + ("逐篇精读" if zh else "Paper notes"), ""])
+            lines.append(f"- **{publication_date(papers[pid])}** · {paper_ref(key, entry)} · {local(entry, 'milestone', lang)}")
+        lines.extend(["", "## " + ("逐篇精读" if zh else "Paper notes"), ""])
         for entry in selected:
             pid = entry["arxiv"]
             paper = papers[pid]
-            primary = entry["primary_question"]
             source = "原文证据" if zh else "Source page"
-            lines += [f"### {paper['short']}", "",
-                      f"[{paper['title']}](https://arxiv.org/abs/{pid}) · [{source}]({entry['source']})", "",
-                      f"**{primary}** · {local(subs[primary], 'question', lang)}", ""]
-            lines += details(entry, {"problem": "具体问题" if zh else "Problem",
-                                     "method": "方法" if zh else "Method",
-                                     "results": "论文结果" if zh else "Reported result",
-                                     "limitations": "局限" if zh else "Limitations"})
-            links = []
-            for sid in entry.get("secondary_questions", []):
-                parent = sid.split(".")[0]
-                target = (filename(parent, lang) + "#" + anchor(title(subs[sid], lang))
-                          if parent in guides else index)
-                links.append(f"[{sid}]({target})")
-            related = ("关联问题 " if zh else "Related ") + " · ".join(links) + " · " if links else ""
-            lines.extend(["", f"{related}[↑ {timeline}](#{anchor(timeline)})", ""])
-        return "\n".join(lines)
+            links = [f"[{paper['title']}](https://arxiv.org/abs/{pid})", f"[{source}]({entry['source']})"]
+            if "limitation_source" in entry:
+                label = "局限的实验依据" if zh else "Evidence for limitations"
+                links.append(f"[{label}]({entry['limitation_source']})")
+            lines += [f"### {paper['short']}", "", f"**{local(paper, 'problem', lang)}**", "", " · ".join(links), ""]
+            for field, label in [("method", "方法" if zh else "Method"),
+                                 ("results", "论文结果" if zh else "Reported result"),
+                                 ("limitations", "局限" if zh else "Limitations")]:
+                lines.append(f"- **{label}** · {local(entry, field, lang)}")
+            lines.extend(["", f"[↑ {timeline}](#{anchor(timeline)})", ""])
+        return lines
 
     pages = {}
-    counts = len(entries), len(reviews), len(subs)
-    lines = opening("", heading)
-    lines += [("已精读 %d 篇，已评估 %d / %d 个子问题。等级只适用于注明的实验条件，待评估表示尚未定级。" if zh else
-               "%d papers reviewed. %d of %d subquestions assessed. Ratings apply only within the stated scope. Unassessed carries no rating.") % counts, ""]
-    summary = [f"**{key}** {name} × {sum(r['level'] == key for r in reviews.values())}"
-               for key, name in levels.items()]
-    lines.extend([" · ".join(summary), ""])
-    scale = "如何读懂等级" if zh else "Interpreting the ratings"
-    lines += [f"[{scale}](#{anchor(scale)}) · " + " · ".join(
-        f"[{q['id']} {local(q, 'name', lang)}]({filename(q['id'], lang)})"
-        for q in questions(research) if q["id"] in guides), ""]
+    index_lines = opening("", heading)
     for group in research["groups"]:
-        lines += ["## " + local(group, "name", lang), ""]
+        index_lines += ["## " + local(group, "name", lang), ""]
         for q in group["questions"]:
             key = q["id"]
-            lines += ["### " + title(q, lang), ""]
-            if key in guides:
-                guide = guides[key]
-                label = "进展时间轴与证据" if zh else "Timeline and evidence"
-                lines += [f"**[{label}]({filename(key, lang)})** · {guide['reviewed']}", ""]
-                pages[filename(key, lang)] = guide_page(q, guide)
-            else:
-                lines.extend([pending, ""])
-            for sub in q["subquestions"]:
-                sid = sub["id"]
-                state = badge(sid)
-                if key in guides:
-                    state = f"[{state}]({filename(key, lang)}#{anchor(title(sub, lang))})"
-                suffix = " · " + state if key in guides else ""
-                lines.append(f"- {sid} {local(sub, 'question', lang)}{suffix}")
-            lines.append("")
-    lines += [f"## {scale}", "", ("等级是编者对特定实验范围内证据的判断。论文数量只反映样本覆盖，不能推算成熟度，也不能跨场景外推。" if zh else
-             "Ratings are editorial judgments within stated conditions. Counts describe sample coverage only. Results may differ in other settings."), ""]
-    for level in research["levels"]:
-        lines.append(f"- **{level['id']} {levels[level['id']]}** · {local(level, 'description', lang)}")
-    pages[index] = "\n".join(lines) + "\n"
+            name = filename(key, lang)
+            members = [pid for pid, paper in papers.items() if paper["question_id"] == key]
+            guide = guides.get(key)
+            studied = {p["arxiv"] for p in guide["papers"]} if guide else set()
+            count = f"{len(members)} 篇" if zh else f"{len(members)} papers"
+            index_lines.append(f"- [{title(q, lang)}]({name}) · {count}")
+            lines = opening(key, title(q, lang))
+            lines.extend([f"{count} · " + ("日期按 arXiv 首发月份标注。" if zh else
+                         "Dates indicate the first arXiv submission."), ""])
+            if guide:
+                lines.extend(guide_notes(key, guide))
+            remaining = sorted(set(members) - studied, reverse=True)
+            if remaining:
+                if guide:
+                    lines += ["## " + ("更多论文与研究问题" if zh else "More papers and their questions"), ""]
+                for pid in remaining:
+                    paper = papers[pid]
+                    label = paper.get("short") or paper["title"]
+                    paper_url = f"https://arxiv.org/abs/{pid}"
+                    lines.append(f"- {publication_date(paper)} · [{label}]({paper_url}) · {local(paper, 'problem', lang)}")
+            pages[name] = "\n".join(lines).rstrip() + "\n"
+        index_lines.append("")
+    pages[index] = "\n".join(index_lines)
     return pages

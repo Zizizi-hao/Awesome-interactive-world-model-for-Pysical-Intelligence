@@ -33,6 +33,9 @@
     closedloop: true           # 闭环支持
     longhorizon: true          # 长时序一致性
   tags: [标签1, 标签2]          # 可选，自由关键词
+  question_id: Q9              # 必填，选择 Q1 到 Q10 之一
+  problem: 仿真能否预测一次操作的成败？
+  problem_en: Can simulation predict the outcome of an individual attempt?
   note: 一句话中文点评          # 必填，说明该工作的核心贡献与交互特性
   note_en: English summary     # 必填，与中文点评保持相同信息、数字与限定条件
 ```
@@ -68,14 +71,17 @@ python scripts/generate_monthly_chart.py
 
 月份取自 arXiv 编号，截止月份取自 `meta.updated`。将生成的两张 `assets/monthly-paper-counts*.png` 一并提交。
 
-## 按研究问题精读
+## 为每篇论文写研究问题
 
-常规 Issue 收录按上面流程处理。若论文能推进某个跨领域问题，或提供有用的反例，再把它加入[问题地图](questions/README.md)。只编辑 YAML，`questions/` 中的双语 Markdown 由同一条生成命令更新。
+所有论文都要从[十大问题](questions/index.yaml)中选择一个最直接回应的问题，填入 `question_id`。原有 `topics.yaml` 仍按应用领域组织论文。两种索引可以同时筛选。
 
-1. 在 [问题索引](questions/index.yaml) 找到子问题。`topics.yaml` 负责领域内归类，问题地图可以跨领域。沿用已有编号以保持分享链接有效。新增导读时，把编号加入 `guides`，按 [Q9 示例](questions/q9.yaml) 建文件并写明动机、难点与研究思路。
-2. 在所属导读的 `papers` 中只引用一次带引号的 `arxiv`。原条目需有 `short`。`primary_question` 填写一个主要子问题的编号，`secondary_questions` 可列出相关编号。用双语写明 `problem`、`method`、`results`、`limitations` 和时间轴短句 `milestone`，保留实验条件和数字。`source` 指向带版本与页码的原文 PDF。
-3. 按子问题复核 `assessments`，注明范围、依据、反例与未解问题。`evidence` 引用与该问题有关的精读论文，反例另见其他页时补 `counterexample_source`。按[等级定义](questions/README.md#如何读懂等级)审阅，评为 L3 或更高等级前需核实独立证据。缺证据时不填评估，新增论文不会自动改变等级。复核后更新导读的 `reviewed` 日期。
-4. 重新生成并运行测试，核对中英文数字、证据页和网站筛选。移除条目时同步检查导读与评估中的引用。
+`problem` 和 `problem_en` 用一句问句写出论文实际研究的困难，保留对象、条件与要检验的关系。以 TwinTrial 为例，Q9 关注预测可靠性，这篇工作的具体提问是「即使模型排对了策略的总体名次，它能判断眼前这次操作会不会成功吗？」方法、结果和局限写在点评里。不要把离线预测写成在线控制，或把仿真结果写成真机验证。
+
+### 可选的精读和时间轴
+
+如需补充实验细节，参考 [Q9](questions/q9.yaml)，在对应导读的 `papers` 中用带引号的 `arxiv` 引用原条目。导读只补充双语 `method`、`results`、`limitations`、时间轴短句 `milestone` 及含版本与页码的 `source`。局限另见其他页时可添加 `limitation_source`。正文提问和简称分别从原条目的 `problem` 和 `short` 读取。
+
+首次开设导读时，在 [索引](questions/index.yaml) 的 `guides` 中加入问题编号，填写双语背景、难点、研究思路和 `progress`。说明结论适用的条件，复核后更新 `reviewed` 日期。`questions/` 中的 Markdown 和网站索引由同一条生成命令更新。
 
 ## 自动扫描维护
 

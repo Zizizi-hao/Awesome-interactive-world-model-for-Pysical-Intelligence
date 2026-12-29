@@ -67,7 +67,7 @@ TEXT = {
         "back": "返回研究问题",
         "questions": "| 主题 | 研究问题 | 篇数 |",
         "other": "其他论文",
-        "table_header": "| 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |",
+        "table_header": "| 论文 | 发表 | 机构 | 交互能力 | 链接 | 研究问题与点评 |",
         "contributing": "如何贡献",
         "contribution_text": (
             "欢迎通过 Issue / PR 补充或修正条目。论文条目按分类存放在 [`data/`](data/) 目录下"
@@ -104,7 +104,7 @@ TEXT = {
         "back": "Back to research questions",
         "questions": "| Topic | Research question | Papers |",
         "other": "Other papers",
-        "table_header": "| Paper | Publication | Organization | Capabilities | Links | Summary |",
+        "table_header": "| Paper | Publication | Organization | Capabilities | Links | Research question and summary |",
         "contributing": "Contributing",
         "contribution_text": (
             "Add or correct entries through Issues or pull requests. Papers are stored by category in "
@@ -241,12 +241,18 @@ def render_paper_row(paper: dict, language: str = "zh") -> str:
     if short and title.lower().startswith(short.lower() + ":"):
         title = title[len(short) + 1:].strip()
     name = f"**{esc(short)}**: {esc(title)}" if short else f"**{esc(title)}**"
+    note = esc(localized(paper, "note", language))
+    if paper.get("question_id"):
+        key = paper["question_id"]
+        path = research_map.filename(key, language)
+        problem = esc(localized(paper, "problem", language))
+        note = f"**[{key}](../questions/{path}) · {problem}**<br>{note}"
     venue_year = render_venue(paper)
     org = esc(localized(paper, "org", language) or "—")
     return (
         f"| {name} | {venue_year} | {org} | "
         f"{render_features(paper.get('features', {}))} | "
-        f"{render_links(paper.get('links', {}), language)} | {esc(localized(paper, 'note', language))} |"
+        f"{render_links(paper.get('links', {}), language)} | {note} |"
     )
 
 
@@ -346,7 +352,7 @@ def render_readme(data: dict, language: str = "zh") -> str:
         lines.append(f"| [{localized(c, 'name', language)}](#{anchor}) | {browse[cid]} | "
                      f"{picks.get('start', '—')} | {picks.get('recent', '—')} |")
     if data.get("research"):
-        lines.extend(research_map.overview(data["research"], language, github_anchor))
+        lines.extend(research_map.overview(data["research"], language, data["papers"]))
     if any(g.get("focus") for g in reading):
         timeline = "timeline.en.svg" if language == "en" else "timeline.svg"
         lines += [

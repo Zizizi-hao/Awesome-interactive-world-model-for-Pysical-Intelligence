@@ -32,6 +32,9 @@ Thanks for contributing! This repository keeps data separate from presentation:
     closedloop: true           # Closed-loop support
     longhorizon: true          # Long-horizon consistency
   tags: [tag1, tag2]            # Optional free-form keywords
+  question_id: Q9              # Required, one of Q1 through Q10
+  problem: 仿真能否预测一次操作的成败？
+  problem_en: Can simulation predict the outcome of an individual attempt?
   note: "Chinese summary"      # Required; describe the contribution and interactivity in Chinese
   note_en: "English summary"   # Required; preserve the same facts, numbers, and qualifications
 ```
@@ -67,14 +70,17 @@ python scripts/generate_monthly_chart.py
 
 Months are taken from arXiv IDs, with the cutoff month determined by `meta.updated`. Commit both generated `assets/monthly-paper-counts*.png` files.
 
-## Reviewing papers by research question
+## Writing a research question for every paper
 
-For routine issue curation, follow the steps above. If a paper advances a cross-domain question or provides a useful counterexample, consider adding it to the [question map](questions/README.en.md). Edit YAML only. The same generator builds the bilingual Markdown in `questions/`.
+Choose the [broad question](questions/index.yaml) the paper addresses most directly and set `question_id`. Keep the paper’s application topic in `topics.yaml`. Readers can combine both filters.
 
-1. Choose a subquestion in the [index](questions/index.yaml). Topics group papers within an area, while questions span areas. Keep IDs stable for shared links. For a new guide, list its ID in `guides` and follow [Q9](questions/q9.yaml) to explain motivation, challenges and approaches.
-2. Cite a quoted `arxiv` ID once under `papers` in its primary guide. The original record needs a `short` name. Set `primary_question` to one subquestion ID and list related IDs in `secondary_questions`. Supply bilingual `problem`, `method`, `results`, `limitations` and a short timeline `milestone`. Match numbers and experimental conditions. Link `source` to a versioned PDF with a page number.
-3. Review `assessments` by subquestion. Specify scope, rationale, counterexample and open problem. List relevant annotated IDs in `evidence`. Add `counterexample_source` for a different page of a cited paper. Apply the [rating criteria](questions/README.en.md#interpreting-the-ratings) and verify independent evidence for L3 or higher. Omit an assessment pending review. Adding a paper never changes a rating automatically. Update the guide’s `reviewed` date after review.
-4. Regenerate and test. Check both languages, source pages and search filters. If removing a paper, check guide and assessment references as well.
+Write a single specific question in `problem` and `problem_en`. Identify the setting and the relationship the paper tests. For example, Q9 concerns reliability. TwinTrial asks whether a model that ranks policies correctly overall can predict the outcome of an individual attempt. Use the summary for methods, results and limits. Distinguish offline prediction from online control and simulation from hardware trials.
+
+### Optional paper notes and timelines
+
+Follow [Q9](questions/q9.yaml) to add deeper experimental notes. Reference the original paper once by quoted `arxiv` ID in the corresponding guide. Add bilingual `method`, `results`, `limitations` and a short `milestone`. Link `source` to a versioned PDF page. Use `limitation_source` for evidence on a different page. The generator reads the question and short name from the original record.
+
+For a new guide, add its ID to `guides` in the [index](questions/index.yaml) and provide bilingual motivation, challenges, approaches and `progress`. State the conditions under which the results hold and update `reviewed` after checking the evidence. The same command generates the question pages and the search index.
 
 ## Maintaining the automatic scan
 

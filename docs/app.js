@@ -39,7 +39,7 @@ const copy = {
 const initial = new URLSearchParams(location.hash.slice(1));
 let lang = initial.get("lang") === "en" ? "en" : "zh";
 let timeline = initial.has("timeline");
-let question = !timeline && isQuestion(initial.get("question")) ? initial.get("question") : "";
+let question = timeline ? "" : questionFromHash(initial.get("question"));
 let area = areas.has(initial.get("area")) ? initial.get("area") : "";
 let page = Number(initial.get("page")) || 1;
 let t = copy[lang];
@@ -108,8 +108,10 @@ function searchTerms(query) {
 
 const index = new Map(papers.map(p => {
   const topic = subjects.get(p.topic) || {};
+  const q = questionById.get(p.question_id) || {};
   const c = areas.get(p.category);
   return [p, normalize([p.title, p.short, p.org, p.org_en, p.note, p.note_en, p.venue, p.year,
+    p.problem, p.problem_en, q.name, q.name_en, q.question, q.question_en,
     p.links.arxiv, topic.name, topic.name_en, c.name, c.name_en, ...(p.tags || []),
     ...Object.values(studies.get(p.links.arxiv) || {})].join(" "))];
 }));
@@ -165,6 +167,7 @@ function renderCard(p) {
   article.append(info, heading);
   if (p.org) article.append(node("div", local(p, "org"), "org"));
   if (timeline && pick) article.append(node("p", local(pick, "guide"), "lead"));
+  if (p.problem) article.append(paperQuestion(p));
   article.append(node("p", local(p, "note")));
   const study = studies.get(p.links.arxiv);
   if (study) article.append(studyNotes(study));
@@ -203,13 +206,14 @@ function render() {
   const publication = $("venue").value;
   const matches = papers.filter(p =>
     (!timeline || featured.get(p.links.arxiv)?.focus) &&
-    (!question || matchesQuestion(studies.get(p.links.arxiv), question)) &&
+    (!question || question === "all" || p.question_id === question) &&
     (!year || String(p.year) === year) &&
     (!publication || venue(p) === publication) &&
     (!$("code").checked || p.links.code) &&
     (!$("picks").checked || featured.has(p.links.arxiv)) &&
     checks.every(key => p.features?.[key]) &&
-    terms.every(word => index.get(p).includes(word))
+    terms.every(word => questionById.has(word.toUpperCase())
+      ? p.question_id === word.toUpperCase() : index.get(p).includes(word))
   );
 
   $("categories").replaceChildren();
@@ -230,7 +234,7 @@ function render() {
   const pages = Math.max(1, Math.ceil(results.length / pageSize));
   page = Math.min(Math.max(1, Math.floor(page)), pages);
   $("count").textContent = t.count(results.length);
-  $("question").hidden = !chosen;
+  $("question").hidden = !chosen || Boolean(question);
   $("question").textContent = chosen ? local(subjects.get(chosen), "question") : "";
   $("empty").hidden = results.length > 0;
   $("papers").replaceChildren(...results.slice((page - 1) * pageSize, page * pageSize).map(renderCard));

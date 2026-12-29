@@ -16,12 +16,12 @@
 
 ## [Research questions](questions/README.en.md)
 
-Follow the evidence across 15 selected papers. Ratings apply only to the stated subquestion and conditions.
+Explore the questions behind 714 papers across ten research directions.
 
-- Understanding the World · [Q1 Representation](questions/README.en.md#q1--how-should-we-represent-the-world) · [Q2 Physics and causality](questions/README.en.md#q2--can-models-learn-physical-laws-and-causal-relationships)
-- Simulating the World · [Q3 Action effects](questions/README.en.md#q3--how-can-we-accurately-predict-the-consequences-of-actions) · **[Q4 Long-term consistency](questions/q4.en.md)** · **[Q5 Real-time simulation](questions/q5.en.md)**
-- Acting in the World · [Q6 Planning and decisions](questions/README.en.md#q6--how-can-world-models-support-planning-and-decision-making) · [Q7 Scaling up learning](questions/README.en.md#q7--how-can-we-scale-up-world-model-learning) · [Q8 Generalization](questions/README.en.md#q8--how-can-models-generalize-to-unfamiliar-environments-and-tasks)
-- Evaluating World Models · **[Q9 Reliability](questions/q9.en.md)** · [Q10 Evaluation methods](questions/README.en.md#q10--how-should-we-evaluate-world-models-rigorously)
+- Understanding the World · [Q1 Representation (95)](questions/q1.en.md) · [Q2 Physics and causality (34)](questions/q2.en.md)
+- Simulating the World · [Q3 Action effects (69)](questions/q3.en.md) · [Q4 Long-term consistency (55)](questions/q4.en.md) · [Q5 Real-time simulation (52)](questions/q5.en.md)
+- Acting in the World · [Q6 Planning and decisions (196)](questions/q6.en.md) · [Q7 Scaling up learning (45)](questions/q7.en.md) · [Q8 Generalization (57)](questions/q8.en.md)
+- Evaluating World Models · [Q9 Reliability (43)](questions/q9.en.md) · [Q10 Evaluation methods (68)](questions/q10.en.md)
 
 ## Selected papers by year
 
