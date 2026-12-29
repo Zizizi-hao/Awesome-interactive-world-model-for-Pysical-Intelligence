@@ -4,7 +4,7 @@
 
 [Back to the guide](../README.en.md) · [简体中文](driving.md)
 
-📊 **169** papers collected | Last updated: 2026-12-26
+📊 **169** papers collected | Last updated: 2026-12-29
 
 ## Browse by research question
 

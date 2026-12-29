@@ -1750,3 +1750,63 @@ papers:
     tags: ["交互记忆", "状态恢复", "视频评测", "遮挡"]
     note: "在 53 类任务的 1,947 个样例上，先检查目标是否可见、交互是否符合物理规律，再评估物体数量、外观和空间关系能否恢复。按任务内历史时长分组，GE-SIM 在通过前置检查的样例上，记忆分从最短组的 73.54 降至最长组的 56.90。各组样例不同，无法单独归因于时长。"
     note_en: "Across 53 task categories with 1,947 instances, the benchmark checks target visibility and interaction physics before scoring recovery of object counts, appearance and spatial relations. Grouping histories by duration within each task, GE-SIM scored 73.54 on the shortest histories and 56.90 on the longest among cases passing both checks. The groups contain different cases, so the effect of duration cannot be isolated."
+
+  - title: "Experience Prompting: In-context Adaptation to Object Physics in Video Models"
+    short: "Experience Prompting"
+    org: "布朗大学"
+    org_en: "Brown University"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.34022"
+      project: "https://brown-palm.github.io/experience-prompting/"
+    features: {action: true}
+    tags: ["上下文学习", "物体属性", "形变", "视频规划"]
+    note: "用物体受力的参考视频提示模型，预测不同操作方案下的形变和运动。在 Franka 真机搭桥的 16 个未见颜色测试案例中，视频计划准确率为 90.6%，执行成功率为 100%，仅用机器人数据训练时两者均为 50%。方案打平时重新采样，选定后开环执行。"
+    note_en: "Uses reference videos of physical interactions to predict deformation and motion under alternative plans. In 16 bridge-building cases with held-out colors on a real Franka arm, video plan accuracy was 90.6% and execution success was 100%, versus 50% for both with robot-only training. Ties triggered resampling before open-loop execution."
+
+  - title: "LoopSync: Kinematics-Aligned Retrieval and Zero-Leakage KV Attention for Persistent Video World Models"
+    short: "LoopSync"
+    org: "上海科技大学"
+    org_en: "ShanghaiTech University"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.35269"
+    features: {action: true, closedloop: true, longhorizon: true}
+    tags: ["视觉里程计", "回环校准", "历史检索", "注意力"]
+    note: "从生成的潜帧估计相机运动，反馈校正转向并调整历史注意力。在 WorldKV-14B 的 12 个场景上，Sticky 将回环误差从 419.8 降至 78.4 像素，DINO 相似度从 0.6289 升至 0.8731。仅校正运动时误差更低，为 27.8 像素，但外观相似度为 0.8156。"
+    note_en: "Estimates camera motion from generated latents, feeds it back to correct turns and adjusts attention to history. Across WorldKV-14B’s 12 scenes, Sticky reduced loop-closure error from 419.8 to 78.4 pixels and raised DINO similarity from 0.6289 to 0.8731. Motion correction alone reached a lower error of 27.8 pixels but a similarity of 0.8156."
+
+  - title: "WorldState: Scalable Implicit Memory for Interactive Video World Models"
+    short: "WorldState"
+    org: "北京航空航天大学 / 阶跃星辰"
+    org_en: "Beihang University / StepFun"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.34122"
+      project: "https://ieen0.github.io/World-state/"
+    features: {action: true, longhorizon: true}
+    tags: ["相机控制", "长期记忆", "场景回访", "线性注意力"]
+    note: "将记忆的擦除与写入分开，按时间段存储和检索历史状态。关闭精修模块后，在 SANA-Bench 困难相机轨迹上，相比 SANA-WM，回访 PSNR 从 14.33 升至 16.25 dB，吞吐量从每小时 25.5 段降至 23.7 段。使用预设相机轨迹。"
+    note_en: "Separates memory erasure from writing and retrieves historical states from temporal buckets. Without refinement, revisit PSNR on hard SANA-Bench camera paths rose from 14.33 dB for SANA-WM to 16.25 dB, while throughput fell from 25.5 to 23.7 videos per hour. Camera trajectories were prescribed."
+
+  - title: "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models"
+    short: "TRACER"
+    org: "南京大学 / 浙江大学 / 蚂蚁集团"
+    org_en: "Nanjing University / Zhejiang University / Ant Group"
+    year: 2026
+    venue: "arXiv"
+    category: "general"
+    links:
+      arxiv: "2612.35525"
+      project: "https://robbyant-research.github.io/TRACER/"
+      code: "https://github.com/robbyant-research/TRACER"
+    features: {action: true}
+    tags: ["量化校准", "低秩修正", "因果视频生成", "误差累积"]
+    note: "依据后续视频片段对历史键值量化误差的敏感度拟合低秩修正。在 HY-World 1.5 上用 GPTQ 做 W4A8 量化，约 14 秒视频末尾 3 秒的画质分从 65.33 升至 67.50，仍低于 BF16 的 68.44。实验关注画质保持，未验证闭环策略收益。"
+    note_en: "Fits a low-rank correction based on how sensitive later video chunks are to quantization errors in cached keys and values. For HY-World 1.5 with GPTQ W4A8 on roughly 14-second videos, the image quality score over the final 3 seconds rose from 65.33 to 67.50, below BF16 at 68.44. Tests focused on visual quality and did not measure closed-loop policy gains."

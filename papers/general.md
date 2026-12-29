@@ -4,17 +4,17 @@
 
 [返回首页](../README.md) · [English](general.en.md)
 
-📊 共收录 **122** 篇工作 ｜ 最后更新：2026-12-26
+📊 共收录 **126** 篇工作 ｜ 最后更新：2026-12-29
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
 | [游戏与多智能体](#游戏与多智能体) | 如何让玩家和多个智能体在同一世界中交互？ | 18 |
-| [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 18 |
-| [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 20 |
+| [实时生成与控制](#实时生成与控制) | 如何在低延迟下响应按键、相机运动和其他控制信号？ | 19 |
+| [长时生成与记忆](#长时生成与记忆) | 如何在长时交互中保持场景一致，记住暂时离开视野的物体？ | 22 |
 | [通用表征与学习](#通用表征与学习) | 如何学习可跨任务、跨环境复用的世界模型？ | 24 |
-| [物理与因果建模](#物理与因果建模) | 如何预测物体运动，并区分不同干预带来的物理后果？ | 16 |
+| [物理与因果建模](#物理与因果建模) | 如何预测物体运动，并区分不同干预带来的物理后果？ | 17 |
 | [评测与诊断](#评测与诊断) | 如何检验模型能否遵循动作、记住场景并保持物理一致性？ | 26 |
 
 **交互能力图例**  🎮 动作条件生成 · ⚡ 实时推理 · 🔁 闭环支持 · ⏳ 长时序一致性
@@ -48,6 +48,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **TRACER**: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models | arXiv (2026-12) | 南京大学 / 浙江大学 / 蚂蚁集团 | 🎮 | [论文](https://arxiv.org/abs/2612.35525) \| [项目](https://robbyant-research.github.io/TRACER/) \| [代码](https://github.com/robbyant-research/TRACER) | 依据后续视频片段对历史键值量化误差的敏感度拟合低秩修正。在 HY-World 1.5 上用 GPTQ 做 W4A8 量化，约 14 秒视频末尾 3 秒的画质分从 65.33 升至 67.50，仍低于 BF16 的 68.44。实验关注画质保持，未验证闭环策略收益。 |
 | **Characterizing Responsiveness in Interactive World Model Serving** | arXiv (2026-12) | 韩国科学技术院 | 🎮 ⚡ | [论文](https://arxiv.org/abs/2612.25931) | 实测 4 个交互世界模型，区分视频帧率与动作到首帧的延迟。以 LingBot-World 2.0（464×832）为例，目标是达到 16 FPS，并将有效输入到首帧可用的延迟上界控制在 1 秒内。每块潜帧数从 4 减至 2 后，所需 H100 从 4 张减至 2 张。延迟不含编码、传输和显示，未评估改变分块后的画质。 |
 | **Waypoint-2**: A Separable Causal Video World Model for Real-Time Streaming on Consumer Devices | arXiv (2026-12) | Overworld | 🎮 ⚡ | [论文](https://arxiv.org/abs/2612.08135) \| [项目](https://over.world/waypoint-2) | 每帧编码一次历史并用浅层解码器迭代去噪。单 RTX 5090 生成 720p 视频含解码达到 74.62 FPS。留出录像的鼠标与估计相机旋转相关性为 0.87，Waypoint-1.5 为 0.64。量化控制限于 4 秒录像。 |
 | **ABot-World-0.5**: Reliable Physical Intelligence via Scaling | arXiv (2026-12) | 高德 ABot-World 团队 | 🎮 ⚡ | [论文](https://arxiv.org/abs/2612.05986) \| [项目](https://amap-cvlab.github.io/ABot-World/) \| [代码](https://github.com/amap-cvlab/ABot-World) \| [演示](https://abot-world.amap.com/) | 按逐帧控制和分时段事件提示生成后续场景。Iris 搭配 LightVAE 在单张 RTX 5090 上以 1280×704 达到 21.05 FPS，原版为 15.60 FPS。稳态吞吐量不含传输和显示，物理一致性由视觉语言模型评分。 |
@@ -73,6 +74,8 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **LoopSync**: Kinematics-Aligned Retrieval and Zero-Leakage KV Attention for Persistent Video World Models | arXiv (2026-12) | 上海科技大学 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.35269) | 从生成的潜帧估计相机运动，反馈校正转向并调整历史注意力。在 WorldKV-14B 的 12 个场景上，Sticky 将回环误差从 419.8 降至 78.4 像素，DINO 相似度从 0.6289 升至 0.8731。仅校正运动时误差更低，为 27.8 像素，但外观相似度为 0.8156。 |
+| **WorldState**: Scalable Implicit Memory for Interactive Video World Models | arXiv (2026-12) | 北京航空航天大学 / 阶跃星辰 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.34122) \| [项目](https://ieen0.github.io/World-state/) | 将记忆的擦除与写入分开，按时间段存储和检索历史状态。关闭精修模块后，在 SANA-Bench 困难相机轨迹上，相比 SANA-WM，回访 PSNR 从 14.33 升至 16.25 dB，吞吐量从每小时 25.5 段降至 23.7 段。使用预设相机轨迹。 |
 | **AptMem**: What Memory Do World Models Need? | arXiv (2026-12) | 新加坡国立大学 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.13504) \| [项目](https://aswhalefall.github.io/AptMem/) \| [代码](https://github.com/Aswhalefall/AptMem) | 在冻结的 LingBot-World v2 上，为每个注意力头选择保留历史样本、学习得到的摘要或两者，保留相机回访时的场景细节。在 WBench Navigation158 上用 3 个额外随机种子复测，平均总分为 77.80，完整 KV 缓存为 77.77。另测单张 B200 生成一段 381 帧视频，峰值显存从 155.60 GiB 降至 89.32 GiB。 |
 | **World-P³**: Plan, Place, and Prompt for Entity-Consistent World Video Generation | arXiv (2026-12) | 新加坡科技研究局 IAIC / 山东大学 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.08479) | 用脚本规划主体路径，复用 LiveWorld 预测视野外的局部身体运动。重建的 LiveBench 覆盖 100 个场景、800 次回访。按 Qwen 评审，事件准确率从 37.4% 升至 73.1%，动作自然度从 78.2% 降至 72.8%。 |
 | **Nostos**: Towards Place Permanence in Interactive World Generation | arXiv (2026-12) | 阿斯顿大学 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.04759) \| [项目](https://bincver.github.io/nostos/) | 将历史视图重投影到当前视角，为冻结的 Hy-Nomas 训练选择性记忆读取器。43 条 CARLA Town07 回访轨迹的背景 PSNR 从 8.55 提高到 14.46 dB，但前景运动有所减弱。单张 H100 生成 288 帧耗时 347 秒。 |
@@ -131,6 +134,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Experience Prompting**: In-context Adaptation to Object Physics in Video Models | arXiv (2026-12) | 布朗大学 | 🎮 | [论文](https://arxiv.org/abs/2612.34022) \| [项目](https://brown-palm.github.io/experience-prompting/) | 用物体受力的参考视频提示模型，预测不同操作方案下的形变和运动。在 Franka 真机搭桥的 16 个未见颜色测试案例中，视频计划准确率为 90.6%，执行成功率为 100%，仅用机器人数据训练时两者均为 50%。方案打平时重新采样，选定后开环执行。 |
 | **A trainable world-model environment platform for embodied animal simulation** | arXiv (2026-12) | 剑桥大学 | 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.23869) | 固定运动控制器，学习环境作用力和感觉反馈并接入物理仿真。在未见介质的 60 秒闭环运动测试中，训练介质从 3 种增至 7 种后，线虫速度相对原仿真器的误差从 18.40 降至 0.76 微米/秒。力的监督来自仿真，尚难处理持续尾流等依赖历史的效应。 |
 | **PhotoKoopman-ODE**: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting | arXiv (2026-12) | 中国科学技术大学 | — | [论文](https://arxiv.org/abs/2612.08790) \| [项目](https://fateaxs.github.io/PhotoKoopman-ODE/) | 结合全局运动和局部形变，从每个场景前 80% 的观测预测后续三维运动与新视角画面。22 个场景的平均 PSNR 为 22.70 dB，ODE-GS 为 20.50 dB。可用于估计交互前的物体运动，未验证动作干预或规划收益。 |
 | **NoPeWorld**: Non-penetrating World Models | arXiv (2026-11) | 香港理工大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2611.27963) \| [项目](https://nopeworld.github.io/) \| [代码](https://github.com/yuhangdai427/NoPeWorld) | 冻结视频 DiT，从隐藏状态预测候选动作的碰撞风险并在逐块生成中修正控制；NoPeBench 六模型的穿透或障碍消失率均值由 74% 降至 16%，但 WorldPlay2 的安全意图综合分下降。 |

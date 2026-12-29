@@ -13,8 +13,10 @@ from pathlib import Path
 
 if __package__:
     from .generate_timeline import render_timeline
+    from . import research_map
 else:
     from generate_timeline import render_timeline
+    import research_map
 
 try:
     import yaml
@@ -177,6 +179,8 @@ def load_data() -> dict:
     data["papers"] = papers
     for key in ("reading", "topics"):
         data[key] = load_yaml(ROOT / data[key]) if data.get(key) else []
+    if data.get("research"):
+        data["research"] = research_map.load(ROOT / data["research"], load_yaml)
     return data
 
 
@@ -260,6 +264,8 @@ def validate_guide(data):
     papers = {paper_id(p): p for p in data["papers"]}
     if len(papers) != len(data["papers"]):
         raise ValueError("Duplicate paper ID")
+    if data.get("research"):
+        research_map.validate(data["research"], papers)
     assigned = set()
     topics = set()
     for t in data.get("topics", []):
@@ -339,6 +345,8 @@ def render_readme(data: dict, language: str = "zh") -> str:
         anchor = github_anchor(heading(c, language))
         lines.append(f"| [{localized(c, 'name', language)}](#{anchor}) | {browse[cid]} | "
                      f"{picks.get('start', '—')} | {picks.get('recent', '—')} |")
+    if data.get("research"):
+        lines.extend(research_map.overview(data["research"], language, github_anchor))
     if any(g.get("focus") for g in reading):
         timeline = "timeline.en.svg" if language == "en" else "timeline.svg"
         lines += [
@@ -423,6 +431,8 @@ def render_library(data):
         "topics": [{k: v for k, v in t.items() if k != "papers"} for t in topics],
         "reading": data.get("reading", []),
     }
+    if data.get("research"):
+        metadata["research"] = data["research"]
     rows = []
     for p in data["papers"]:
         record = {k: v for k, v in p.items() if not k.startswith("_")}
@@ -442,6 +452,11 @@ def generate_files(data):
             files[ROOT / "papers" / filename(c["id"], lang)] = render_catalogue(data, c, lang)
         timeline = "timeline.en.svg" if lang == "en" else "timeline.svg"
         files[ROOT / "docs" / timeline] = render_timeline(data, lang)
+        if data.get("research"):
+            papers = {paper_id(p): p for p in data["papers"]}
+            pages = research_map.render(data["research"], papers, lang, github_anchor,
+                                        data["meta"].get("library_url"))
+            files.update({ROOT / "questions" / name: content for name, content in pages.items()})
     files[ROOT / "docs" / "library.js"] = render_library(data)
     return files
 

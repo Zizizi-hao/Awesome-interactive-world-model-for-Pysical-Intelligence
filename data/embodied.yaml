@@ -5834,3 +5834,165 @@ papers:
     tags: ["对象中心表征", "槽注意力", "联合预测", "潜在空间规划"]
     note: "用共享编码器联合预测全局状态和各对象的槽表征。在 4 项仿真任务中，同一模型按对象槽规划的平均成功率为 93.2%，按全局表征规划为 84.1%。每项任务的槽数固定，目标图像取自训练轨迹。"
     note_en: "Uses a shared encoder to jointly predict global and object-slot representations. Across 4 simulated tasks, planning with object slots averaged 93.2% success versus 84.1% using the same model’s global representation. The slot count was fixed per task and goal images came from training trajectories."
+
+  - title: "Learning Action-Conditioned World Model through Point Trajectory Forecasting"
+    org: "德克萨斯大学阿灵顿分校"
+    org_en: "University of Texas at Arlington"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.31674"
+    features: {action: true, closedloop: true, longhorizon: true}
+    tags: ["多视角视频", "三维点轨迹", "腕部相机", "策略训练"]
+    note: "给定机器人动作，联合预测两个外部视角、腕部画面和三维点轨迹。在 DROID 留出的 256 段视频上，10 秒预测的平均 PSNR 为 24.94 dB，Uranus 为 23.63 dB。腕部画面的 LPIPS 却更高，分别为 0.247 和 0.194，快速转向时可能丢失纹理。"
+    note_en: "Given robot actions, jointly predicts two external views, wrist video and three-dimensional point trajectories. On 256 held-out DROID clips, mean PSNR over 10 seconds was 24.94 dB versus 23.63 dB for Uranus. Wrist-view LPIPS was worse at 0.247 versus 0.194, with possible texture loss during fast camera motion."
+
+  - title: "Third-Person Imitation without Paired Data via Grounded Subtasks and a Stage-Level World Model"
+    short: "SSB-WM"
+    org: "河海大学"
+    org_en: "Hohai University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.34746"
+    features: {action: true, closedloop: true}
+    tags: ["第三人称模仿", "阶段预测", "子任务验证"]
+    note: "从第三人称示范中提取子任务，预测每个阶段结束时的场景，再依据实际观测决定重试或继续。在 LIBERO-10 的 1,900 个仿真回合上，平均成功率为 37.9%，多模态大模型规划配合语言条件行为克隆为 17.1%。依赖人工设计的解析规则。"
+    note_en: "Parses third-person demonstrations into subtasks, predicts the scene at each stage boundary and checks observations to decide whether to retry or advance. On LIBERO-10 over 1,900 simulated episodes, success averaged 37.9% versus 17.1% for multimodal language model planning with language-conditioned behavior cloning. The parser relies on hand-crafted rules."
+
+  - title: "SlotWorld: A Fast Object-Centric World Model for Robot Learning"
+    short: "SlotWorld"
+    org: "纽约大学 / 清华大学"
+    org_en: "New York University / Tsinghua University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.32619"
+      project: "https://slotworld.github.io/"
+      code: "https://github.com/slotworld/slotworld"
+      demo: "https://slotworld.github.io/#play"
+    features: {action: true, realtime: true, closedloop: true, longhorizon: true}
+    tags: ["对象槽", "动作条件动力学", "实时仿真", "气垫球"]
+    note: "将动作注入对象槽，学习可用于训练策略的动力学。在 10 段真实气垫球录像上，每段开环预测 1,190 帧，平均 LPIPS 为 0.043，IWS 为 0.126。单张 RTX 5090 在单环境下含 72×128 解码每秒推演 5,569 步。漏判反弹仍会导致轨迹漂移。"
+    note_en: "Conditions object slots on actions to learn dynamics for policy training. Across 10 real air hockey recordings with 1,190 open-loop predictions each, mean LPIPS was 0.043 versus 0.126 for IWS. On one RTX 5090 with 72×128 decoding, a single environment ran at 5,569 steps per second. Missed bounces can still cause trajectory drift."
+
+  - title: "Demystifying Cross-Domain Policy Adaptation with World Models"
+    short: "DomainADEPT"
+    org: "多伦多大学 / LG 电子多伦多人工智能实验室"
+    org_en: "University of Toronto / LG Electronics, Toronto AI Lab"
+    year: 2026
+    venue: "ICLR"
+    category: "embodied"
+    links:
+      arxiv: "2612.31964"
+      project: "https://sunlighted.github.io/DomainADEPT_web/"
+      code: "https://github.com/Sunlighted/DomainADEPT"
+    features: {action: true, closedloop: true}
+    tags: ["跨域适应", "模型预测控制", "动力学集成", "仿真到现实"]
+    note: "约束候选策略偏离源策略的幅度，固定奖励和价值模型，在线适应时只更新动力学模型集成。每项任务用 20 条真机示范和 50 回合适应后，Franka 在 Threading 和 Square 上分别成功 20/20 和 18/20 次，SimDist 为 10/20 和 13/20 次。真机适应只运行一次。"
+    note_en: "Constrains the proposal policy to stay close to the source policy and freezes reward and value models, updating only the dynamics ensemble online. After 20 real demonstrations and 50 adaptation episodes per task, a Franka arm succeeded in 20/20 Threading and 18/20 Square trials, versus 10/20 and 13/20 for SimDist. Hardware adaptation used a single run."
+
+  - title: "Minimally Intrusive Distribution Regularization for End-to-End Latent World Models"
+    short: "MIGReg"
+    org: "重庆大学"
+    org_en: "Chongqing University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.32733"
+    features: {action: true, closedloop: true}
+    tags: ["潜在动力学", "表征正则化", "正交投影", "视觉规划"]
+    note: "训练时把潜在表征划分为正交子空间，沿旋转后的正交方向施加高斯分布约束，部署时移除正则项。在相同 LeWM 骨干的 4 项仿真规划任务上，3 次训练的平均成功率为 90.07%，Sub-JEPA 为 88.07%。子空间划分随任务设定。"
+    note_en: "Splits latent representations into orthogonal subspaces and regularizes projections along rotated orthogonal directions toward a Gaussian during training only. Across 4 simulated planning tasks with the same LeWM backbone and 3 training runs, mean success was 90.07% versus 88.07% for Sub-JEPA. Subspace partitions were task-specific."
+
+  - title: "Rehearsal: Scalable World Model-Based Reinforcement Learning for Embodied Intelligence"
+    short: "Rehearsal"
+    org: "原方智能 / 南京大学"
+    org_en: "Cirquar Technologies / Nanjing University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.34257"
+      project: "https://cirquar.ai/saros/"
+      code: "https://github.com/Cirquar-Tech/Rehearsal"
+    features: {action: true, closedloop: true}
+    tags: ["基于模型的强化学习", "短期推演", "多视角预测", "策略优化"]
+    note: "Saros 根据动作块预测多视角画面和机器人状态，RIMPO 用短期推演中的任务进度与执行质量优化策略。覆盖 3 种机器人、200 项真机任务，每项测试 10 次，对模仿学习策略进行后训练，平均成功率从 62.3% 升至 87.4%。该对比衡量整套后训练流程的收益。"
+    note_en: "Saros predicts multiple camera views and robot states from action chunks. RIMPO optimizes policies using progress and execution quality over short imagined rollouts. Across 3 embodiments and 200 real-world tasks with 10 trials each, mean success rose from 62.3% after imitation learning to 87.4% after post-training. This comparison measures the full post-training pipeline."
+
+  - title: "I Feel How You See: A Dynamics Model for Predicting Forces and Kinematics for High-Touch Robotic Manipulation"
+    short: "BDM"
+    org: "亚马逊机器人 / 伊利诺伊大学厄巴纳-香槟分校"
+    org_en: "Amazon Robotics / University of Illinois at Urbana-Champaign"
+    year: 2026
+    venue: "ICLR"
+    category: "embodied"
+    links:
+      arxiv: "2612.31969"
+      project: "https://bin-dynamics-model.github.io/"
+    features: {action: true}
+    tags: ["接触动力学", "力与力矩", "末端轨迹", "料箱操作"]
+    note: "根据接触前的彩色和深度图像、物体分割及拨板扫动计划，联合预测力、力矩、末端轨迹与扫后视觉特征。在 24,783 次留出作业上，轨迹 RMSE 为 0.025 米，ForceVLA 为 0.034 米，移除力和力矩预测后为 0.094 米。仅在单平台料箱作业记录上离线验证。"
+    note_en: "Uses pre-contact RGB and depth images, item masks and a planned blade sweep to predict forces, torques, end-effector motion and post-sweep visual features. Across 24,783 held-out cycles, trajectory RMSE was 0.025 m versus 0.034 m for ForceVLA and 0.094 m without force and torque prediction. Evaluation was offline on bin-stowing logs from one platform."
+
+  - title: "CadenceKV: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading"
+    short: "CadenceKV"
+    org: "德克萨斯大学阿灵顿分校"
+    org_en: "University of Texas at Arlington"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.31771"
+    features: {action: true, closedloop: true, longhorizon: true}
+    tags: ["缓存卸载", "异步预取", "长时生成", "机器人仿真"]
+    note: "预测视频世界模型各层将访问的历史键值，提前从主存取回。在单张 H100 上用 MiniWorld 推演 34 秒，相比 47 个历史潜帧的长窗口，每块延迟从 268.85 降至 141.40 毫秒，后 17 秒的 LPIPS 从 0.3231 降至 0.3136。主存占用仍随时长增长。"
+    note_en: "Predicts which cached keys and values each layer of a video world model will need and prefetches them from host memory. On a single H100, 34-second MiniWorld rollouts with a 47-latent history window took 268.85 ms per chunk, compared with 141.40 ms for CadenceKV. LPIPS over the last 17 seconds fell from 0.3231 to 0.3136. Host memory use still grows with duration."
+
+  - title: "Tactile World Models for Robotic Grasping and Manipulation"
+    org: "埃因霍温理工大学 RoboTac 实验室 / 宝马集团人工智能与创新中心"
+    org_en: "RoboTac Lab, Eindhoven University of Technology / BMW Group Center of AI and Invention"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.32297"
+    features: {}
+    tags: ["触觉世界模型", "接触预测", "评测", "综述"]
+    note: "按实验实际改变的因素梳理触觉预测对操作的贡献。27 篇研究包含 36 组对照。在 26 组真机对照中，只有 8 组直接考察预测路径、预测时域或接触相关目标。现有证据尚难判断在同等资源下能否胜过单独优化的触觉反馈控制。"
+    note_en: "Reviews how tactile prediction contributes to manipulation by identifying what each experiment changes. Across 27 studies and 36 comparison groups, 26 used hardware outcomes and only 8 of those tested specific predictive pathways, horizons or contact-dependent objectives. The evidence leaves open whether forecasting beats separately optimized tactile feedback at matched resources."
+
+  - title: "REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation"
+    short: "REARVIEW"
+    org: "南开大学 / 北京人形机器人创新中心 / 天津大学"
+    org_en: "Nankai University / Beijing Innovation Center of Humanoid Robotics / Tianjin University"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.35153"
+      project: "https://theia0001.github.io/rearview/"
+    features: {closedloop: true}
+    tags: ["人形机器人", "关键帧预测", "记忆槽", "全身操作"]
+    note: "从预测的未来画面中选取关键时刻，结合历史记忆生成全身动作。天工人形机器人在 5 项任务上各测试 12 次，平均阶段完成分为 82.1%，MemoryVLA 为 57.8%。各任务单独训练，煮饭开盖失败时该阶段记零分，可由人代开后继续评分。"
+    note_en: "Selects a key moment from predicted future frames and combines it with memory to generate whole-body actions. On a Tien Kung humanoid across 5 tasks with 12 trials each, the mean stage-completion score was 82.1% versus 57.8% for MemoryVLA. Policies were trained per task. Failed rice-cooker lid opening scored zero for that stage and an operator could open it for subsequent scoring."
+
+  - title: "DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision"
+    short: "DR-JEPA"
+    org: "北京航空航天大学 / SynapX"
+    org_en: "Beihang University / SynapX"
+    year: 2026
+    venue: "arXiv"
+    category: "embodied"
+    links:
+      arxiv: "2612.35193"
+      code: "https://anonymous.4open.science/r/DR-JEPA"
+    features: {action: true, closedloop: true}
+    tags: ["航位推算", "视觉缺失", "潜在状态估计", "动作历史"]
+    note: "视觉中断时，从上次校正的潜在状态和已执行动作推算当前状态，新图像到达后再校正。在 LIBERO 的 40 项仿真任务上，每 5 步获取一帧时平均成功率为 85.6%，每 50 步一帧时为 75.7%。仅验证了单相机仿真。"
+    note_en: "When vision drops out, estimates the current latent state from the last corrected state and executed actions, then corrects it as new images arrive. Across 40 simulated LIBERO tasks, an image every 5 steps yielded 85.6% mean success, while one every 50 steps yielded 75.7%. Tests used a single simulated camera."

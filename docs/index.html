@@ -8,6 +8,7 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="library.js"></script>
+  <script defer src="questions.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -16,6 +17,7 @@
       <a class="logo" href="./index.html"><img src="mark.svg" alt="" width="33" height="36">World Models</a>
       <nav>
         <button id="library" data-text="library"></button>
+        <button id="research" data-text="research"></button>
         <button id="milestones" data-text="timeline"></button>
       </nav>
       <button id="language" class="pill"></button>
@@ -44,6 +46,7 @@
         <p data-text="timelineNote"></p>
         <div class="scroll"><img id="timeline"></div>
       </section>
+      <section id="map" hidden></section>
       <div id="categories"></div>
       <div class="layout">
         <aside>

@@ -4,20 +4,20 @@
 
 [返回首页](../README.md) · [English](embodied.en.md)
 
-📊 共收录 **408** 篇工作 ｜ 最后更新：2026-12-26
+📊 共收录 **419** 篇工作 ｜ 最后更新：2026-12-29
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
-| [世界动作模型](#世界动作模型) | 如何让机器人在生成动作时利用对未来的预测？ | 72 |
-| [具身仿真与视频预测](#具身仿真与视频预测) | 如何根据动作或指令生成机器人接下来会看到的画面？ | 57 |
+| [世界动作模型](#世界动作模型) | 如何让机器人在生成动作时利用对未来的预测？ | 73 |
+| [具身仿真与视频预测](#具身仿真与视频预测) | 如何根据动作或指令生成机器人接下来会看到的画面？ | 59 |
 | [预测控制与规划](#预测控制与规划) | 如何比较候选动作的后果，并根据执行反馈调整计划？ | 65 |
-| [潜在动力学与表征](#潜在动力学与表征) | 哪些状态表征能保留动作对环境的影响？ | 54 |
-| [策略学习与迁移](#策略学习与迁移) | 如何用模拟经验或跨本体数据训练机器人策略？ | 50 |
-| [接触与物理交互](#接触与物理交互) | 如何预测接触力、物体运动和形变来改善操作？ | 42 |
+| [潜在动力学与表征](#潜在动力学与表征) | 哪些状态表征能保留动作对环境的影响？ | 57 |
+| [策略学习与迁移](#策略学习与迁移) | 如何用模拟经验或跨本体数据训练机器人策略？ | 53 |
+| [接触与物理交互](#接触与物理交互) | 如何预测接触力、物体运动和形变来改善操作？ | 43 |
 | [导航与移动](#导航与移动) | 如何利用预测的观测结果规划地面路线或飞行航迹？ | 28 |
-| [评测与综述](#评测与综述) | 如何判断模型的预测能否支持可靠的机器人决策？ | 40 |
+| [评测与综述](#评测与综述) | 如何判断模型的预测能否支持可靠的机器人决策？ | 41 |
 
 **交互能力图例**  🎮 动作条件生成 · ⚡ 实时推理 · 🔁 闭环支持 · ⏳ 长时序一致性
 
@@ -25,6 +25,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **REARVIEW**: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation | arXiv (2026-12) | 南开大学 / 北京人形机器人创新中心 / 天津大学 | 🔁 | [论文](https://arxiv.org/abs/2612.35153) \| [项目](https://theia0001.github.io/rearview/) | 从预测的未来画面中选取关键时刻，结合历史记忆生成全身动作。天工人形机器人在 5 项任务上各测试 12 次，平均阶段完成分为 82.1%，MemoryVLA 为 57.8%。各任务单独训练，煮饭开盖失败时该阶段记零分，可由人代开后继续评分。 |
 | **Solis**: Streaming Unified World Models for Robotic Interaction | arXiv (2026-12) | 西安交通大学 / 加州大学伯克利分校 / 中国科学院自动化研究所 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.30630) \| [项目](https://solis-robotics.github.io/) \| [代码](https://github.com/solis-robotics/Solis) | 联合生成动作、未来画面和任务进度，用新观测修正尚未执行的动作块。在双臂真机的 5 项任务中，每项测试 30 次，平均成功率为 74.0%，π0.5 为 61.3%。在 LIBERO 上给定已执行动作预测未来 16 帧时，画面 PSNR 从首段的 35.7 dB 降至末段的 32.3 dB。 |
 | **HWM-0**: HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling | arXiv (2026-12) | 地平线世界模型团队 | 🔁 | [论文](https://arxiv.org/abs/2612.24933) \| [项目](https://horizonrobotics.github.io/HWM/) | 联合学习指令理解、视频预测和机器人动作，让动作分支读取视频模型预测的动态特征。RoboDojo 仿真中，平均终局成功率为 40.89%，Era0 为 38.58%。另在 3 项真机灵巧操作中，每项用 3–6 小时遥操作示范微调，平均成功率为 65%，其中安装灯泡仅为 30%。 |
 | **I-WAM**: Data-Efficient In-Context Learning from Human Videos with Supervised Interaction Tokens | arXiv (2026-12) | 澳门大学 / 香港大学 / 香港科技大学（广州） / 帝国理工学院 / 湖南大学 / 复旦大学 / 南方科技大学 / 香港理工大学 / 广东省人工智能与数字经济实验室（深圳） | 🔁 | [论文](https://arxiv.org/abs/2612.21000) \| [项目](https://primorlee.github.io/I-WAM/) \| [代码](https://github.com/primorLee/I-WAM) | 从单段人类示范中提取交互区域、状态和相对位置，引导视频世界模型预测机器人运动。部署时根据新观测输出动作，无需生成未来画面。经相同的平台适配训练后，加入交互监督使单臂实机在 10 项未见任务上的平均成功率从 34.8% 升至 57.4%。训练仍依赖人机配对视频。 |
@@ -104,6 +105,8 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **CadenceKV**: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading | arXiv (2026-12) | 德克萨斯大学阿灵顿分校 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.31771) | 预测视频世界模型各层将访问的历史键值，提前从主存取回。在单张 H100 上用 MiniWorld 推演 34 秒，相比 47 个历史潜帧的长窗口，每块延迟从 268.85 降至 141.40 毫秒，后 17 秒的 LPIPS 从 0.3231 降至 0.3136。主存占用仍随时长增长。 |
+| **Learning Action-Conditioned World Model through Point Trajectory Forecasting** | arXiv (2026-12) | 德克萨斯大学阿灵顿分校 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.31674) | 给定机器人动作，联合预测两个外部视角、腕部画面和三维点轨迹。在 DROID 留出的 256 段视频上，10 秒预测的平均 PSNR 为 24.94 dB，Uranus 为 23.63 dB。腕部画面的 LPIPS 却更高，分别为 0.247 和 0.194，快速转向时可能丢失纹理。 |
 | **IAP**: Imitative Autonomous Play for Robotic World Model Data Collection | arXiv (2026-12) | 伊利诺伊大学厄巴纳-香槟分校 / 斯坦福大学 / XDOF | 🎮 | [论文](https://arxiv.org/abs/2612.29261) \| [项目](https://ajzhai.github.io/imitative-auto-play/) \| [代码](https://github.com/ajzhai/imitative-auto-play) | 用模仿人类探索行为的机器人收集数据，训练动作条件预测模型。在真机搅拌任务上，把 2 小时遥操作数据换成 1 小时遥操作和 1 小时自主探索数据，策略轨迹的预测 FVD 从 369.08 降至 338.23。规划收益因任务而异，仿真移瓶时混合数据组落后于等时长的纯人工组。 |
 | **Pelican-Sim 2.0**: A Unified World Model Simulator for Open-World Embodied Interaction | arXiv (2026-12) | 北京人形机器人创新中心（X-Humanoid）WFM 系统组 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2612.28983) \| [项目](https://zoushilong1024.github.io/Pelican-Sim2.0/) | 分别建模底盘运动和局部操作，检索早期关键帧以恢复场景细节。在 WorldOracle 的 AgiBot G2 完整轨迹评测中，Long 赛道的单视角综合分为 69.74，GE-Sim 2.0 为 62.57。Policy 赛道回放预先记录的动作，未验证策略根据生成观测重新决策。 |
 | **RoboForcing**: Streaming Action-Conditioned World Models across Embodiments | arXiv (2026-12) | Riemann Dynamics / NTU / 上海交通大学 / 中国科学技术大学 / 香港中文大学 / 清华大学 | 🎮 | [论文](https://arxiv.org/abs/2612.28590) \| [项目](https://unia0735.github.io/roboforcing/) \| [代码](https://github.com/UNIA0735/roboforcing-code) | 用手部和夹爪的二维关键点轨迹控制分块视频生成。在 99 个留出样例上，4 步蒸馏模型相对 40 步因果教师的逐例全帧 PSNR 增益中位数为 0.45 dB，其中 63 个样例改善。每段预测 80 帧，24 FPS 是视频采样率，未报告实测生成吞吐量。 |
@@ -240,6 +243,9 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **DR-JEPA**: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision | arXiv (2026-12) | 北京航空航天大学 / SynapX | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.35193) \| [代码](https://anonymous.4open.science/r/DR-JEPA) | 视觉中断时，从上次校正的潜在状态和已执行动作推算当前状态，新图像到达后再校正。在 LIBERO 的 40 项仿真任务上，每 5 步获取一帧时平均成功率为 85.6%，每 50 步一帧时为 75.7%。仅验证了单相机仿真。 |
+| **MIGReg**: Minimally Intrusive Distribution Regularization for End-to-End Latent World Models | arXiv (2026-12) | 重庆大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.32733) | 训练时把潜在表征划分为正交子空间，沿旋转后的正交方向施加高斯分布约束，部署时移除正则项。在相同 LeWM 骨干的 4 项仿真规划任务上，3 次训练的平均成功率为 90.07%，Sub-JEPA 为 88.07%。子空间划分随任务设定。 |
+| **SlotWorld**: A Fast Object-Centric World Model for Robot Learning | arXiv (2026-12) | 纽约大学 / 清华大学 | 🎮 ⚡ 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.32619) \| [项目](https://slotworld.github.io/) \| [代码](https://github.com/slotworld/slotworld) \| [演示](https://slotworld.github.io/#play) | 将动作注入对象槽，学习可用于训练策略的动力学。在 10 段真实气垫球录像上，每段开环预测 1,190 帧，平均 LPIPS 为 0.043，IWS 为 0.126。单张 RTX 5090 在单环境下含 72×128 解码每秒推演 5,569 步。漏判反弹仍会导致轨迹漂移。 |
 | **Res-JEPA**: Residual Prediction for Latent World Modeling | arXiv (2026-12) | 南方科技大学 / 南洋理工大学 / 新加坡管理大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.30832) | 根据动作预测潜在状态的增量，用动作反推和物理状态变化监督预测结果。在 4 项仿真任务上，残差预测与直接预测的平均规划成功率分别为 92.20% 和 82.60%。去掉针对预测增量的两项辅助监督后，两者仅差 0.20 个百分点。 |
 | **PhyState**: From RGB to Physics-Grounded 4D Latent World Models | arXiv (2026-12) | Stability AI / 伊利诺伊大学厄巴纳-香槟分校 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.28870) \| [项目](https://phystate.github.io/) \| [代码](https://github.com/yuqunw/PhyState) | 从单帧 RGB 和候选夹爪轨迹预测物体三维点运动，用于真机摆绳时反复观测和规划。在筛选后的 PointWorld-DROID 上预测 10 帧，整体点误差与使用 RGB-D 的 PointWorld-L 同为 1.30 厘米，但运动点误差较大（1.91 对 1.71 厘米）。 |
 | **DeWM**: Decoupled Latent Dynamics for Reconstruction-Free World Models | arXiv (2026-12) | 中山大学 / 香港中文大学（深圳） / 西安电子科技大学广州研究院 / Sunnymist World | 🎮 | [论文](https://arxiv.org/abs/2612.28582) | 分别预测任务进展和局部空间细节，前者更重视演化过程，后者更重视预测终点。使用相同的交叉熵规划器时，7 项仿真任务的平均成功率为 76.05%，Sub-JEPA 为 71.71%。在 Push-T 上互换两支的训练目标权重后，成功率从 93.67% 降至 45.67%。未验证真机控制。 |
@@ -301,6 +307,9 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **SSB-WM**: Third-Person Imitation without Paired Data via Grounded Subtasks and a Stage-Level World Model | arXiv (2026-12) | 河海大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.34746) | 从第三人称示范中提取子任务，预测每个阶段结束时的场景，再依据实际观测决定重试或继续。在 LIBERO-10 的 1,900 个仿真回合上，平均成功率为 37.9%，多模态大模型规划配合语言条件行为克隆为 17.1%。依赖人工设计的解析规则。 |
+| **Rehearsal**: Scalable World Model-Based Reinforcement Learning for Embodied Intelligence | arXiv (2026-12) | 原方智能 / 南京大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.34257) \| [项目](https://cirquar.ai/saros/) \| [代码](https://github.com/Cirquar-Tech/Rehearsal) | Saros 根据动作块预测多视角画面和机器人状态，RIMPO 用短期推演中的任务进度与执行质量优化策略。覆盖 3 种机器人、200 项真机任务，每项测试 10 次，对模仿学习策略进行后训练，平均成功率从 62.3% 升至 87.4%。该对比衡量整套后训练流程的收益。 |
+| **DomainADEPT**: Demystifying Cross-Domain Policy Adaptation with World Models | ICLR (2026-12) | 多伦多大学 / LG 电子多伦多人工智能实验室 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.31964) \| [项目](https://sunlighted.github.io/DomainADEPT_web/) \| [代码](https://github.com/Sunlighted/DomainADEPT) | 约束候选策略偏离源策略的幅度，固定奖励和价值模型，在线适应时只更新动力学模型集成。每项任务用 20 条真机示范和 50 回合适应后，Franka 在 Threading 和 Square 上分别成功 20/20 和 18/20 次，SimDist 为 10/20 和 13/20 次。真机适应只运行一次。 |
 | **DiPA-WM**: Diffusion Policy Adaptation with Continual World Modeling | arXiv (2026-12) | 加州大学戴维斯分校 / 丰田研究院 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.29789) | 第二阶段冻结上下文编码器，用当前策略采集的数据持续更新动作条件动力学，再用模型生成的轨迹训练扩散策略。相较于冻结世界模型的 DiWA，FrankaKitchen Complete 成功率从 71% 升至 85%，CARLA 驾驶得分从 0.62 升至 0.86。仅在仿真中验证。 |
 | **STAGE-WAM**: Hierarchical Generative Replay for Continual Robot Learning with World Action Models | arXiv (2026-12) | 穆罕默德·本·扎耶德人工智能大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.29539) \| [项目](https://youssef-ghallab.github.io/STAGE-WAM/) \| [代码](https://github.com/Youssef-Ghallab/STAGE-WAM) | 沿用 Cosmos Policy 架构，从不同任务阶段生成短轨迹回放，并优先重采样师生策略动作分歧大的阶段。LIBERO-Long 学完第 4 个新任务后，旧任务平均成功率为 70.4%，同等预算下整段回放的 REGEN† 为 8.9%。主实验仅用一个评测种子。 |
 | **PianoDream**: Sample-Efficient Dexterous Piano Playing through Differentiable World Models | arXiv (2026-12) | 清华大学 / Manifold AI | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.28310) | 用与曲谱无关的可微世界模型预测手指和琴键的短期运动，通过预测奖励的梯度训练双手策略。预训练步数同为 3,072,000 步时，在 10 首留出曲目上的零样本平均逐帧 F1 为 0.516，DroQ 为 0.270。仅在 RoboPianist 仿真中验证，依赖模拟器提供的物理状态。 |
@@ -358,6 +367,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **BDM**: I Feel How You See: A Dynamics Model for Predicting Forces and Kinematics for High-Touch Robotic Manipulation | ICLR (2026-12) | 亚马逊机器人 / 伊利诺伊大学厄巴纳-香槟分校 | 🎮 | [论文](https://arxiv.org/abs/2612.31969) \| [项目](https://bin-dynamics-model.github.io/) | 根据接触前的彩色和深度图像、物体分割及拨板扫动计划，联合预测力、力矩、末端轨迹与扫后视觉特征。在 24,783 次留出作业上，轨迹 RMSE 为 0.025 米，ForceVLA 为 0.034 米，移除力和力矩预测后为 0.094 米。仅在单平台料箱作业记录上离线验证。 |
 | **ForceWorld**: A Force World Simulator with Visual and Force Feedback | ICLR (2026-12) | Current Robotics / 华东师范大学 / 上海大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.30334) \| [项目](https://forceworldsimulator.github.io/) | 根据动作联合预测视频和关节外力矩，把两种反馈送回策略重新规划。12 组策略与任务组合在模型和真机上各测试 20 次，两者成功率的 Pearson 相关系数为 0.956。仅验证了一款双臂平台，力矩标签由电机电流估算。 |
 | **HMH**: Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos | arXiv (2026-12) | 上海交通大学 / 摩尔线程 / 香港大学 / 地瓜机器人 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.23185) \| [项目](https://swjthedad.github.io/hmh/) | 将第三人称视频转为人形机器人的参考动作，通过可微世界模型预测物体运动与接触，训练残差控制器。在搬箱和拖地的 12 条固定参考轨迹上，每组进行 768 次 MuJoCo 测试，稳定化方案的跟踪成功率为 65.9%，基础世界模型控制器为 44.3%。两组训练预算不同，尚未验证真机。 |
 | **CoMo-WM**: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation | arXiv (2026-12) | Astroup Lab / 中国科学院大学 / 山东大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.14830) \| [代码](https://github.com/AstroUpLab/CoMo-WM) | 结合动量守恒与学习到的接触冲量，预测机械臂动作引起的基座反冲与目标运动。在 CALIPSO 全 CAD 仿真的 60 次分布外试验中，闭环控制器捕获成功率为 23.3%，去除基座与机械臂耦合后为 11.7%，已知真实惯性参数的控制器为 48.3%。尚无实机验证。 |
@@ -442,6 +452,7 @@
 
 | 论文 | 发表 | 机构 | 交互能力 | 链接 | 一句话点评 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| **Tactile World Models for Robotic Grasping and Manipulation** | arXiv (2026-12) | 埃因霍温理工大学 RoboTac 实验室 / 宝马集团人工智能与创新中心 | — | [论文](https://arxiv.org/abs/2612.32297) | 按实验实际改变的因素梳理触觉预测对操作的贡献。27 篇研究包含 36 组对照。在 26 组真机对照中，只有 8 组直接考察预测路径、预测时域或接触相关目标。现有证据尚难判断在同等资源下能否胜过单独优化的触觉反馈控制。 |
 | **ToyBlocks**: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation | arXiv (2026-12) | 艾伦人工智能研究所 / 纽伦堡工业大学 / 斯坦福大学 / 加州大学圣迭戈分校 / 宾夕法尼亚大学 / 布朗大学 / 韩国科学技术院 / 新加坡国立大学 / 华盛顿大学 / 柏林工业大学 / 多伦多大学 | 🎮 | [论文](https://arxiv.org/abs/2612.27334) \| [项目](https://allenai.github.io/ToyBlocks/) \| [代码](https://github.com/allenai/ToyBlocks) | 从相同首帧和动作序列出发，用仿真真值检验世界模型能否预测积木操作的结果。在留出区域的 4 项任务中，Wan 2.2 对完整轨迹的平均成败判定准确率为 87%，LeWM 为 52%。加入该区域的 Wan 生成轨迹后，ManiFlow 在 3 项任务上的平均成功率从 19.3% 升至 74.0%。只用一个训练种子，评测起点包含在生成数据中。 |
 | **TwinTrial**: Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators | arXiv (2026-12) | 浙江大学 / 蚂蚁集团 / 上海交通大学 / 南京大学 / 香港大学 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.26425) | 将 419 次 Franka 真机试验与从相同初始画面开始的 30 秒闭环模拟逐次配对，策略根据生成画面选择下一步动作。Ego-100k 正确排出了 3 个策略的总体名次，但逐次成败判定与真机仅有 52.3% 一致。同一摆放下重复真机试验的一致率为 71.4%。评测限于单一机器人平台。 |
 | **RoboExam**: A Shared-Task Benchmark for Robotic Components and Systems | arXiv (2026-12) | 北京大学 / 电子科技大学 / 南洋理工大学 / 香港大学 / 中国人民大学 / 北京人形机器人创新中心 | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.15228) \| [项目](https://roboquiz.github.io/) \| [代码](https://github.com/roboquiz/roboquiz) | 在 24 项双臂任务上评测动作条件视频预测，并检验预测能否帮助智能体修改计划。在 600 个配对仿真案例中，混合智能体禁用与启用 LingBot-VA 预测工具时的闭环任务成功率分别为 30.33% 和 31.67%，差异不显著（p=0.488）。 |

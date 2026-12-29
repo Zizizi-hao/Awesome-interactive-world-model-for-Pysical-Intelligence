@@ -6,13 +6,22 @@
 
 > Interactive world models for autonomous driving and embodied AI
 
-📊 **699** papers collected | Last updated: 2026-12-26 · **[Search the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en)**
+📊 **714** papers collected | Last updated: 2026-12-29 · **[Search the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en)**
 
 | Reading guide | Full catalogue | Start here | Recent pick |
 | :--- | :--- | :--- | :--- |
 | [Autonomous Driving](#autonomous-driving) | [Browse all 169 papers](papers/driving.en.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
-| [Embodied AI](#embodied-ai) | [Browse all 408 papers](papers/embodied.en.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
-| [General / Game](#general--game) | [Browse all 122 papers](papers/general.en.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
+| [Embodied AI](#embodied-ai) | [Browse all 419 papers](papers/embodied.en.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
+| [General / Game](#general--game) | [Browse all 126 papers](papers/general.en.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
+
+## [Research questions](questions/README.en.md)
+
+Follow the evidence across 15 selected papers. Ratings apply only to the stated subquestion and conditions.
+
+- Understanding the World · [Q1 Representation](questions/README.en.md#q1--how-should-we-represent-the-world) · [Q2 Physics and causality](questions/README.en.md#q2--can-models-learn-physical-laws-and-causal-relationships)
+- Simulating the World · [Q3 Action effects](questions/README.en.md#q3--how-can-we-accurately-predict-the-consequences-of-actions) · **[Q4 Long-term consistency](questions/q4.en.md)** · **[Q5 Real-time simulation](questions/q5.en.md)**
+- Acting in the World · [Q6 Planning and decisions](questions/README.en.md#q6--how-can-world-models-support-planning-and-decision-making) · [Q7 Scaling up learning](questions/README.en.md#q7--how-can-we-scale-up-world-model-learning) · [Q8 Generalization](questions/README.en.md#q8--how-can-models-generalize-to-unfamiliar-environments-and-tasks)
+- Evaluating World Models · **[Q9 Reliability](questions/q9.en.md)** · [Q10 Evaluation methods](questions/README.en.md#q10--how-should-we-evaluate-world-models-rigorously)
 
 ## Selected papers by year
 
@@ -64,7 +73,7 @@ World models learn dynamic representations of their environments to predict and 
 - **[CheckVLA](https://arxiv.org/abs/2607.26789)** (2026) · Compare predicted and observed states to decide when to revise pending commands.
 - **[LinearEWM](https://arxiv.org/abs/2612.10559)** (2026) · Predict three camera views from dual-arm actions and feed the observations back into policy training.
 
-**[Browse all 408 papers](papers/embodied.en.md)** · [World-action models](papers/embodied.en.md#world-action-models) · [Embodied simulation and video prediction](papers/embodied.en.md#embodied-simulation-and-video-prediction) · [Predictive control and planning](papers/embodied.en.md#predictive-control-and-planning) · [Latent dynamics and representations](papers/embodied.en.md#latent-dynamics-and-representations) · [Policy learning and transfer](papers/embodied.en.md#policy-learning-and-transfer) · [Contact and physical interaction](papers/embodied.en.md#contact-and-physical-interaction) · [Navigation and locomotion](papers/embodied.en.md#navigation-and-locomotion) · [Evaluation and surveys](papers/embodied.en.md#evaluation-and-surveys)
+**[Browse all 419 papers](papers/embodied.en.md)** · [World-action models](papers/embodied.en.md#world-action-models) · [Embodied simulation and video prediction](papers/embodied.en.md#embodied-simulation-and-video-prediction) · [Predictive control and planning](papers/embodied.en.md#predictive-control-and-planning) · [Latent dynamics and representations](papers/embodied.en.md#latent-dynamics-and-representations) · [Policy learning and transfer](papers/embodied.en.md#policy-learning-and-transfer) · [Contact and physical interaction](papers/embodied.en.md#contact-and-physical-interaction) · [Navigation and locomotion](papers/embodied.en.md#navigation-and-locomotion) · [Evaluation and surveys](papers/embodied.en.md#evaluation-and-surveys)
 
 ## General / Game
 
@@ -76,7 +85,7 @@ World models learn dynamic representations of their environments to predict and 
 - **[Beyond Pixels](https://arxiv.org/abs/2612.07837)** (2026) · With game state prediction separated from rendering, can a policy trained on predicted states touch the ball within 3 seconds in RocketSim?
 - **[Waypoint-2](https://arxiv.org/abs/2612.08135)** (2026) · Separate history encoding from frame denoising and compare throughput with mouse responsiveness.
 
-**[Browse all 122 papers](papers/general.en.md)** · [Games and multi-agent interaction](papers/general.en.md#games-and-multi-agent-interaction) · [Real-time generation and control](papers/general.en.md#real-time-generation-and-control) · [Long rollouts and memory](papers/general.en.md#long-rollouts-and-memory) · [General representations and learning](papers/general.en.md#general-representations-and-learning) · [Physics and causality](papers/general.en.md#physics-and-causality) · [Evaluation and diagnostics](papers/general.en.md#evaluation-and-diagnostics)
+**[Browse all 126 papers](papers/general.en.md)** · [Games and multi-agent interaction](papers/general.en.md#games-and-multi-agent-interaction) · [Real-time generation and control](papers/general.en.md#real-time-generation-and-control) · [Long rollouts and memory](papers/general.en.md#long-rollouts-and-memory) · [General representations and learning](papers/general.en.md#general-representations-and-learning) · [Physics and causality](papers/general.en.md#physics-and-causality) · [Evaluation and diagnostics](papers/general.en.md#evaluation-and-diagnostics)
 
 ## Offline search
 

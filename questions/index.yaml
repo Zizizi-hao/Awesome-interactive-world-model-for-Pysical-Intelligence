@@ -1,0 +1,250 @@
+guides: [Q4, Q5, Q9]
+groups:
+- name: 理解世界
+  name_en: Understanding the World
+  questions:
+  - id: Q1
+    name: 世界表征
+    name_en: Representation
+    question: 世界应该如何被表征？
+    question_en: How should we represent the world?
+    subquestions:
+    - id: Q1.1
+      question: 像素、几何和隐状态分别保留了哪些与行动有关的信息？
+      question_en: Which action-relevant details survive in pixels, geometry or latent states?
+    - id: Q1.2
+      question: 怎样把图像、语言、触觉和本体感觉对齐到同一个状态？
+      question_en: How can vision, language, touch and proprioception describe the same state?
+    - id: Q1.3
+      question: 如何从连续观测中分离物体、属性与物体间的关系？
+      question_en: How can observations be decomposed into objects, attributes and relations?
+    - id: Q1.4
+      question: 能否从局部观测推断看不见但影响下一步的状态？
+      question_en: Can partial observations reveal hidden state that matters for the next step?
+    - id: Q1.5
+      question: 如何选择空间和时间粒度，兼顾精细动作与任务进度？
+      question_en: Which spatial and temporal scales capture both fine motion and task progress?
+  - id: Q2
+    name: 物理与因果
+    name_en: Physics and causality
+    question: 模型能否学习物理规律与因果关系？
+    question_en: Can models learn physical laws and causal relationships?
+    subquestions:
+    - id: Q2.1
+      question: 模型能否遵守碰撞、重力和守恒等物理约束？
+      question_en: Do predictions respect collisions, gravity and conservation laws?
+    - id: Q2.2
+      question: 怎样从交互推断质量、摩擦力和材料属性？
+      question_en: Can interaction reveal mass, friction and material properties?
+    - id: Q2.3
+      question: 如何区分动作的因果效应与场景中的虚假相关？
+      question_en: How can we separate causal effects of actions from spurious correlations?
+    - id: Q2.4
+      question: 只改变一个物理条件时，模型能否推断反事实结果？
+      question_en: Can a model predict what would change if only one physical condition differed?
+    - id: Q2.5
+      question: 学到的规律能否组合起来解释多物体的连锁反应？
+      question_en: Can learned rules compose to explain chain reactions among objects?
+- name: 模拟世界
+  name_en: Simulating the World
+  questions:
+  - id: Q3
+    name: 动作后果
+    name_en: Action effects
+    question: 如何准确预测动作产生的后果？
+    question_en: How can we accurately predict the consequences of actions?
+    subquestions:
+    - id: Q3.1
+      question: 如何将指令、轨迹或控制信号映射到环境变化？
+      question_en: How do commands, trajectories or control signals translate into environmental changes?
+    - id: Q3.2
+      question: 细微的动作差异能否带来正确的局部响应？
+      question_en: Do small action differences produce the right local responses?
+    - id: Q3.3
+      question: 如何捕捉接触瞬间和动作生效前的时延？
+      question_en: How can a model capture contact events and delayed action effects?
+    - id: Q3.4
+      question: 其他智能体会如何回应自车或机器人的动作？
+      question_en: How do other agents respond to a vehicle or robot taking action?
+    - id: Q3.5
+      question: 同一动作可能产生多种结果时，如何覆盖合理的未来？
+      question_en: How can prediction cover plausible outcomes of the same action?
+  - id: Q4
+    name: 长期一致性
+    name_en: Long-term consistency
+    question: 如何维持持续存在且一致的世界？
+    question_en: How can a simulated world stay persistent and consistent?
+    subquestions:
+    - id: Q4.1
+      question: 如何抑制自回归推演中的误差累积？
+      question_en: How can we curb error accumulation in autoregressive rollouts?
+    - id: Q4.2
+      question: 物体被遮挡后再出现时，身份与状态能否保持一致？
+      question_en: Do objects retain identity and state across occlusions?
+    - id: Q4.3
+      question: 换个视角回到同一地点，空间布局能否保持一致？
+      question_en: Does the layout survive revisiting a place from a new viewpoint?
+    - id: Q4.4
+      question: 交互造成的世界变化能否持续保留？
+      question_en: Do changes caused by interaction persist?
+    - id: Q4.5
+      question: 长程推演中怎样写入、更新和检索相关记忆？
+      question_en: How can a model write, update and retrieve relevant memories over long rollouts?
+  - id: Q5
+    name: 实时与效率
+    name_en: Real-time simulation
+    question: 如何高效、实时地模拟世界？
+    question_en: How can we simulate the world efficiently in real time?
+    subquestions:
+    - id: Q5.1
+      question: 如何提高潜在空间中动力学推演的吞吐量？
+      question_en: How can we increase throughput when rolling out latent dynamics?
+    - id: Q5.2
+      question: 高保真视频能否以交互所需的帧率生成？
+      question_en: Can high-fidelity video be generated at interactive frame rates?
+    - id: Q5.3
+      question: 长程推演如何控制缓存显存占用与带宽开销？
+      question_en: How can we bound cache memory and bandwidth costs in long rollouts?
+    - id: Q5.4
+      question: 怎样缩短闭环决策中从观测到动作的推理延迟？
+      question_en: How can we reduce observation-to-action latency in closed-loop decisions?
+    - id: Q5.5
+      question: 算力受限时，量化与压缩能否降低推理开销和能耗，同时保持画质？
+      question_en: On constrained hardware, can quantization and compression reduce inference costs and energy use while preserving visual quality?
+- name: 与世界交互
+  name_en: Acting in the World
+  questions:
+  - id: Q6
+    name: 规划与决策
+    name_en: Planning and decisions
+    question: 如何利用世界模型进行规划与决策？
+    question_en: How can world models support planning and decision-making?
+    subquestions:
+    - id: Q6.1
+      question: 怎样用想象轨迹比较候选动作并选择计划？
+      question_en: How can imagined trajectories help compare actions and select a plan?
+    - id: Q6.2
+      question: 如何从预测的未来估计奖励、价值或目标进度？
+      question_en: How can predicted futures inform rewards, values or progress toward a goal?
+    - id: Q6.3
+      question: 怎样用模拟经验学习能在真实环境中执行的策略？
+      question_en: How can simulated experience train policies that work in the real world?
+    - id: Q6.4
+      question: 何时应根据新观测纠正计划或重新规划？
+      question_en: When should a new observation trigger correction or replanning?
+    - id: Q6.5
+      question: 怎样避免策略利用模型误差获取虚假的高回报？
+      question_en: How can we prevent policies from exploiting model errors for spurious rewards?
+  - id: Q7
+    name: 规模化学习
+    name_en: Scaling up learning
+    question: 如何规模化地学习世界模型？
+    question_en: How can we scale up world model learning?
+    subquestions:
+    - id: Q7.1
+      question: 如何从海量缺少动作标注的视频中学习交互？
+      question_en: How can large video collections without action labels teach interaction?
+    - id: Q7.2
+      question: 不同机器人、车辆和游戏的动作数据如何共同训练？
+      question_en: How can actions from robots, vehicles and games be used in joint training?
+    - id: Q7.3
+      question: 如何筛选高信息量的交互并平衡不同数据来源？
+      question_en: How can we select informative interactions and balance data sources?
+    - id: Q7.4
+      question: 增加模型、数据和训练算力的收益如何变化？
+      question_en: How do gains vary with model size, data volume and training compute?
+    - id: Q7.5
+      question: 如何持续吸收新经验并避免遗忘已有能力？
+      question_en: How can models learn continually without forgetting prior skills?
+  - id: Q8
+    name: 未知环境与任务
+    name_en: Generalization
+    question: 如何泛化到未知环境和任务？
+    question_en: How can models generalize to unfamiliar environments and tasks?
+    subquestions:
+    - id: Q8.1
+      question: 外观、地点或天气改变后，动力学预测能否迁移？
+      question_en: Do dynamics predictions transfer across appearances, places and weather?
+    - id: Q8.2
+      question: 能否预测新物体或新材料的交互行为？
+      question_en: Can models predict interactions with unfamiliar objects or materials?
+    - id: Q8.3
+      question: 更换机器人构型或控制接口后，模型能否复用？
+      question_en: Can a model transfer across embodiments or control interfaces?
+    - id: Q8.4
+      question: 熟悉的技能能否组合成未见过的任务？
+      question_en: Can familiar skills compose to solve unseen tasks?
+    - id: Q8.5
+      question: 面对新的环境动力学，少量交互能否完成适应？
+      question_en: Can a few interactions adapt the model to new dynamics?
+- name: 评估世界模型
+  name_en: Evaluating World Models
+  questions:
+  - id: Q9
+    name: 预测可靠性
+    name_en: Reliability
+    question: 世界模型的预测有多可靠？
+    question_en: How reliable are world model predictions?
+    subquestions:
+    - id: Q9.1
+      question: 仿真中的策略排名能否迁移到真机？
+      question_en: Do policy rankings in simulation transfer to real hardware?
+    - id: Q9.2
+      question: 仿真成功率与真实成功率在数值上是否吻合？
+      question_en: Are simulated success rates calibrated to real success rates?
+    - id: Q9.3
+      question: 单次试验的成败及失败模式能否在仿真中复现？
+      question_en: Can simulation reproduce individual outcomes and failure modes?
+    - id: Q9.4
+      question: 模型能否识别分布外输入并量化预测不确定性？
+      question_en: Can a model detect out-of-distribution inputs and quantify uncertainty?
+    - id: Q9.5
+      question: 面对安全关键的长尾风险，模型何时应拒绝给出决策？
+      question_en: When should a model abstain in rare, safety-critical situations?
+  - id: Q10
+    name: 评测方法
+    name_en: Evaluation methods
+    question: 如何科学地评价世界模型？
+    question_en: How should we evaluate world models rigorously?
+    subquestions:
+    - id: Q10.1
+      question: 怎样分别测量视觉质量、物理正确性和动作响应？
+      question_en: How should visual quality, physical accuracy and action response be measured separately?
+    - id: Q10.2
+      question: 怎样设计可重复的长时记忆与一致性测试？
+      question_en: How can we design repeatable tests of long-term memory and consistency?
+    - id: Q10.3
+      question: 闭环验证如何控制初始条件、控制器和反馈频率？
+      question_en: How should closed-loop tests control initial conditions, controllers and feedback rates?
+    - id: Q10.4
+      question: 如何划分训练与测试场景以识别数据泄漏？
+      question_en: How should train and test scenarios be split to detect leakage?
+    - id: Q10.5
+      question: 比较模型时如何报告算力预算、重复试验和统计误差？
+      question_en: How should comparisons report compute budgets, repeated trials and statistical error?
+levels:
+- id: L1
+  name: 开放问题
+  name_en: Open
+  description: 已有直接测试揭示关键缺口，尚未找到有效解法。
+  description_en: Direct tests expose a critical gap without a demonstrated solution.
+- id: L2
+  name: 初步进展
+  name_en: Emerging
+  description: 在限定设置中有正面证据，复现或覆盖仍有限。
+  description_en: Positive results exist in a narrow setting with limited replication or coverage.
+- id: L3
+  name: 部分解决
+  name_en: Partially solved
+  description: 多项独立结果支持部分场景，仍有明确的失效条件。
+  description_en: Independent results support some settings, with known failure cases.
+- id: L4
+  name: 基本解决
+  name_en: Largely solved
+  description: 在明确范围内，跨场景复现稳定，主要边界条件已经验证。
+  description_en: Results replicate across settings within scope and key limits have been tested.
+- id: L5
+  name: 成熟方法
+  name_en: Established
+  description: 在该范围内已形成可复用、可独立复现且经持续验证的标准做法。
+  description_en: A reusable, independently reproduced practice has held up under sustained testing within scope.

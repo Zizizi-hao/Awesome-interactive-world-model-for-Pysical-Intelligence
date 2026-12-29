@@ -55,7 +55,7 @@ python3 -m unittest discover -s tests
 
 6. 将数据和有改动的生成文件一起提交 PR。CI 会核对生成结果、双语链接及论文条目。
 
-用浏览器打开 [`docs/index.html`](docs/index.html) 即可离线检索。页面本身由 `docs/index.html`、`docs/style.css` 和 `docs/app.js` 维护。部署时可在 [GitHub Pages 设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 中选择从 `main` 的 `/docs` 目录发布。
+用浏览器打开 [`docs/index.html`](docs/index.html) 即可离线检索。页面本身由 `docs/index.html`、`docs/style.css`、`docs/app.js` 和 `docs/questions.js` 维护。部署时可在 [GitHub Pages 设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 中选择从 `main` 的 `/docs` 目录发布。
 
 首页介绍的英文翻译位于 `data.yaml` 的 `meta.subtitle_en` 和 `meta.description_en`；分类英文名使用 `name_en`。更新介绍或点评时，请同步修改对应译文。
 
@@ -67,6 +67,15 @@ python scripts/generate_monthly_chart.py
 ```
 
 月份取自 arXiv 编号，截止月份取自 `meta.updated`。将生成的两张 `assets/monthly-paper-counts*.png` 一并提交。
+
+## 按研究问题精读
+
+常规 Issue 收录按上面流程处理。若论文能推进某个跨领域问题，或提供有用的反例，再把它加入[问题地图](questions/README.md)。只编辑 YAML，`questions/` 中的双语 Markdown 由同一条生成命令更新。
+
+1. 在 [问题索引](questions/index.yaml) 找到子问题。`topics.yaml` 负责领域内归类，问题地图可以跨领域。沿用已有编号以保持分享链接有效。新增导读时，把编号加入 `guides`，按 [Q9 示例](questions/q9.yaml) 建文件并写明动机、难点与研究思路。
+2. 在所属导读的 `papers` 中只引用一次带引号的 `arxiv`。原条目需有 `short`。`primary_question` 填写一个主要子问题的编号，`secondary_questions` 可列出相关编号。用双语写明 `problem`、`method`、`results`、`limitations` 和时间轴短句 `milestone`，保留实验条件和数字。`source` 指向带版本与页码的原文 PDF。
+3. 按子问题复核 `assessments`，注明范围、依据、反例与未解问题。`evidence` 引用与该问题有关的精读论文，反例另见其他页时补 `counterexample_source`。按[等级定义](questions/README.md#如何读懂等级)审阅，评为 L3 或更高等级前需核实独立证据。缺证据时不填评估，新增论文不会自动改变等级。复核后更新导读的 `reviewed` 日期。
+4. 重新生成并运行测试，核对中英文数字、证据页和网站筛选。移除条目时同步检查导读与评估中的引用。
 
 ## 自动扫描维护
 

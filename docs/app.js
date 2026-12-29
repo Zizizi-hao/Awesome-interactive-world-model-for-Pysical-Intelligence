@@ -11,7 +11,7 @@ const pageSize = 12;
 
 const copy = {
   zh: {
-    title: "交互世界模型论文库", library: "论文库", timeline: "年度代表作",
+    title: "交互世界模型论文库", library: "论文库", research: "问题地图", timeline: "年度代表作",
     timelineNote: "每年每个方向各选一篇，按 arXiv 首次提交年份排列。下方可在时间轴选文中检索。",
     search: "搜索论文、机构、关键词或 arXiv 编号", all: "全部方向", filters: "筛选", reset: "清空筛选",
     topic: "研究主题", year: "首发年份", venue: "发表场所", any: "全部", features: "交互能力",
@@ -23,7 +23,7 @@ const copy = {
     count: n => `${n} 篇论文`
   },
   en: {
-    title: "Interactive World Models", library: "Library", timeline: "Timeline",
+    title: "Interactive World Models", library: "Library", research: "Questions", timeline: "Timeline",
     timelineNote: "One selection per area and year, dated by first arXiv submission. Search within the timeline below.",
     search: "Search papers, labs or arXiv IDs", all: "All areas", filters: "Filters", reset: "Clear filters",
     topic: "Research topic", year: "First published", venue: "Venue", any: "All", features: "Capabilities",
@@ -39,6 +39,7 @@ const copy = {
 const initial = new URLSearchParams(location.hash.slice(1));
 let lang = initial.get("lang") === "en" ? "en" : "zh";
 let timeline = initial.has("timeline");
+let question = !timeline && isQuestion(initial.get("question")) ? initial.get("question") : "";
 let area = areas.has(initial.get("area")) ? initial.get("area") : "";
 let page = Number(initial.get("page")) || 1;
 let t = copy[lang];
@@ -109,7 +110,8 @@ const index = new Map(papers.map(p => {
   const topic = subjects.get(p.topic) || {};
   const c = areas.get(p.category);
   return [p, normalize([p.title, p.short, p.org, p.org_en, p.note, p.note_en, p.venue, p.year,
-    p.links.arxiv, topic.name, topic.name_en, c.name, c.name_en, ...(p.tags || [])].join(" "))];
+    p.links.arxiv, topic.name, topic.name_en, c.name, c.name_en, ...(p.tags || []),
+    ...Object.values(studies.get(p.links.arxiv) || {})].join(" "))];
 }));
 
 function buildControls(first = false) {
@@ -140,6 +142,7 @@ function saveView() {
   const params = new URLSearchParams();
   if (lang !== "zh") params.set("lang", lang);
   if (timeline) params.set("timeline", "1");
+  if (question) params.set("question", question);
   if (area) params.set("area", area);
   for (const id of ["query", "topic", "year", "venue", "sort"]) {
     if ($(id).value && !(id === "sort" && $(id).value === "newest")) params.set(id, $(id).value);
@@ -163,6 +166,8 @@ function renderCard(p) {
   if (p.org) article.append(node("div", local(p, "org"), "org"));
   if (timeline && pick) article.append(node("p", local(pick, "guide"), "lead"));
   article.append(node("p", local(p, "note")));
+  const study = studies.get(p.links.arxiv);
+  if (study) article.append(studyNotes(study));
   const bottom = node("div", "", "bottom");
   const labels = node("div", "", "tags");
   if (p.topic) labels.append(node("span", local(subjects.get(p.topic), "name")));
@@ -187,8 +192,10 @@ const order = {
 
 function render() {
   $("history").hidden = !timeline;
-  $("library").setAttribute("aria-pressed", !timeline);
+  $("library").setAttribute("aria-pressed", !timeline && !question);
+  $("research").setAttribute("aria-pressed", Boolean(question));
   $("milestones").setAttribute("aria-pressed", timeline);
+  renderResearch();
   const terms = searchTerms($("query").value);
   const checks = capabilities.filter(key => $(key).checked);
   const chosen = $("topic").value;
@@ -196,6 +203,7 @@ function render() {
   const publication = $("venue").value;
   const matches = papers.filter(p =>
     (!timeline || featured.get(p.links.arxiv)?.focus) &&
+    (!question || matchesQuestion(studies.get(p.links.arxiv), question)) &&
     (!year || String(p.year) === year) &&
     (!publication || venue(p) === publication) &&
     (!$("code").checked || p.links.code) &&
@@ -262,8 +270,9 @@ $("filters").onchange = refresh;
 $("query").oninput = refresh;
 $("sort").onchange = refresh;
 $("clear").onclick = $("reset").onclick = reset;
-$("library").onclick = () => { timeline = false; reset(); };
-$("milestones").onclick = () => { timeline = true; reset(); };
+$("library").onclick = () => { question = ""; timeline = false; reset(); };
+$("research").onclick = () => { question = "all"; timeline = false; reset(); };
+$("milestones").onclick = () => { question = ""; timeline = true; reset(); };
 $("language").onclick = () => { lang = lang === "zh" ? "en" : "zh"; buildControls(); render(); };
 $("toggle").onclick = () => {
   const open = $("filters").classList.toggle("open");

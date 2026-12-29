@@ -54,7 +54,7 @@ python3 -m unittest discover -s tests
 
 6. Include the data and changed generated files in your pull request. CI checks generated content, bilingual links and paper entries.
 
-Open [`docs/index.html`](docs/index.html) in a browser for offline search. The interface lives in `docs/index.html`, `docs/style.css` and `docs/app.js`. For hosting, [configure GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) to publish from `/docs` on `main`.
+Open [`docs/index.html`](docs/index.html) in a browser for offline search. The interface lives in `docs/index.html`, `docs/style.css`, `docs/app.js` and `docs/questions.js`. For hosting, [configure GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) to publish from `/docs` on `main`.
 
 English homepage text is stored in `meta.subtitle_en` and `meta.description_en` in `data.yaml`; category names use `name_en`. Update the corresponding translation whenever the source text changes.
 
@@ -66,6 +66,15 @@ python scripts/generate_monthly_chart.py
 ```
 
 Months are taken from arXiv IDs, with the cutoff month determined by `meta.updated`. Commit both generated `assets/monthly-paper-counts*.png` files.
+
+## Reviewing papers by research question
+
+For routine issue curation, follow the steps above. If a paper advances a cross-domain question or provides a useful counterexample, consider adding it to the [question map](questions/README.en.md). Edit YAML only. The same generator builds the bilingual Markdown in `questions/`.
+
+1. Choose a subquestion in the [index](questions/index.yaml). Topics group papers within an area, while questions span areas. Keep IDs stable for shared links. For a new guide, list its ID in `guides` and follow [Q9](questions/q9.yaml) to explain motivation, challenges and approaches.
+2. Cite a quoted `arxiv` ID once under `papers` in its primary guide. The original record needs a `short` name. Set `primary_question` to one subquestion ID and list related IDs in `secondary_questions`. Supply bilingual `problem`, `method`, `results`, `limitations` and a short timeline `milestone`. Match numbers and experimental conditions. Link `source` to a versioned PDF with a page number.
+3. Review `assessments` by subquestion. Specify scope, rationale, counterexample and open problem. List relevant annotated IDs in `evidence`. Add `counterexample_source` for a different page of a cited paper. Apply the [rating criteria](questions/README.en.md#interpreting-the-ratings) and verify independent evidence for L3 or higher. Omit an assessment pending review. Adding a paper never changes a rating automatically. Update the guide’s `reviewed` date after review.
+4. Regenerate and test. Check both languages, source pages and search filters. If removing a paper, check guide and assessment references as well.
 
 ## Maintaining the automatic scan
 
