@@ -6,21 +6,21 @@
 
 > 面向自动驾驶与具身智能的可交互世界模型
 
-📊 共收录 **714** 篇工作 ｜ 最后更新：2026-12-29 · **[在线检索论文 ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/)**
+📊 共收录 **717** 篇工作 ｜ 最后更新：2026-12-29 · **[在线检索论文 ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/)**
 
 | 方向导读 | 完整目录 | 入门经典 | 近期精选 |
 | :--- | :--- | :--- | :--- |
-| [自动驾驶](#自动驾驶-autonomous-driving) | [浏览全部 169 篇](papers/driving.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
+| [自动驾驶](#自动驾驶-autonomous-driving) | [浏览全部 172 篇](papers/driving.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
 | [具身智能](#具身智能-embodied-ai) | [浏览全部 419 篇](papers/embodied.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
 | [通用 / 游戏](#通用--游戏-general--game) | [浏览全部 126 篇](papers/general.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
 
 ## [研究问题地图](questions/README.md)
 
-从十大问题出发，查看 714 篇论文各自研究什么。
+从十大问题出发，查看 717 篇论文各自研究什么。
 
 - 理解世界 · [Q1 世界表征 (95)](questions/q1.md) · [Q2 物理与因果 (34)](questions/q2.md)
-- 模拟世界 · [Q3 动作后果 (69)](questions/q3.md) · [Q4 长期一致性 (55)](questions/q4.md) · [Q5 实时与效率 (52)](questions/q5.md)
-- 与世界交互 · [Q6 规划与决策 (196)](questions/q6.md) · [Q7 规模化学习 (45)](questions/q7.md) · [Q8 未知环境与任务 (57)](questions/q8.md)
+- 模拟世界 · [Q3 动作后果 (69)](questions/q3.md) · [Q4 长期一致性 (56)](questions/q4.md) · [Q5 实时与效率 (52)](questions/q5.md)
+- 与世界交互 · [Q6 规划与决策 (198)](questions/q6.md) · [Q7 规模化学习 (45)](questions/q7.md) · [Q8 未知环境与任务 (57)](questions/q8.md)
 - 评估世界模型 · [Q9 预测可靠性 (43)](questions/q9.md) · [Q10 评测方法 (68)](questions/q10.md)
 
 ## 年度代表作
@@ -53,7 +53,7 @@
 - **[OmniDreams](https://arxiv.org/abs/2606.03159)** (2026) · 从图 1 看驾驶策略如何根据生成画面重新规划，再看图 13 中 OmniDreams 和 NuRec 对四种策略配置的排名是否一致。
 - **[TASC](https://arxiv.org/abs/2612.08782)** (2026) · 固定起始画面，只改横向行驶计划，检验生成视频是否真的跟随轨迹。
 
-**[浏览全部 169 篇](papers/driving.md)** · [可控驾驶场景生成](papers/driving.md#可控驾驶场景生成) · [闭环仿真](papers/driving.md#闭环仿真) · [驾驶规划与决策](papers/driving.md#驾驶规划与决策) · [3D / 4D 场景建模](papers/driving.md#3d--4d-场景建模) · [数据生成与增强](papers/driving.md#数据生成与增强) · [评测与安全验证](papers/driving.md#评测与安全验证)
+**[浏览全部 172 篇](papers/driving.md)** · [可控驾驶场景生成](papers/driving.md#可控驾驶场景生成) · [闭环仿真](papers/driving.md#闭环仿真) · [驾驶规划与决策](papers/driving.md#驾驶规划与决策) · [3D / 4D 场景建模](papers/driving.md#3d--4d-场景建模) · [数据生成与增强](papers/driving.md#数据生成与增强) · [评测与安全验证](papers/driving.md#评测与安全验证)
 
 ## 具身智能 Embodied AI
 

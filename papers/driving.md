@@ -4,15 +4,15 @@
 
 [返回首页](../README.md) · [English](driving.en.md)
 
-📊 共收录 **169** 篇工作 ｜ 最后更新：2026-12-29
+📊 共收录 **172** 篇工作 ｜ 最后更新：2026-12-29
 
 ## 按研究问题浏览
 
 | 主题 | 研究问题 | 篇数 |
 | :--- | :--- | ---: |
-| [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 23 |
+| [可控驾驶场景生成](#可控驾驶场景生成) | 如何根据自车动作或场景条件预测交通变化？ | 24 |
 | [闭环仿真](#闭环仿真) | 如何让仿真环境中的车辆和传感器响应驾驶策略？ | 21 |
-| [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 63 |
+| [驾驶规划与决策](#驾驶规划与决策) | 如何预测不同驾驶决策的后果并选择轨迹？ | 65 |
 | [3D / 4D 场景建模](#3d--4d-场景建模) | 如何重建道路场景并预测物体将占据哪些空间？ | 21 |
 | [数据生成与增强](#数据生成与增强) | 如何合成罕见路况和多传感器数据，补充训练与测试样本？ | 24 |
 | [评测与安全验证](#评测与安全验证) | 如何检验驾驶预测的可靠性并找出策略失效的场景？ | 17 |
@@ -40,6 +40,7 @@
 | **DrivePTS**: A Progressive Learning Framework for Driving Scene Generation | arXiv (2026-2) | Cheng Lu 团队 | — | [论文](https://arxiv.org/abs/2602.22549) | **[Q7](../questions/q7.md) · 怎样安排驾驶场景生成的训练顺序，让模型学会遵循几何约束，又不过度依赖这些条件？**<br>渐进学习解耦几何条件依赖，VLM 多视角描述 + 频率结构损失提升场景生成保真度。 |
 | **Omega**: Optimization-Guided Diffusion for Interactive Scene Generation | arXiv (2025-12) | Hongyang Li 团队 | — | [论文](https://arxiv.org/abs/2512.07661) | **[Q2](../questions/q2.md) · 刻意生成险些相撞的场景时，怎样让各车轨迹仍符合物理约束和驾驶习惯？**<br>用优化引导扩散生成可交互场景，强化交互约束下的场景生成质量。 |
 | **RLGF**: Reinforcement Learning with Geometric Feedback for Autonomous Driving Video Generation | arXiv (2025-9) | Jianbing Shen 团队 | — | [论文](https://arxiv.org/abs/2509.16500) | **[Q9](../questions/q9.md) · 感知模型给出的几何反馈，能否减少生成驾驶视频中物体位置和形状的错误？**<br>感知模型产生层级几何反馈对视频扩散模型进行强化学习优化，并提出 GeoScores 评价体系。 |
+| **Epona**: Autoregressive Diffusion World Model for Autonomous Driving | ICCV (2025-6) | 地平线 / 清华大学 / 北京大学 / 南京大学 / 香港科技大学 / 南洋理工大学 / 腾讯混元 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2506.24113) \| [项目](https://kevin-thu.github.io/Epona/) \| [代码](https://github.com/Kevin-thu/Epona) | **[Q4](../questions/q4.md) · 沿给定的自车轨迹逐帧生成驾驶视频时，如何减轻预测误差累积造成的画面失真？**<br>模型按外部指定或自身规划的轨迹生成下一帧，训练时用自己预测的画面继续推演（Chain-of-Forward）。在 nuPlan 消融中，这种训练使图 8 最后一个测点的 FID 从 25.16 降至 18.54。nuPlan 的量化评测只覆盖前 40 帧，表 1 中 120 秒视频的质量由作者目视判断。 |
 | **Nexus**: Decoupled Diffusion Sparks Adaptive Scene Generation | arXiv (2025-4) | Hongyang Li 团队 | — | [论文](https://arxiv.org/abs/2504.10485) | **[Q3](../questions/q3.md) · 生成车流时，怎样让周车及时响应自车动作，又能在稍后达到预设的目标状态？**<br>解耦扩散实现自适应场景生成，用于行为层面的交互式场景建模。 |
 | **GAIA-2**: A Controllable Multi-View Generative World Model for Autonomous Driving | arXiv (2025-3) | Wayve | 🎮 | [论文](https://arxiv.org/abs/2503.20523) | **[Q3](../questions/q3.md) · 改变天气、地理环境或车流后，怎样让各车载相机画面一致地反映新条件？**<br>多视角可控驾驶世界模型，支持对天气、地理、交通流等场景属性的细粒度控制，为 AV 系统提供神经仿真环境。 |
 | **Vista**: A Generalizable Driving World Model with High Fidelity and Versatile Controllability | NeurIPS (2024-5) | OpenDriveLab / 上海人工智能实验室 | 🎮 ⏳ | [论文](https://arxiv.org/abs/2405.17398) | **[Q4](../questions/q4.md) · 分段生成驾驶视频时，只给出上一段的最后一帧，模型怎样知道车辆正在加速还是减速？**<br>高保真、可泛化的驾驶世界模型，同时支持动作级与高层语义级控制，并可直接预测奖励信号用于策略优化。 |
@@ -86,6 +87,7 @@
 | **OPOSM + CEM**: Offline Abstract World Model for Autonomous Racing from LiDAR | arXiv (2026-12) | 阿尔及尔国立高等计算机学院（ESI） | 🎮 🔁 | [论文](https://arxiv.org/abs/2612.27239) \| [代码](https://github.com/aymen-000/Dream2Drive) | **[Q6](../questions/q6.md) · 驶入陌生赛道后，赛车能否比较不同驾驶技能对应的未来激光雷达观测，决定下一步用哪项技能？**<br>从离线驾驶数据学习执行不同技能后的激光雷达观测，用交叉熵方法选取技能，每执行一个技能就重新观测和规划。在 F1TENTH 仿真的 19 条未见赛道上，完赛率为 82.5%（47/57），离线 IQL 为 66.7%（38/57）。每种方法只测试了一个检查点，未做实车验证。 |
 | **ReWAM (Afari)**: ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling | arXiv (2026-12) | 西湖大学 / 千里智驾 | 🎮 🔁 ⏳ | [论文](https://arxiv.org/abs/2612.22746) \| [项目](https://wswdx.github.io/ReWAM/) \| [代码](https://github.com/AFARI-Research/ReWAM) | **[Q10](../questions/q10.md) · 比较不同世界表征时，能否从长时间推演后的场景反推出原定动作，检验模型是否始终遵循指定轨迹？**<br>在同一架构下比较 9 种表征，用逆动力学检验预测场景是否遵循给定轨迹。在 300 段长达 60 秒的滚动预测中，最后 8 秒的动作恢复误差为 0.771 米（DINOv3）和 4.501 米（SD-VAE）。另在 HUGSIM 的 436 个闭环场景中，ReWAM 平均 HD-Score 为 42.46，DriveVA 为 38.44。未验证实车表现。 |
 | **MinSu-WAM**: Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching | arXiv (2026-12) | 哈尔滨工业大学及其重庆研究院 / 长安汽车 / 中国汽研 | 🔁 | [论文](https://arxiv.org/abs/2612.05187) \| [项目](https://cuijianxun.github.io/MinSu-WAM/) \| [代码](https://github.com/cuijianxun/MinSu-WAM) | **[Q1](../questions/q1.md) · 驾驶模型需要保留哪些会影响动作选择的场景信息，又能舍弃哪些重建画面才需要的背景细节？**<br>用动作敏感的双模拟度量削弱背景干扰，预测下一步潜状态来引导驾驶。MetaDrive 闭环平均路线完成率为 59.0%，高于 VIB-WAM（54.1%），低于不使用世界模型的 BC-Flow（62.3%）。真实驾驶数据仅用于离线表征评测。 |
+| **EponaX**: Recipes for Training and Deploying World-Action Models in the Real World | arXiv (2026-11) | 地平线世界模型团队 | 🔁 | [论文](https://arxiv.org/abs/2611.35081) \| [项目](https://garlicba.github.io/EponaX/) | **[Q6](../questions/q6.md) · 如果车载规划器只输出轨迹，训练时让它学习预测更远的路况，能否减少实车行驶中驾驶员的干预？**<br>训练时联合预测未来画面、深度和语义，上车后关闭场景预测头，依据环视图像和导航持续更新轨迹。将预测时距从固定 1 秒改为在 1–20 秒间采样后，上海 R1 路线的驾驶员干预从 23 次降至 5 次。每个配置只测一圈，路况各异。另在 4 条路线共约 240 公里的测试中，64 次干预中有 12 次与安全相关。 |
 | **MOVER**: Planning Beyond Motion | arXiv (2026-11) | 得克萨斯大学奥斯汀分校 / 苏黎世联邦理工学院 | 🔁 | [论文](https://arxiv.org/abs/2611.30022) | **[Q6](../questions/q6.md) · 遇到仅靠运动历史难以预见的事件，模型怎样同时修正未来鸟瞰图和自车轨迹？**<br>在残差 BEV 世界模型上，以历史遮蔽教师学习互补事件路由，同时修正未来场景和轨迹读出；nuScenes UniAD 协议平均 L2 从 ResWorld 的 0.65 降至 0.55 米。Bench2Drive 三种子相对均匀路由仅增 0.60 驾驶分，置信区间跨零。 |
 | **JEPA-Shield**: Safe Diffusion Planning with Latent World Models via Conformal Shielding | arXiv (2026-11) | 密歇根大学 / 伊利诺伊大学厄巴纳香槟分校 / 丰田北美研发 | 🎮 🔁 | [论文](https://arxiv.org/abs/2611.29609) \| [项目](https://www.taekyung.me/jepa-shield) | **[Q9](../questions/q9.md) · 潜空间的运动预测有误差，能否用校准后的不确定性范围判断何时该切换到后备策略？**<br>复用冻结 Le-WM，把潜空间预测读成物理运动，以保形不确定性管和备份策略约束候选计划；96 个牵引挂车仿真回合中成功率为 82.3%，去掉屏蔽为 60.4%，未观测到约束违规。理论仅覆盖假设下的计划块边界，不保证连续时间安全。 |
 | **FastWorld**: Imagine Smarter, Drive Faster: Efficient World Modeling for Decision-Aware Autonomous Driving | arXiv (2026-11) | 北京交通大学 / 大连理工大学 / 南洋理工大学 / 理想汽车 | 🎮 ⚡ | [论文](https://arxiv.org/abs/2611.28779) \| [代码](https://github.com/MoyangSensei/FastWorld) | **[Q5](../questions/q5.md) · 把多路相机画面压缩成小规模潜在状态后，能否快速预测各条轨迹的短期后果并给出评分？**<br>以紧凑状态的一秒动作条件预测评估候选轨迹；NAVSIM 消融中，用预测未来替代随机张量使 PDMS 从 91.8 升至 92.2。RTX 4090 上完整前向为 132 FPS，16×64 潜状态的预测及效用读出耗时 0.05 毫秒；尚无反馈驾驶评测。 |
@@ -137,6 +139,7 @@
 | **IDOL**: Inverse-Dynamics-Guided Future Prediction for End-to-End Autonomous Driving | arXiv (2026-5) | Dongmei Li 团队 | — | [论文](https://arxiv.org/abs/2605.31476) | **[Q6](../questions/q6.md) · 模型预测出街景将怎样变化后，能否反推出自车每一步应当怎样移动来修正轨迹？**<br>逆动力学桥接未来预测与轨迹优化，将场景演化转为可执行运动增量。 |
 | **DriveWAM**: Video Generative Priors Enable Scalable World-Action Modeling for Autonomous Driving | arXiv (2026-5) | Li Jiang 团队 | 🎮 | [论文](https://arxiv.org/abs/2605.28544) | **[Q7](../questions/q7.md) · 预训练视频模型已经学会场景如何变化，怎样让它进一步学会随画面演变连续输出驾驶动作？**<br>预训练视频扩散 Transformer 适配为自回归视频-动作策略，场景演化语义引导。 |
 | **CoPhy**: Distill to Think, Foresee to Act: Cognitive-Physical Reinforcement Learning for Autonomous Driving | NeurIPS (2026-5) | 南京理工大学 / 南京大学 / 上海交通大学 / 复旦大学 | 🎮 | [论文](https://arxiv.org/abs/2605.21139) \| [项目](https://wuyang98.github.io/CoPhy/) | **[Q6](../questions/q6.md) · 面对多条候选轨迹，怎样结合对路况的语义理解和预测出的物理后果来训练驾驶策略？**<br>将 VLM 认知先验蒸馏到 BEV 编码器，以候选轨迹条件预测未来语义地图，并用物理与认知双奖励优化策略；NAVSIM v1 消融中 PDMS 从仅模仿学习的 88.9 升至 91.4。尚无反馈驾驶或实车验证，世界预测缺少量化指标，不能视为安全保证。 |
+| **EponaV2**: Driving World Model with Comprehensive Future Reasoning | arXiv (2026-5) | 南开大学 / 地平线 / 香港科技大学 / 南京邮电大学 / 南洋理工大学 / Anyverse / 南京大学 | — | [论文](https://arxiv.org/abs/2605.14696) | **[Q6](../questions/q6.md) · 在预测未来画面的基础上，再预测物体的距离和类别，能否帮助车辆规划出更好的行驶轨迹？**<br>用预训练模型生成的深度和语义伪标签监督未来预测，再用流匹配 GRPO 微调规划器。作者在 NAVSIM v1 上用缩小版模型（3.5B）做消融，在预测轨迹和图像的基础上加入未来深度与语义监督，PDMS 从 84.8 升至 86.9。伪标签存在误差，尚未验证实车收益。 |
 | **CoWorld-VLA**: Thinking in a Multi-Expert World Model for Autonomous Driving | arXiv (2026-5) | Gong Che 团队 | — | [论文](https://arxiv.org/abs/2605.10426) | **[Q6](../questions/q6.md) · 扩散规划器怎样综合道路几何、参与者交互、场景演化和候选轨迹等不同专家的判断？**<br>四类专家 token（交互/几何/演化/轨迹）+ 扩散层级融合规划器。 |
 | **GSDrive**: Reinforcing Driving Policies by Multi-mode Future Trajectory Probing with 3D Gaussian Splatting Environment | arXiv (2026-4) | Zufeng Zhang 团队 | 🔁 | [论文](https://arxiv.org/abs/2604.28111) | **[Q6](../questions/q6.md) · 在重建场景中试走多条候选轨迹，怎样把每条路线的总回报转成逐步指导驾驶策略的奖励？**<br>3DGS 可微环境中多模态轨迹探测，将仿真回报转为密集奖励塑造端到端策略。 |
 | **Uni-World VLA**: Depth-Aware Interleaved World Modeling and Planning for Autonomous Driving | arXiv (2026-3) | 复旦大学 / 上海创智学院 / 理想汽车 / 萨里大学 | — | [论文](https://arxiv.org/abs/2603.27287) \| [代码](https://github.com/LogosIntelligenceLab/UniWorldVLA) | **[Q6](../questions/q6.md) · 交替生成前方画面和自车轨迹，比先预测完整视频再规划更有助于选路吗？**<br>交替生成前视画面和自车轨迹。在 NAVSIM 上，不使用深度信息时，先预测再规划的 PDMS 为 88.3，交错生成为 89.2。加入单目深度后，FVD 从 164.2 降至 141.8，PDMS 小幅升至 89.4。未验证外部指定动作对未来场景的影响或持续闭环驾驶。 |

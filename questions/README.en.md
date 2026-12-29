@@ -12,12 +12,12 @@
 ## Simulating the World
 
 - [Q3 · How can we accurately predict the consequences of actions?](q3.en.md) · 69 papers
-- [Q4 · How can a simulated world stay persistent and consistent?](q4.en.md) · 55 papers
+- [Q4 · How can a simulated world stay persistent and consistent?](q4.en.md) · 56 papers
 - [Q5 · How can we simulate the world efficiently in real time?](q5.en.md) · 52 papers
 
 ## Acting in the World
 
-- [Q6 · How can world models support planning and decision-making?](q6.en.md) · 196 papers
+- [Q6 · How can world models support planning and decision-making?](q6.en.md) · 198 papers
 - [Q7 · How can we scale up world model learning?](q7.en.md) · 45 papers
 - [Q8 · How can models generalize to unfamiliar environments and tasks?](q8.en.md) · 57 papers
 

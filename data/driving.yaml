@@ -2868,3 +2868,57 @@ papers:
     problem_en: "On an unfamiliar track, can a race car choose its next driving skill by comparing the LiDAR scans expected after each candidate skill?"
     note: "从离线驾驶数据学习执行不同技能后的激光雷达观测，用交叉熵方法选取技能，每执行一个技能就重新观测和规划。在 F1TENTH 仿真的 19 条未见赛道上，完赛率为 82.5%（47/57），离线 IQL 为 66.7%（38/57）。每种方法只测试了一个检查点，未做实车验证。"
     note_en: "Learns to predict future LiDAR scans under different skills from offline driving data. The cross-entropy method selects a skill, then the planner observes and replans after execution. In F1TENTH simulation across 19 unseen tracks, lap completion was 82.5% (47/57) versus 66.7% (38/57) for offline IQL. Each method used a single checkpoint. No physical vehicle was tested."
+
+  - title: "Epona: Autoregressive Diffusion World Model for Autonomous Driving"
+    short: "Epona"
+    org: "地平线 / 清华大学 / 北京大学 / 南京大学 / 香港科技大学 / 南洋理工大学 / 腾讯混元"
+    org_en: "Horizon Robotics / Tsinghua University / Peking University / Nanjing University / HKUST / Nanyang Technological University / Tencent Hunyuan"
+    year: 2025
+    venue: "ICCV"
+    category: "driving"
+    links:
+      arxiv: "2506.24113"
+      project: "https://kevin-thu.github.io/Epona/"
+      code: "https://github.com/Kevin-thu/Epona"
+    features: {action: true, longhorizon: true}
+    tags: ["自回归扩散", "轨迹控制", "长视频生成", "误差累积"]
+    question_id: Q4
+    problem: "沿给定的自车轨迹逐帧生成驾驶视频时，如何减轻预测误差累积造成的画面失真？"
+    problem_en: "When generating driving video frame by frame along a given ego trajectory, how can the model limit visual distortion as prediction errors accumulate?"
+    note: "模型按外部指定或自身规划的轨迹生成下一帧，训练时用自己预测的画面继续推演（Chain-of-Forward）。在 nuPlan 消融中，这种训练使图 8 最后一个测点的 FID 从 25.16 降至 18.54。nuPlan 的量化评测只覆盖前 40 帧，表 1 中 120 秒视频的质量由作者目视判断。"
+    note_en: "Generates the next frame along a supplied trajectory or one the model plans itself. During training, Chain-of-Forward feeds the model’s own predictions back as context. In the nuPlan ablation, this reduced FID from 25.16 to 18.54 at the last point in Figure 8. The nuPlan metrics cover only the first 40 frames. The authors assessed the quality of the 120-second video in Table 1 visually."
+
+  - title: "EponaV2: Driving World Model with Comprehensive Future Reasoning"
+    short: "EponaV2"
+    org: "南开大学 / 地平线 / 香港科技大学 / 南京邮电大学 / 南洋理工大学 / Anyverse / 南京大学"
+    org_en: "Nankai University / Horizon Robotics / HKUST / Nanjing University of Posts and Telecommunications / Nanyang Technological University / Anyverse / Nanjing University"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2605.14696"
+    features: {}
+    tags: ["未来深度预测", "语义预测", "轨迹规划", "流匹配"]
+    question_id: Q6
+    problem: "在预测未来画面的基础上，再预测物体的距离和类别，能否帮助车辆规划出更好的行驶轨迹？"
+    problem_en: "Beyond predicting future images, does forecasting how far away objects will be and what they are help a vehicle plan better trajectories?"
+    note: "用预训练模型生成的深度和语义伪标签监督未来预测，再用流匹配 GRPO 微调规划器。作者在 NAVSIM v1 上用缩小版模型（3.5B）做消融，在预测轨迹和图像的基础上加入未来深度与语义监督，PDMS 从 84.8 升至 86.9。伪标签存在误差，尚未验证实车收益。"
+    note_en: "Uses depth and semantic pseudo-labels from pretrained models to supervise future predictions, then fine-tunes the planner with flow matching GRPO. In a NAVSIM v1 ablation with a smaller 3.5B model, adding future depth and semantic supervision to trajectory and image prediction raised PDMS from 84.8 to 86.9. The pseudo-labels contain errors, and on-road gains remain unverified."
+
+  - title: "EponaX: Recipes for Training and Deploying World-Action Models in the Real World"
+    short: "EponaX"
+    org: "地平线世界模型团队"
+    org_en: "Horizon Robotics World Model Team"
+    year: 2026
+    venue: "arXiv"
+    category: "driving"
+    links:
+      arxiv: "2611.35081"
+      project: "https://garlicba.github.io/EponaX/"
+    features: {closedloop: true}
+    tags: ["世界动作模型", "环视相机", "轨迹规划", "实车闭环"]
+    question_id: Q6
+    problem: "如果车载规划器只输出轨迹，训练时让它学习预测更远的路况，能否减少实车行驶中驾驶员的干预？"
+    problem_en: "If the onboard planner outputs only trajectories, can training it to predict traffic farther ahead in time reduce driver interventions on the road?"
+    note: "训练时联合预测未来画面、深度和语义，上车后关闭场景预测头，依据环视图像和导航持续更新轨迹。将预测时距从固定 1 秒改为在 1–20 秒间采样后，上海 R1 路线的驾驶员干预从 23 次降至 5 次。每个配置只测一圈，路况各异。另在 4 条路线共约 240 公里的测试中，64 次干预中有 12 次与安全相关。"
+    note_en: "Jointly predicts future images, depth and semantics during training. On the vehicle, the scene prediction heads are disabled and the planner continually updates trajectories from surround views and navigation. On Shanghai route R1, drivers intervened 23 times with a fixed 1-second prediction horizon and 5 times with horizons sampled over 1–20 seconds. Each variant ran for one lap under different traffic conditions. In a separate evaluation covering about 240 km across 4 routes, 12 of 64 interventions were safety-related."

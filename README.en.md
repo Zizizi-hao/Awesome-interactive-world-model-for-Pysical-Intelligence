@@ -6,21 +6,21 @@
 
 > Interactive world models for autonomous driving and embodied AI
 
-📊 **714** papers collected | Last updated: 2026-12-29 · **[Search the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en)**
+📊 **717** papers collected | Last updated: 2026-12-29 · **[Search the library ↗](https://zizizi-hao.github.io/Awesome-interactive-world-model-for-Pysical-Intelligence/#lang=en)**
 
 | Reading guide | Full catalogue | Start here | Recent pick |
 | :--- | :--- | :--- | :--- |
-| [Autonomous Driving](#autonomous-driving) | [Browse all 169 papers](papers/driving.en.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
+| [Autonomous Driving](#autonomous-driving) | [Browse all 172 papers](papers/driving.en.md) | [GAIA-1](https://arxiv.org/abs/2309.17080) | [TASC](https://arxiv.org/abs/2612.08782) |
 | [Embodied AI](#embodied-ai) | [Browse all 419 papers](papers/embodied.en.md) | [UniSim](https://arxiv.org/abs/2310.06114) | [LinearEWM](https://arxiv.org/abs/2612.10559) |
 | [General / Game](#general--game) | [Browse all 126 papers](papers/general.en.md) | [DreamerV3](https://arxiv.org/abs/2301.04104) | [Waypoint-2](https://arxiv.org/abs/2612.08135) |
 
 ## [Research questions](questions/README.en.md)
 
-Explore the questions behind 714 papers across ten research directions.
+Explore the questions behind 717 papers across ten research directions.
 
 - Understanding the World · [Q1 Representation (95)](questions/q1.en.md) · [Q2 Physics and causality (34)](questions/q2.en.md)
-- Simulating the World · [Q3 Action effects (69)](questions/q3.en.md) · [Q4 Long-term consistency (55)](questions/q4.en.md) · [Q5 Real-time simulation (52)](questions/q5.en.md)
-- Acting in the World · [Q6 Planning and decisions (196)](questions/q6.en.md) · [Q7 Scaling up learning (45)](questions/q7.en.md) · [Q8 Generalization (57)](questions/q8.en.md)
+- Simulating the World · [Q3 Action effects (69)](questions/q3.en.md) · [Q4 Long-term consistency (56)](questions/q4.en.md) · [Q5 Real-time simulation (52)](questions/q5.en.md)
+- Acting in the World · [Q6 Planning and decisions (198)](questions/q6.en.md) · [Q7 Scaling up learning (45)](questions/q7.en.md) · [Q8 Generalization (57)](questions/q8.en.md)
 - Evaluating World Models · [Q9 Reliability (43)](questions/q9.en.md) · [Q10 Evaluation methods (68)](questions/q10.en.md)
 
 ## Selected papers by year
@@ -53,7 +53,7 @@ World models learn dynamic representations of their environments to predict and 
 - **[OmniDreams](https://arxiv.org/abs/2606.03159)** (2026) · Follow the feedback loop in Figure 1, then check whether OmniDreams and NuRec rank the four driving policy configurations in the same order in Figure 13.
 - **[TASC](https://arxiv.org/abs/2612.08782)** (2026) · Hold the initial view fixed and change the lateral plan to test whether the video follows it.
 
-**[Browse all 169 papers](papers/driving.en.md)** · [Controllable driving scenes](papers/driving.en.md#controllable-driving-scenes) · [Closed-loop simulation](papers/driving.en.md#closed-loop-simulation) · [Driving decisions and planning](papers/driving.en.md#driving-decisions-and-planning) · [3D and 4D scenes](papers/driving.en.md#3d-and-4d-scenes) · [Data generation and augmentation](papers/driving.en.md#data-generation-and-augmentation) · [Evaluation and safety testing](papers/driving.en.md#evaluation-and-safety-testing)
+**[Browse all 172 papers](papers/driving.en.md)** · [Controllable driving scenes](papers/driving.en.md#controllable-driving-scenes) · [Closed-loop simulation](papers/driving.en.md#closed-loop-simulation) · [Driving decisions and planning](papers/driving.en.md#driving-decisions-and-planning) · [3D and 4D scenes](papers/driving.en.md#3d-and-4d-scenes) · [Data generation and augmentation](papers/driving.en.md#data-generation-and-augmentation) · [Evaluation and safety testing](papers/driving.en.md#evaluation-and-safety-testing)
 
 ## Embodied AI
 
